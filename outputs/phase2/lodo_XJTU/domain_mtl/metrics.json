@@ -1,0 +1,41 @@
+{
+  "model": "domain_mtl",
+  "device": "cpu",
+  "parameters": 94266,
+  "best_validation_soh": {
+    "count": 24700,
+    "mae": 0.02689402550458908,
+    "rmse": 0.07854939997196198,
+    "r2": 0.9415081143379211,
+    "max_abs_error": 0.9835597276687622
+  },
+  "best_validation_rul": {
+    "count": 12434,
+    "mae": 2066.25,
+    "rmse": 2899.14404296875,
+    "r2": -0.8754580020904541,
+    "max_abs_error": 6721.00537109375
+  },
+  "test_soh": {
+    "count": 21044,
+    "mae": 0.08782315999269485,
+    "rmse": 0.15267916023731232,
+    "r2": 0.016653001308441162,
+    "max_abs_error": 0.766350507736206
+  },
+  "test_rul": {
+    "count": 9623,
+    "mae": 367.22613525390625,
+    "rmse": 465.0520324707031,
+    "r2": 0.0184171199798584,
+    "max_abs_error": 1321.15087890625
+  },
+  "uncertainty": {
+    "mean_predictive_std": 0.010293740779161453,
+    "error_std_correlation": 0.09755208673916342,
+    "interval_95_coverage": 0.19896407527086105,
+    "interval_95_mean_width": 0.040351465344429016
+  },
+  "epochs_completed": 12,
+  "lookback": 32
+}

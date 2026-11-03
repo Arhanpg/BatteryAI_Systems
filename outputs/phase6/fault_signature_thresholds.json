@@ -1,0 +1,20 @@
+{
+  "CALCE": {
+    "temperature_max": 53.31743797302246,
+    "internal_resistance_change_ohm": 0.07936182245612144,
+    "voltage_std": 0.4148575598571261,
+    "dqdv_peak_height": 968.2037747842722
+  },
+  "MIT": {
+    "temperature_max": 42.79969664000001,
+    "internal_resistance_change_ohm": 0.003060964230000006,
+    "voltage_std": 0.6820640658779352,
+    "dqdv_peak_height": 188395.50932122688
+  },
+  "XJTU": {
+    "temperature_max": 49.5,
+    "internal_resistance_change_ohm": NaN,
+    "voltage_std": 0.3988239231574634,
+    "dqdv_peak_height": 4317.984543874805
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "model": "gru",
+  "device": "cpu",
+  "parameters": 51857,
+  "best_validation_soh": {
+    "count": 28145,
+    "mae": 0.017281508073210716,
+    "rmse": 0.056469596922397614,
+    "r2": 0.9687220454216003,
+    "max_abs_error": 0.9341724514961243
+  },
+  "best_validation_rul": {
+    "count": 0
+  },
+  "test_soh": {
+    "count": 21017,
+    "mae": 0.009342779405415058,
+    "rmse": 0.019079608842730522,
+    "r2": 0.9757075309753418,
+    "max_abs_error": 0.8691667914390564
+  },
+  "test_rul": {
+    "count": 0
+  },
+  "uncertainty": {},
+  "epochs_completed": 20,
+  "lookback": 32
+}

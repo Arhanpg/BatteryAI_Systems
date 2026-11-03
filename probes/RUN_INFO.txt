@@ -1,0 +1,3 @@
+root=D:\Battery datasett
+mode=probe
+seed=42

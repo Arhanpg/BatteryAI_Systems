@@ -1,0 +1,38 @@
+{
+  "pilot_type": "shadow-mode only",
+  "minimum_duration_days": 90,
+  "minimum_batteries": 100,
+  "required_fields": [
+    "event_time_utc",
+    "oem_battery_id",
+    "pack_serial",
+    "vehicle_id",
+    "bms_firmware",
+    "cell_chemistry",
+    "cell_configuration",
+    "pack_nominal_kwh",
+    "odometer_km",
+    "soc_pct",
+    "pack_voltage_v",
+    "pack_current_a",
+    "cell_voltage_min_v",
+    "cell_voltage_max_v",
+    "temperature_max_c",
+    "insulation_or_resistance_ohm",
+    "charge_session_id",
+    "service_outcome",
+    "ground_truth_capacity_ah"
+  ],
+  "acceptance_gates": [
+    "No automated safety/warranty action during shadow mode.",
+    "Battery ID and pack configuration are stable and versioned.",
+    "At least one independently measured capacity/outcome label per enrolled battery where feasible.",
+    "Model abstentions and missing telemetry are reviewed weekly.",
+    "OEM signs data-processing and security agreement before transfer."
+  ],
+  "prohibited_claims": [
+    "Component-level diagnosis without labelled pack-fault evidence.",
+    "Universal performance across OEM batteries without calibration.",
+    "Safety certification or automatic warranty denial."
+  ]
+}

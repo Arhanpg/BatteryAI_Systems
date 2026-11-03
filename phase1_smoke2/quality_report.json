@@ -1,0 +1,14 @@
+{
+  "rows": 1580,
+  "cells": 3,
+  "sources": {
+    "MIT": 1188,
+    "XJTU": 390,
+    "CALCE": 2
+  },
+  "splits": {
+    "train": 1580
+  },
+  "eol_observed_rows": 0,
+  "elapsed_seconds": 178.2
+}

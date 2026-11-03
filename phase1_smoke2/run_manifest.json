@@ -1,0 +1,23 @@
+{
+  "created_at_utc": "2026-09-13T05:28:52.586816+00:00",
+  "config": {
+    "root": "D:\\Battery datasett",
+    "output": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\phase1_smoke2",
+    "work_dir": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\phase1_smoke2_work",
+    "seed": 42,
+    "resume": false,
+    "raw_curves": false,
+    "max_cells": 1
+  },
+  "schemas": {
+    "CALCE": [
+      "Channel_*: V/I/Q/cycle/time/resistance; temp only A123"
+    ],
+    "MIT": [
+      "batch.summary: QDischarge/IR/Tavg/Tmax/Tmin; batch.cycles: V/I/T/t/Qdlin"
+    ],
+    "XJTU": [
+      "summary.discharge_capacity_Ah; data: voltage/current/capacity/temperature/time"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+cell_id,source,split
+CALCE:A123_DST-US06-FUDS-0,CALCE,train
+MIT:2017-05-12_batchdata_updated_struct_errorcorrect_0,MIT,train
+XJTU:drive-download-20260902T190928Z-1-001:Batch-1/2C_battery-1.mat,XJTU,train

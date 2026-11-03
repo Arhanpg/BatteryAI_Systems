@@ -1,0 +1,110 @@
+{
+  "phase": "3.5",
+  "purpose": "all-source public-data LSTM foundation model",
+  "model": "lstm",
+  "rows_after_validity_filter": 184689,
+  "features": [
+    "voltage_mean",
+    "voltage_std",
+    "voltage_min",
+    "voltage_max",
+    "voltage_skew",
+    "voltage_kurtosis",
+    "voltage_slope",
+    "voltage_entropy",
+    "current_mean",
+    "current_std",
+    "current_min",
+    "current_max",
+    "current_skew",
+    "current_kurtosis",
+    "current_slope",
+    "current_entropy",
+    "temperature_mean",
+    "temperature_std",
+    "temperature_max",
+    "temperature_slope",
+    "temperature_entropy",
+    "internal_resistance_ohm",
+    "internal_resistance_change_ohm",
+    "charge_duration_s",
+    "cc_duration_s",
+    "cv_duration_s",
+    "charge_samples",
+    "discharge_samples",
+    "cc_samples",
+    "cv_samples",
+    "dqdv_peak_height",
+    "dqdv_peak_voltage",
+    "qdlin_min",
+    "qdlin_variance",
+    "qdlin_skew",
+    "qdlin_kurtosis",
+    "qdlin_log_abs_min",
+    "temperature_available",
+    "internal_resistance_ohm_available",
+    "temperature_mean_available"
+  ],
+  "feature_count": 40,
+  "raw_curve_input": "raw_voltage_curve_128",
+  "lookback_cycles": 32,
+  "split_unit": "battery cell",
+  "source_rows": {
+    "CALCE": 44169,
+    "MIT": 117716,
+    "XJTU": 22804
+  },
+  "train_source_rows": {
+    "CALCE": 31346,
+    "MIT": 87210,
+    "XJTU": 14877
+  },
+  "validation_source_rows": {
+    "CALCE": 9837,
+    "MIT": 15641,
+    "XJTU": 3733
+  },
+  "test_source_rows": {
+    "CALCE": 2986,
+    "MIT": 14865,
+    "XJTU": 4194
+  },
+  "train_sequences": 128611,
+  "validation_sequences": 28145,
+  "test_sequences": 21017,
+  "device": "cuda",
+  "cuda_available": true,
+  "torch": "2.14.0+cu126",
+  "cuda_build": "12.6",
+  "validation_soh": {
+    "count": 28145,
+    "mae": 0.024293243885040283,
+    "rmse": 0.06316879391670227,
+    "r2": 0.960860550403595
+  },
+  "validation_rul": {
+    "count": 3758,
+    "mae": 35.90797424316406,
+    "rmse": 50.806427001953125,
+    "r2": 0.8803884387016296
+  },
+  "test_soh": {
+    "count": 21017,
+    "mae": 0.011582757346332073,
+    "rmse": 0.028340375050902367,
+    "r2": 0.9464026093482971
+  },
+  "test_rul": {
+    "count": 6365,
+    "mae": 48.829490661621094,
+    "rmse": 72.21354675292969,
+    "r2": 0.916886568069458
+  },
+  "conformal": {
+    "calibration_multiplier": 2.114264726638794,
+    "test_95_coverage": 0.9442831993148404,
+    "mean_interval_width": 0.06899771839380264
+  },
+  "epochs_completed": 17,
+  "deployment_limit": "Public lab-cell foundation only; OEM pack telemetry calibration and field validation are required before operational use."
+}

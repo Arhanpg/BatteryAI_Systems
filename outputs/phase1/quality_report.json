@@ -1,0 +1,22 @@
+{
+  "rows": 189569,
+  "cells": 231,
+  "sources": {
+    "MIT": 117729,
+    "CALCE": 44198,
+    "XJTU": 27642
+  },
+  "splits": {
+    "train": 137213,
+    "validation": 30307,
+    "test": 22049
+  },
+  "eol_observed_rows": 82299,
+  "excluded_known_corrupt_CALCE_cells": [
+    "CALCE:CS2_3",
+    "CALCE:CS2_9",
+    "CALCE:CX2_3",
+    "CALCE:CX2_8"
+  ],
+  "elapsed_seconds": 204.5
+}

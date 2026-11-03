@@ -1,0 +1,33 @@
+{
+  "phase": 7,
+  "status": "shadow_pilot_readiness_complete",
+  "not_a_real_field_pilot": true,
+  "shadow_test_predictions": 21017,
+  "shadow_cells": 32,
+  "action_distribution": {
+    "HEALTHY__CONTINUE_MONITORING": 17273,
+    "MANUAL_REVIEW__UNCERTAINTY_HIGH": 3290,
+    "MONITOR_DEGRADATION": 307,
+    "ABSTAIN__CALIBRATION_REQUIRED": 147
+  },
+  "selected_phase5_deployment": {
+    "candidate": "foundation_lstm",
+    "variant": "gpu_fp16",
+    "device": "cuda",
+    "precision": "fp16",
+    "parameters": 147655,
+    "model_size_bytes": 301430,
+    "model_size_kib": 294.365234375,
+    "size_reduction_pct": 49.4906841873317,
+    "online_latency_ms": 0.8603772000060417,
+    "online_throughput_samples_per_s": 1162.2809158506036,
+    "test_soh_mae": 0.01376064535853082,
+    "test_soh_rmse": 0.027212071958291006,
+    "test_soh_r2": 0.9505853457128272,
+    "test_rul_mae_cycles": 46.39127248253114,
+    "test_rul_rmse_cycles": 72.23044558298541,
+    "test_rul_r2": 0.9168476849606332,
+    "notes": "RTX 3050 FP16 measurement"
+  },
+  "next_external_dependency": "Obtain authorized OEM/fleet BMS/CAN telemetry and independently measured service/capacity outcomes."
+}

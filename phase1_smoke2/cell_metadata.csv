@@ -1,0 +1,4 @@
+source,cell_id,protocol,nominal_capacity_ah,cycles_extracted
+CALCE,CALCE:A123_DST-US06-FUDS-0,A123,,2
+MIT,MIT:2017-05-12_batchdata_updated_struct_errorcorrect_0,2017-05-12_batchdata_updated_struct_errorcorrect,,1188
+XJTU,XJTU:drive-download-20260902T190928Z-1-001:Batch-1/2C_battery-1.mat,Batch-1,,390

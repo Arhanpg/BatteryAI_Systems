@@ -1,0 +1,19 @@
+# Python and local runtime caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+tmp/
+
+# Raw extraction/workspace files. Reproducible artifacts remain under outputs/.
+work/
+phase1_smoke2_work/
+xjtu_smoke_work/
+
+# Duplicate archives. Their unpacked code and output artifacts are versioned directly.
+code.zip
+outputs.zip
+
+# Local process/database sidecars
+*.db-journal

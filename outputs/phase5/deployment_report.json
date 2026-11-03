@@ -1,0 +1,449 @@
+{
+  "phase": 5,
+  "models": {
+    "foundation_lstm": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase3\\foundation_mixed_lstm\\foundation_lstm_selected.pt",
+    "partial_robust_lstm": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase4\\partial_robust_lstm.pt"
+  },
+  "evaluation_data": "phase5\\Document from Arhan Ghosarwade.csv",
+  "test_sequences": 21017,
+  "features": [
+    "voltage_mean",
+    "voltage_std",
+    "voltage_min",
+    "voltage_max",
+    "voltage_skew",
+    "voltage_kurtosis",
+    "voltage_slope",
+    "voltage_entropy",
+    "current_mean",
+    "current_std",
+    "current_min",
+    "current_max",
+    "current_skew",
+    "current_kurtosis",
+    "current_slope",
+    "current_entropy",
+    "temperature_mean",
+    "temperature_std",
+    "temperature_max",
+    "temperature_slope",
+    "temperature_entropy",
+    "internal_resistance_ohm",
+    "internal_resistance_change_ohm",
+    "charge_duration_s",
+    "cc_duration_s",
+    "cv_duration_s",
+    "charge_samples",
+    "discharge_samples",
+    "cc_samples",
+    "cv_samples",
+    "dqdv_peak_height",
+    "dqdv_peak_voltage",
+    "qdlin_min",
+    "qdlin_variance",
+    "qdlin_skew",
+    "qdlin_kurtosis",
+    "qdlin_log_abs_min",
+    "temperature_available",
+    "internal_resistance_ohm_available",
+    "temperature_mean_available"
+  ],
+  "lookback": 32,
+  "calibration_samples": 256,
+  "hardware": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "torch": "2.14.0+cu126",
+    "cuda_build": "12.6"
+  },
+  "limits": [
+    "CPU INT8 uses PyTorch dynamic quantization.",
+    "GPU INT8/TensorRT and real MCU deployment are not claimed without target hardware/runtime.",
+    "Pruning is a sparsity study; unstructured masks do not guarantee dense-hardware speed-up.",
+    "Binary neural networks are excluded from the deployment candidate because no safety/accuracy validation exists.",
+    "Every reported accuracy is measured across the complete Phase 1 test sequences."
+  ],
+  "candidates": {
+    "foundation_lstm": {
+      "fp32_state_bytes": 596781,
+      "parameters": 147655,
+      "onnx": {
+        "exported": true,
+        "path": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase5\\foundation_lstm.onnx",
+        "bytes": 95631
+      },
+      "cpu_fp32_online": {
+        "device": "cpu",
+        "precision": "fp32",
+        "batch_size": 1,
+        "iterations": 250,
+        "mean_latency_ms": 1.2817299999878742,
+        "throughput_samples_per_s": 780.1955170039404,
+        "serialized_state_bytes": 597037,
+        "parameters": 147655
+      },
+      "cpu_fp32_fleet": {
+        "device": "cpu",
+        "precision": "fp32",
+        "batch_size": 256,
+        "iterations": 100,
+        "mean_latency_ms": 168.10678499998176,
+        "throughput_samples_per_s": 1522.8415676382592,
+        "serialized_state_bytes": 597037
+      },
+      "cpu_fp32_accuracy": {
+        "soh": {
+          "count": 21017,
+          "mae": 0.013762693219221857,
+          "rmse": 0.02721102542903358,
+          "r2": 0.950589146444144
+        },
+        "rul": {
+          "count": 6365,
+          "mae": 46.392515030491566,
+          "rmse": 72.22705860950728,
+          "r2": 0.9168554830042507
+        }
+      },
+      "cpu_int8_online": {
+        "device": "cpu",
+        "precision": "int8_dynamic",
+        "batch_size": 1,
+        "iterations": 250,
+        "mean_latency_ms": 3.411913199990522,
+        "throughput_samples_per_s": 293.0906917569819,
+        "serialized_state_bytes": 193231,
+        "parameters": 147655
+      },
+      "cpu_int8_fleet": {
+        "device": "cpu",
+        "precision": "int8_dynamic",
+        "batch_size": 256,
+        "iterations": 100,
+        "mean_latency_ms": 175.96742800000357,
+        "throughput_samples_per_s": 1454.8146944558105,
+        "serialized_state_bytes": 193231
+      },
+      "cpu_int8_accuracy": {
+        "soh": {
+          "count": 21017,
+          "mae": 0.015581441617161766,
+          "rmse": 0.030775212245712544,
+          "r2": 0.9367974423490241
+        },
+        "rul": {
+          "count": 6365,
+          "mae": 47.9470541294035,
+          "rmse": 75.50501138561887,
+          "r2": 0.9091373682287246
+        }
+      },
+      "int8_output_delta_calibration_batch": {
+        "soh_mean_abs_delta": 0.0030104764737188816,
+        "rul_normalized_mean_abs_delta": 0.04005692899227142
+      },
+      "pruned_30pct": {
+        "target_prune_amount": 0.3,
+        "actual_zero_fraction": 0.05604280158877373,
+        "output_delta_calibration_batch": {
+          "soh_mean_abs_delta": 0.00757428165525198,
+          "rul_normalized_mean_abs_delta": 0.12268054485321045
+        },
+        "cpu_online": {
+          "device": "cpu",
+          "precision": "fp32_pruned",
+          "batch_size": 1,
+          "iterations": 250,
+          "mean_latency_ms": 1.5788635999779217,
+          "throughput_samples_per_s": 633.3669355693447,
+          "serialized_state_bytes": 597037,
+          "parameters": 147655
+        },
+        "accuracy": {
+          "soh": {
+            "count": 21017,
+            "mae": 0.02102440708004147,
+            "rmse": 0.030600799897365156,
+            "r2": 0.9375117880518832
+          },
+          "rul": {
+            "count": 6365,
+            "mae": 71.93053924286356,
+            "rmse": 123.22175008593409,
+            "r2": 0.7580038246140782
+          }
+        }
+      },
+      "gpu_fp32_online": {
+        "device": "cuda",
+        "precision": "fp32",
+        "batch_size": 1,
+        "iterations": 250,
+        "mean_latency_ms": 1.2750727999955416,
+        "throughput_samples_per_s": 784.2689452739456,
+        "serialized_state_bytes": 596726,
+        "parameters": 147655
+      },
+      "gpu_fp32_fleet": {
+        "device": "cuda",
+        "precision": "fp32",
+        "batch_size": 256,
+        "iterations": 100,
+        "mean_latency_ms": 15.877774000109639,
+        "throughput_samples_per_s": 16123.16688713621,
+        "serialized_state_bytes": 596726
+      },
+      "gpu_fp16_online": {
+        "device": "cuda",
+        "precision": "fp16",
+        "batch_size": 1,
+        "iterations": 250,
+        "mean_latency_ms": 0.8603772000060417,
+        "throughput_samples_per_s": 1162.2809158506036,
+        "serialized_state_bytes": 301430,
+        "parameters": 147655
+      },
+      "gpu_fp16_fleet": {
+        "device": "cuda",
+        "precision": "fp16",
+        "batch_size": 256,
+        "iterations": 100,
+        "mean_latency_ms": 9.227344000100857,
+        "throughput_samples_per_s": 27743.628068618866,
+        "serialized_state_bytes": 301430
+      },
+      "gpu_fp32_accuracy": {
+        "soh": {
+          "count": 21017,
+          "mae": 0.01376095876220337,
+          "rmse": 0.027205759901505054,
+          "r2": 0.9506082672992182
+        },
+        "rul": {
+          "count": 6365,
+          "mae": 46.391771069756665,
+          "rmse": 72.22515206582644,
+          "r2": 0.9168598723997032
+        }
+      },
+      "gpu_fp16_accuracy": {
+        "soh": {
+          "count": 21017,
+          "mae": 0.01376064535853082,
+          "rmse": 0.027212071958291006,
+          "r2": 0.9505853457128272
+        },
+        "rul": {
+          "count": 6365,
+          "mae": 46.39127248253114,
+          "rmse": 72.23044558298541,
+          "r2": 0.9168476849606332
+        }
+      }
+    },
+    "partial_robust_lstm": {
+      "fp32_state_bytes": 596781,
+      "parameters": 147655,
+      "onnx": {
+        "exported": true,
+        "path": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase5\\partial_robust_lstm.onnx",
+        "bytes": 95644
+      },
+      "cpu_fp32_online": {
+        "device": "cpu",
+        "precision": "fp32",
+        "batch_size": 1,
+        "iterations": 250,
+        "mean_latency_ms": 1.2764040000038221,
+        "throughput_samples_per_s": 783.4510076723401,
+        "serialized_state_bytes": 597037,
+        "parameters": 147655
+      },
+      "cpu_fp32_fleet": {
+        "device": "cpu",
+        "precision": "fp32",
+        "batch_size": 256,
+        "iterations": 100,
+        "mean_latency_ms": 162.6241320000554,
+        "throughput_samples_per_s": 1574.1821146194513,
+        "serialized_state_bytes": 597037
+      },
+      "cpu_fp32_accuracy": {
+        "soh": {
+          "count": 21017,
+          "mae": 0.01485558510501633,
+          "rmse": 0.026062049559564645,
+          "r2": 0.9546737622469862
+        },
+        "rul": {
+          "count": 6365,
+          "mae": 50.345072605323345,
+          "rmse": 76.24455208740719,
+          "r2": 0.9073487267888123
+        }
+      },
+      "cpu_int8_online": {
+        "device": "cpu",
+        "precision": "int8_dynamic",
+        "batch_size": 1,
+        "iterations": 250,
+        "mean_latency_ms": 3.3200788000249304,
+        "throughput_samples_per_s": 301.19767036628497,
+        "serialized_state_bytes": 193231,
+        "parameters": 147655
+      },
+      "cpu_int8_fleet": {
+        "device": "cpu",
+        "precision": "int8_dynamic",
+        "batch_size": 256,
+        "iterations": 100,
+        "mean_latency_ms": 173.01683500001673,
+        "throughput_samples_per_s": 1479.6248006731555,
+        "serialized_state_bytes": 193231
+      },
+      "cpu_int8_accuracy": {
+        "soh": {
+          "count": 21017,
+          "mae": 0.01663851712345538,
+          "rmse": 0.028291502546620835,
+          "r2": 0.9465872957807635
+        },
+        "rul": {
+          "count": 6365,
+          "mae": 49.3712731803016,
+          "rmse": 77.14476766680353,
+          "r2": 0.9051479530096642
+        }
+      },
+      "int8_output_delta_calibration_batch": {
+        "soh_mean_abs_delta": 0.002536613028496504,
+        "rul_normalized_mean_abs_delta": 0.02610049396753311
+      },
+      "pruned_30pct": {
+        "target_prune_amount": 0.3,
+        "actual_zero_fraction": 0.05604280158877373,
+        "output_delta_calibration_batch": {
+          "soh_mean_abs_delta": 0.0005390881560742855,
+          "rul_normalized_mean_abs_delta": 0.06035100668668747
+        },
+        "cpu_online": {
+          "device": "cpu",
+          "precision": "fp32_pruned",
+          "batch_size": 1,
+          "iterations": 250,
+          "mean_latency_ms": 1.432565999974031,
+          "throughput_samples_per_s": 698.0481178655137,
+          "serialized_state_bytes": 597037,
+          "parameters": 147655
+        },
+        "accuracy": {
+          "soh": {
+            "count": 21017,
+            "mae": 0.016184362893273692,
+            "rmse": 0.026141548159933095,
+            "r2": 0.9543968179305076
+          },
+          "rul": {
+            "count": 6365,
+            "mae": 79.60410182095848,
+            "rmse": 145.39707981630943,
+            "r2": 0.6630657770413355
+          }
+        }
+      },
+      "gpu_fp32_online": {
+        "device": "cuda",
+        "precision": "fp32",
+        "batch_size": 1,
+        "iterations": 250,
+        "mean_latency_ms": 1.2443047999986447,
+        "throughput_samples_per_s": 803.6616108859254,
+        "serialized_state_bytes": 596726,
+        "parameters": 147655
+      },
+      "gpu_fp32_fleet": {
+        "device": "cuda",
+        "precision": "fp32",
+        "batch_size": 256,
+        "iterations": 100,
+        "mean_latency_ms": 15.19005099995411,
+        "throughput_samples_per_s": 16853.136306176548,
+        "serialized_state_bytes": 596726
+      },
+      "gpu_fp16_online": {
+        "device": "cuda",
+        "precision": "fp16",
+        "batch_size": 1,
+        "iterations": 250,
+        "mean_latency_ms": 1.0801659999997355,
+        "throughput_samples_per_s": 925.783629553462,
+        "serialized_state_bytes": 301430,
+        "parameters": 147655
+      },
+      "gpu_fp16_fleet": {
+        "device": "cuda",
+        "precision": "fp16",
+        "batch_size": 256,
+        "iterations": 100,
+        "mean_latency_ms": 9.205280000023777,
+        "throughput_samples_per_s": 27810.126362189825,
+        "serialized_state_bytes": 301430
+      },
+      "gpu_fp32_accuracy": {
+        "soh": {
+          "count": 21017,
+          "mae": 0.014854883418219547,
+          "rmse": 0.02606132063862963,
+          "r2": 0.9546762976409502
+        },
+        "rul": {
+          "count": 6365,
+          "mae": 50.338510453860216,
+          "rmse": 76.24231021192254,
+          "r2": 0.907354175297816
+        }
+      },
+      "gpu_fp16_accuracy": {
+        "soh": {
+          "count": 21017,
+          "mae": 0.014842199869147261,
+          "rmse": 0.02604195810728175,
+          "r2": 0.9547436200622247
+        },
+        "rul": {
+          "count": 6365,
+          "mae": 50.33227938938965,
+          "rmse": 76.23524900425576,
+          "r2": 0.9073713353526932
+        }
+      }
+    }
+  },
+  "recommendation": {
+    "selected_candidate": "partial_robust_lstm",
+    "default_format": "CPU dynamic INT8 if its output drift is acceptable; otherwise FP32/FP16.",
+    "reason": "Phase 4 improves complete and partial-telemetry SOH while retaining the same deployable architecture.",
+    "required_before_production": "Benchmark on the actual gateway/NPU/MCU target and validate against OEM pack telemetry."
+  },
+  "best_measured_variant_by_soh_mae": {
+    "candidate": "foundation_lstm",
+    "variant": "gpu_fp16",
+    "device": "cuda",
+    "precision": "fp16",
+    "parameters": 147655,
+    "model_size_bytes": 301430,
+    "model_size_kib": 294.365234375,
+    "size_reduction_pct": 49.4906841873317,
+    "online_latency_ms": 0.8603772000060417,
+    "online_throughput_samples_per_s": 1162.2809158506036,
+    "test_soh_mae": 0.01376064535853082,
+    "test_soh_rmse": 0.027212071958291006,
+    "test_soh_r2": 0.9505853457128272,
+    "test_rul_mae_cycles": 46.39127248253114,
+    "test_rul_rmse_cycles": 72.23044558298541,
+    "test_rul_r2": 0.9168476849606332,
+    "notes": "RTX 3050 FP16 measurement"
+  }
+}
