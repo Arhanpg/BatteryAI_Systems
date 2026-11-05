@@ -1,0 +1,31 @@
+{
+  "gate": "Gate 1 \u2014 data integrity",
+  "hard_checks": {
+    "missing_sources": [],
+    "cells_in_multiple_splits": 0,
+    "duplicate_source_cell_cycle_rows": 0,
+    "nonmonotonic_cells": 0,
+    "nonfinite_or_negative_soh": 0,
+    "negative_rul_at_or_before_eol": 0
+  },
+  "hard_checks_pass": true,
+  "review_required": [
+    "SOH values above 1.30: 4880 rows. These require source/label interpretation, not automatic deletion.",
+    "CALCE A123 characterisation protocols require documented inclusion rationale before a confirmatory paper claim.",
+    "XJTU Batch-6 cells require raw-source semantic audit before a claim that all shifts are electrochemical domain shift."
+  ],
+  "audit_summary": {
+    "rows": 189569,
+    "cells": 231,
+    "source_cells": {
+      "MIT": 141,
+      "XJTU": 55,
+      "CALCE": 35
+    },
+    "flagged_records": 4880,
+    "cells_with_warnings": 37,
+    "exclusion_rows_retained_in_model_ready": 0
+  },
+  "decision": "CONDITIONAL_PASS",
+  "decision_reason": "Hard split/order/schema invariants pass; protocol/label warnings remain mandatory research-review items."
+}

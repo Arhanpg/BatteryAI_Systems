@@ -1,0 +1,192 @@
+{
+  "aggregation": "source files preserve seed/run provenance; no unavailable metric was synthesized.",
+  "tables": [
+    {
+      "file": "table_01_dataset_summary.csv",
+      "rows": 3,
+      "columns": [
+        "source",
+        "cells",
+        "rows",
+        "eol_observed_cells"
+      ]
+    },
+    {
+      "file": "table_02_label_quality.csv",
+      "rows": 231,
+      "columns": [
+        "source",
+        "cell_id",
+        "protocol",
+        "rows",
+        "soh_min",
+        "soh_median",
+        "soh_max",
+        "soh_label_bases",
+        "eol_observed"
+      ]
+    },
+    {
+      "file": "table_03_lodo_soh.csv",
+      "rows": 6,
+      "columns": [
+        "source",
+        "mode",
+        "model",
+        "label_mode",
+        "availability_masks_included",
+        "seeds",
+        "validation_soh_rmse_mean",
+        "validation_soh_rmse_std",
+        "test_soh_mae_mean",
+        "test_soh_mae_std",
+        "test_soh_rmse_mean",
+        "test_soh_rmse_std",
+        "test_rul_mae_mean",
+        "test_rul_count"
+      ]
+    },
+    {
+      "file": "table_05_few_shot_results.csv",
+      "rows": 6,
+      "columns": [
+        "source",
+        "mode",
+        "model",
+        "label_mode",
+        "availability_masks_included",
+        "seeds",
+        "validation_soh_rmse_mean",
+        "validation_soh_rmse_std",
+        "test_soh_mae_mean",
+        "test_soh_mae_std",
+        "test_soh_rmse_mean",
+        "test_soh_rmse_std",
+        "test_rul_mae_mean",
+        "test_rul_count"
+      ]
+    },
+    {
+      "file": "table_10_rul_results.csv",
+      "rows": 12,
+      "columns": [
+        "source",
+        "mode",
+        "model",
+        "label_mode",
+        "availability_masks_included",
+        "test_rul_mae_mean",
+        "test_rul_count"
+      ]
+    },
+    {
+      "file": "table_12_ablation_results.csv",
+      "rows": 6,
+      "columns": [
+        "source",
+        "mode",
+        "model",
+        "label_mode",
+        "availability_masks_included",
+        "seeds",
+        "validation_soh_rmse_mean",
+        "validation_soh_rmse_std",
+        "test_soh_mae_mean",
+        "test_soh_mae_std",
+        "test_soh_rmse_mean",
+        "test_soh_rmse_std",
+        "test_rul_mae_mean",
+        "test_rul_count"
+      ]
+    },
+    {
+      "file": "table_04_baseline_comparison.csv",
+      "rows": 6,
+      "columns": [
+        "heldout_source",
+        "label_mode",
+        "availability_masks_included",
+        "family",
+        "validation_soh_rmse",
+        "test_soh_mae",
+        "test_soh_rmse",
+        "test_soh_r2",
+        "test_cells"
+      ]
+    },
+    {
+      "file": "table_06_partial_telemetry.csv",
+      "rows": 40,
+      "columns": [
+        "seed",
+        "candidate",
+        "telemetry_fraction",
+        "soh_count",
+        "soh_mae",
+        "soh_rmse",
+        "soh_r2",
+        "rul_count",
+        "rul_mae",
+        "rul_rmse",
+        "rul_r2"
+      ]
+    },
+    {
+      "file": "table_07_conformal_calibration.csv",
+      "rows": 5,
+      "columns": [
+        "seed",
+        "multiplier",
+        "test_95_coverage",
+        "mean_interval_width",
+        "note"
+      ]
+    },
+    {
+      "file": "table_08_ood_detection.csv",
+      "rows": 15,
+      "columns": [
+        "seed",
+        "heldout_source",
+        "positive_test_sequences",
+        "negative_test_sequences",
+        "auroc",
+        "threshold_at_train_99pct",
+        "tpr_at_threshold",
+        "fpr_at_threshold",
+        "note"
+      ]
+    },
+    {
+      "file": "table_11_deployment_comparison.csv",
+      "rows": 10,
+      "columns": [
+        "candidate",
+        "variant",
+        "device",
+        "precision",
+        "parameters",
+        "model_size_bytes",
+        "model_size_kib",
+        "size_reduction_pct",
+        "online_latency_ms",
+        "online_throughput_samples_per_s",
+        "test_soh_mae",
+        "test_soh_rmse",
+        "test_soh_r2",
+        "test_rul_mae_cycles",
+        "test_rul_rmse_cycles",
+        "test_rul_r2",
+        "notes"
+      ]
+    },
+    {
+      "file": "table_09_selective_prediction.csv",
+      "rows": 1,
+      "columns": [
+        "status",
+        "reason"
+      ]
+    }
+  ]
+}

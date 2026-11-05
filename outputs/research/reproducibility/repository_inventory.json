@@ -1,0 +1,75 @@
+{
+  "created_at_utc": "2026-11-05T12:58:32.501664+00:00",
+  "repository_root": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT",
+  "git": {
+    "head": {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stdout": "86ea005a0e7f4f86c160bc1dbe043dc0ffa122df",
+      "stderr": ""
+    },
+    "status": {
+      "command": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "returncode": 0,
+      "stdout": "## main...origin/main\n M RESEARCH_PROTOCOL.md\n M RESEARCH_RUNBOOK.md\n?? DATA_ACCESS_GUIDE.md\n?? FINAL_RESEARCH_EXECUTION_GUIDE_WINDOWS.md\n?? outputs/experiments/\n?? outputs/research/data_integrity/\n?? outputs/research/publication/\n?? outputs/research/reproducibility/\n?? reports/\n?? research/audit_dataset.py\n?? research/audit_raw_sources.py\n?? research/audit_repository.py\n?? research/build_experiment_registry.py\n?? research/build_publication_tables.py\n?? research/generate_decision_report.py\n?? research/validate_dataset.py\n?? research/verify_research.py\n?? scripts/",
+      "stderr": ""
+    },
+    "lfs_files": {
+      "command": [
+        "git",
+        "lfs",
+        "ls-files",
+        "--size"
+      ],
+      "returncode": 0,
+      "stdout": "2dc608de12 * outputs/phase1/model_ready_all_sources.csv (467 MB)\n46a596820a * outputs/phase1/model_ready_all_sources.parquet (190 MB)\n7471185fc6 * phase5/Document from Arhan Ghosarwade.csv (297 MB)",
+      "stderr": ""
+    },
+    "lfs_status": {
+      "command": [
+        "git",
+        "lfs",
+        "status"
+      ],
+      "returncode": 0,
+      "stdout": "On branch main\nObjects to be pushed to origin/main:\n\n\nObjects to be committed:\n\n\nObjects not staged for commit:\n\n\tRESEARCH_PROTOCOL.md (Git: 2007f34 -> File: eca405d)\n\tRESEARCH_RUNBOOK.md (Git: 8751c6f -> File: 7bb8343)",
+      "stderr": ""
+    }
+  },
+  "environment": {
+    "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "disk": {
+      "total": 53370417152,
+      "used": 34473279488,
+      "free": 18897137664
+    }
+  },
+  "files": {
+    "requirements.txt": {
+      "bytes": 82,
+      "sha256": "e18005ef5ce6dcb3f71bf3b9a80944f9ff4091dbad19309e0fff0e51ce6d5adc"
+    },
+    "RESEARCH_PROTOCOL.md": {
+      "bytes": 2895,
+      "sha256": "eca405d143a84e793f99f903a7859edb35387d71dc282467c8d240733e165b1d"
+    },
+    "RESEARCH_RUNBOOK.md": {
+      "bytes": 5005,
+      "sha256": "7bb8343db4cf1bd1fd42f0ed6ad9a0fbe41bcf7d90e3c6456023c656ae7e5d4e"
+    }
+  },
+  "experiments": {
+    "phase3_research_metrics": 95,
+    "phase4_research_metrics": 5
+  }
+}

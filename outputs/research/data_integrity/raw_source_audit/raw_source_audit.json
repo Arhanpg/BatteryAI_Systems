@@ -1,0 +1,26 @@
+{
+  "raw_provenance": "Phase 1 inventory.csv and per-row source_file/source_member fields",
+  "archive_summary": [
+    {
+      "source": "CALCE",
+      "archives": 91,
+      "members": 2153,
+      "bytes": 4656952721
+    },
+    {
+      "source": "MIT",
+      "archives": 5,
+      "members": 713,
+      "bytes": 17932712399
+    },
+    {
+      "source": "XJTU",
+      "archives": 5,
+      "members": 245,
+      "bytes": 3364930398
+    }
+  ],
+  "calce_a123_cells_requiring_role_review": 16,
+  "xjtu_batch6_cells_requiring_semantic_review": 8,
+  "limit": "This produces reproducible provenance and review queues. It does not substitute for consulting original dataset documentation or a controlled raw-archive re-extraction."
+}

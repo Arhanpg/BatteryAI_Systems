@@ -1,0 +1,13 @@
+source,mode,model,label_mode,availability_masks_included,test_rul_mae_mean,test_rul_count
+CALCE,few_shot,gru,native,True,72.57903137207032,1336.0
+CALCE,few_shot,lstm,native,True,147.3028823852539,1336.0
+CALCE,zero_shot,gru,native,True,106.84959106445312,1336.0
+CALCE,zero_shot,lstm,native,True,230.2771255493164,1336.0
+MIT,few_shot,gru,native,True,147.45899658203126,16717.0
+MIT,few_shot,lstm,native,True,156.9173370361328,16717.0
+MIT,zero_shot,gru,native,True,247.92794189453124,16717.0
+MIT,zero_shot,lstm,native,True,230.75078430175785,16717.0
+XJTU,few_shot,gru,native,True,350.95838317871096,5815.0
+XJTU,few_shot,lstm,native,True,197.877734375,5815.0
+XJTU,zero_shot,gru,native,True,2894.41259765625,5815.0
+XJTU,zero_shot,lstm,native,True,459.0923675537109,5815.0

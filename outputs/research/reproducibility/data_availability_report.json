@@ -1,0 +1,73 @@
+{
+  "created_at_utc": "2026-11-05T12:58:32.501664+00:00",
+  "data_root": "D:\\Battery datasett",
+  "model_ready": [
+    {
+      "path": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase1\\model_ready_all_sources.csv",
+      "exists": true,
+      "required_columns": [
+        "cell_id",
+        "source",
+        "cycle_index",
+        "split",
+        "soh",
+        "rul_cycles",
+        "eol_observed",
+        "raw_voltage_curve_128"
+      ],
+      "size_bytes": 466684923,
+      "is_git_lfs_pointer": false,
+      "sha256": "2dc608de125f8406cc096cc0c70eafbf145fc3027fb135cb5725bee1ad52243e",
+      "readable": true,
+      "schema_missing_columns": [
+        "cell_id",
+        "cycle_index",
+        "eol_observed",
+        "raw_voltage_curve_128",
+        "rul_cycles",
+        "soh",
+        "source",
+        "split"
+      ]
+    },
+    {
+      "path": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase1\\model_ready_all_sources.parquet",
+      "exists": true,
+      "required_columns": [
+        "cell_id",
+        "source",
+        "cycle_index",
+        "split",
+        "soh",
+        "rul_cycles",
+        "eol_observed",
+        "raw_voltage_curve_128"
+      ],
+      "size_bytes": 190457694,
+      "is_git_lfs_pointer": false,
+      "sha256": "46a596820a4f1188a72bf3e5a44d6a5af3de31b605c84b47505fb2f502094f75",
+      "readable": true
+    }
+  ],
+  "raw_source_directories": {
+    "University of maryland": {
+      "path": "D:\\Battery datasett\\University of maryland",
+      "exists": true,
+      "file_count": 91
+    },
+    "MIT Standford": {
+      "path": "D:\\Battery datasett\\MIT Standford",
+      "exists": true,
+      "file_count": 8
+    },
+    "XJTU Dataset": {
+      "path": "D:\\Battery datasett\\XJTU Dataset",
+      "exists": true,
+      "file_count": 5
+    }
+  },
+  "run_eligibility": {
+    "phase3_to_phase5": true,
+    "reason": "Model-ready CSV/Parquet exist, are not LFS pointers, and have readable signatures/schema."
+  }
+}

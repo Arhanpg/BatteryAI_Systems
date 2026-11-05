@@ -9,6 +9,19 @@ $py = 'D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Scripts\pyt
 & $py -m pip install -r .\requirements-phase5.txt
 ```
 
+## 0. Mandatory repository and data gate
+
+```powershell
+& $py -B .\research\audit_repository.py --data-root 'D:\Battery datasett'
+& $py -B .\research\audit_dataset.py
+& $py -B .\research\audit_raw_sources.py
+& $py -B .\research\validate_dataset.py
+& $py -B .\research\build_experiment_registry.py
+& $py -B .\research\verify_research.py
+```
+
+Proceed only when `outputs\research\data_integrity\validation_gate.json` is `CONDITIONAL_PASS` or `PASS`. A conditional pass means documented scientific review conditions remain; do not silently discard them.
+
 ## 1. Label audit (CPU, a few minutes)
 
 ```powershell
@@ -84,7 +97,16 @@ If the laptop turns off, run the same command again. `--resume` checks for a
 matching metrics/config/checkpoint/prediction set and skips complete runs; it
 does not silently treat a half-written output directory as complete.
 
-## 8. Commit and push after successful runs
+## 8. Publication tables and decision report
+
+```powershell
+& $py -B .\research\build_publication_tables.py
+& $py -B .\research\generate_decision_report.py
+```
+
+Tables are written to `outputs\research\publication\final\`. Any unmeasured study is labeled `NOT_MEASURED`; it must not be represented as an achieved result.
+
+## 9. Commit and push after successful runs
 
 ```powershell
 git status

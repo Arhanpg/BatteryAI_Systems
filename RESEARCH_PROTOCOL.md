@@ -3,6 +3,15 @@
 This protocol replaces the exploratory Phase 3–5 interpretation for paper use.
 It must be completed before reporting final performance claims.
 
+## Data gate status (current local evidence)
+
+The model-ready data passed hard cell-split, cycle-order, and finite-target checks
+with a **CONDITIONAL_PASS** decision. It has 231 cells and 189,569 rows. The
+remaining review conditions are: SOH above 1.30 must be interpreted as a label
+reference issue rather than deleted automatically; CALCE A123 records require a
+documented characterisation-protocol inclusion rationale; and XJTU Batch-6 needs
+source-semantic review before being described as electrochemical domain shift.
+
 ## Fixed evaluation rules
 
 - Splits are by battery cell, never by row/cycle.

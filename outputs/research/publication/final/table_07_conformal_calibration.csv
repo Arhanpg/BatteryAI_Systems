@@ -1,0 +1,6 @@
+seed,multiplier,test_95_coverage,mean_interval_width,note
+11,2.517385244369507,0.8787172289099301,0.06681966781616211,Empirical full-input test coverage only; no domain-shift guarantee.
+22,2.267059564590454,0.8918018746728839,0.06988578289747238,Empirical full-input test coverage only; no domain-shift guarantee.
+33,2.477261781692505,0.8972260550982538,0.0686345100402832,Empirical full-input test coverage only; no domain-shift guarantee.
+44,2.423539400100708,0.9107389256316315,0.06910859048366547,Empirical full-input test coverage only; no domain-shift guarantee.
+55,2.6568970680236816,0.8805728695817672,0.07685909420251846,Empirical full-input test coverage only; no domain-shift guarantee.

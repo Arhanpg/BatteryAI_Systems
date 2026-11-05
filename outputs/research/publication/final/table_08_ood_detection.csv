@@ -1,0 +1,16 @@
+seed,heldout_source,positive_test_sequences,negative_test_sequences,auroc,threshold_at_train_99pct,tpr_at_threshold,fpr_at_threshold,note
+11,CALCE,2886,18131,0.9978446688501291,1563.4908447265625,0.9528759528759528,0.02487452429540566,AUROC measures public-source shift screening only; it is not evidence of real-world/OEM OOD detection.
+11,MIT,14193,6824,1.0,328.8681640625,1.0,0.0,AUROC measures public-source shift screening only; it is not evidence of real-world/OEM OOD detection.
+11,XJTU,3938,17079,0.8323757838986283,32971.33203125,0.0,0.006967621055096903,AUROC measures public-source shift screening only; it is not evidence of real-world/OEM OOD detection.
+22,CALCE,2886,18131,0.9978446688501291,1563.4908447265625,0.9528759528759528,0.02487452429540566,AUROC measures public-source shift screening only; it is not evidence of real-world/OEM OOD detection.
+22,MIT,14193,6824,1.0,328.8681640625,1.0,0.0,AUROC measures public-source shift screening only; it is not evidence of real-world/OEM OOD detection.
+22,XJTU,3938,17079,0.8323757838986283,32971.33203125,0.0,0.006967621055096903,AUROC measures public-source shift screening only; it is not evidence of real-world/OEM OOD detection.
+33,CALCE,2886,18131,0.9978446688501291,1563.4908447265625,0.9528759528759528,0.02487452429540566,AUROC measures public-source shift screening only; it is not evidence of real-world/OEM OOD detection.
+33,MIT,14193,6824,1.0,328.8681640625,1.0,0.0,AUROC measures public-source shift screening only; it is not evidence of real-world/OEM OOD detection.
+33,XJTU,3938,17079,0.8323757838986283,32971.33203125,0.0,0.006967621055096903,AUROC measures public-source shift screening only; it is not evidence of real-world/OEM OOD detection.
+44,CALCE,2886,18131,0.9978446688501291,1563.4908447265625,0.9528759528759528,0.02487452429540566,AUROC measures public-source shift screening only; it is not evidence of real-world/OEM OOD detection.
+44,MIT,14193,6824,1.0,328.8681640625,1.0,0.0,AUROC measures public-source shift screening only; it is not evidence of real-world/OEM OOD detection.
+44,XJTU,3938,17079,0.8323757838986283,32971.33203125,0.0,0.006967621055096903,AUROC measures public-source shift screening only; it is not evidence of real-world/OEM OOD detection.
+55,CALCE,2886,18131,0.9978446688501291,1563.4908447265625,0.9528759528759528,0.02487452429540566,AUROC measures public-source shift screening only; it is not evidence of real-world/OEM OOD detection.
+55,MIT,14193,6824,1.0,328.8681640625,1.0,0.0,AUROC measures public-source shift screening only; it is not evidence of real-world/OEM OOD detection.
+55,XJTU,3938,17079,0.8323757838986283,32971.33203125,0.0,0.006967621055096903,AUROC measures public-source shift screening only; it is not evidence of real-world/OEM OOD detection.
