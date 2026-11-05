@@ -1,0 +1,40 @@
+{
+  "purpose": "Target-definition sensitivity audit; not a claim that relative-early is the correct universal SOH label.",
+  "data": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase1\\model_ready_all_sources.csv",
+  "sources": [
+    {
+      "source": "CALCE",
+      "rows": 44198,
+      "cells": 35,
+      "native_mean": 0.45898707723726684,
+      "native_std": 0.29812625747597504,
+      "relative_early_mean": 0.8586167295212416,
+      "relative_early_std": 0.4743310700843028,
+      "label_difference_mae": 0.40872046131981965,
+      "label_difference_bias": -0.3996296522839747
+    },
+    {
+      "source": "MIT",
+      "rows": 117729,
+      "cells": 141,
+      "native_mean": 0.9649044546624479,
+      "native_std": 0.046556187067016676,
+      "relative_early_mean": 0.9649044546624479,
+      "relative_early_std": 0.04655618706701668,
+      "label_difference_mae": 4.418674246943093e-17,
+      "label_difference_bias": 6.035409591180594e-20
+    },
+    {
+      "source": "XJTU",
+      "rows": 27642,
+      "cells": 55,
+      "native_mean": 1.0744892794732817,
+      "native_std": 0.2683773338326467,
+      "relative_early_mean": 1.0744892794732817,
+      "relative_early_std": 0.2683773338326468,
+      "label_difference_mae": 4.4795302053557523e-17,
+      "label_difference_bias": -1.4182032776034397e-17
+    }
+  ],
+  "next_experiment": "Run matched LODO experiments with --label-mode native and --label-mode relative_early. If CALCE improves only after harmonisation, report label definition as a confound rather than calling it pure domain shift."
+}

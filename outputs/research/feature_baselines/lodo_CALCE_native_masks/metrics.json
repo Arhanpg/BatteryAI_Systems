@@ -1,0 +1,79 @@
+{
+  "protocol": "Phase 3 cell-disjoint LODO partitions; previous-cycle engineered features only",
+  "holdout_source": "CALCE",
+  "label_mode": "native",
+  "availability_masks_included": true,
+  "selected": [
+    {
+      "family": "ridge",
+      "alpha": 0.1,
+      "validation_soh_mae": 0.03117151566620316,
+      "validation_soh_rmse": 0.057791660170743504,
+      "test_soh": {
+        "count": 24635,
+        "mae": 0.1935310103359062,
+        "rmse": 0.2683505901187635,
+        "r2": 0.12248222450615787
+      },
+      "test_soh_cell_bootstrap": {
+        "count": 24635,
+        "mae": 0.1935310103359062,
+        "rmse": 0.2683505901187635,
+        "r2": 0.12248221715070107,
+        "independent_cells": 15,
+        "bootstrap_repeats": 1000,
+        "ci_95": {
+          "mae": [
+            0.15418407796649455,
+            0.25667122251459534
+          ],
+          "rmse": [
+            0.21385446967689636,
+            0.3444797492112682
+          ],
+          "r2": [
+            -1.7776623918171037,
+            0.46174973621648946
+          ]
+        }
+      },
+      "selection_rule": "hyperparameters selected on validation SOH RMSE only"
+    },
+    {
+      "family": "pcr",
+      "alpha": 0.1,
+      "components": 24,
+      "validation_soh_mae": 0.03467063415104016,
+      "validation_soh_rmse": 0.06491417903662751,
+      "test_soh": {
+        "count": 24635,
+        "mae": 0.20918128667345806,
+        "rmse": 0.26989359449473105,
+        "r2": 0.11236183291319768
+      },
+      "test_soh_cell_bootstrap": {
+        "count": 24635,
+        "mae": 0.20918128667345806,
+        "rmse": 0.26989359449473105,
+        "r2": 0.11236182547291051,
+        "independent_cells": 15,
+        "bootstrap_repeats": 1000,
+        "ci_95": {
+          "mae": [
+            0.14962121853728808,
+            0.2588681383194093
+          ],
+          "rmse": [
+            0.1935898296321558,
+            0.3284129256207281
+          ],
+          "r2": [
+            -1.8815335270879687,
+            0.316381275764346
+          ]
+        }
+      },
+      "selection_rule": "hyperparameters selected on validation SOH RMSE only"
+    }
+  ]
+}

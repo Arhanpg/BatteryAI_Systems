@@ -1,0 +1,452 @@
+{
+  "phase": 5,
+  "models": {
+    "foundation_lstm": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase3_research\\foundation_mixed_lstm_native_seed55_masks\\foundation_lstm_selected.pt",
+    "partial_robust_lstm": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase4_research\\seed55\\partial_robust_lstm.pt"
+  },
+  "evaluation_data": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\phase5\\Document from Arhan Ghosarwade.csv",
+  "test_sequences": 21017,
+  "features": [
+    "voltage_mean",
+    "voltage_std",
+    "voltage_min",
+    "voltage_max",
+    "voltage_skew",
+    "voltage_kurtosis",
+    "voltage_slope",
+    "voltage_entropy",
+    "current_mean",
+    "current_std",
+    "current_min",
+    "current_max",
+    "current_skew",
+    "current_kurtosis",
+    "current_slope",
+    "current_entropy",
+    "temperature_mean",
+    "temperature_std",
+    "temperature_max",
+    "temperature_slope",
+    "temperature_entropy",
+    "internal_resistance_ohm",
+    "internal_resistance_change_ohm",
+    "charge_duration_s",
+    "cc_duration_s",
+    "cv_duration_s",
+    "charge_samples",
+    "discharge_samples",
+    "cc_samples",
+    "cv_samples",
+    "dqdv_peak_height",
+    "dqdv_peak_voltage",
+    "qdlin_min",
+    "qdlin_variance",
+    "qdlin_skew",
+    "qdlin_kurtosis",
+    "qdlin_log_abs_min",
+    "temperature_available",
+    "internal_resistance_ohm_available",
+    "temperature_mean_available"
+  ],
+  "lookback": 32,
+  "calibration_samples": 256,
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "torch": "2.14.0+cu126",
+    "cuda_build": "12.6"
+  },
+  "limits": [
+    "CPU INT8 uses PyTorch dynamic quantization.",
+    "GPU INT8/TensorRT, NPU, power, and real MCU deployment are not claimed without target hardware/runtime measurements.",
+    "The pruning result is explicitly a negative unstructured-sparsity result: dense serialization and dense CPU kernels do not become smaller/faster merely because weights are zero.",
+    "Structured pruning requires architecture recompilation plus retraining and is intentionally not claimed by this script.",
+    "Binary neural networks are excluded from the deployment candidate because no safety/accuracy validation exists.",
+    "Every reported accuracy is measured across the complete Phase 1 test sequences; RUL is restricted to observed-EOL sequences."
+  ],
+  "candidates": {
+    "foundation_lstm": {
+      "fp32_state_bytes": 596781,
+      "parameters": 147655,
+      "onnx": {
+        "exported": true,
+        "path": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase5_research\\seed11\\foundation_lstm.onnx",
+        "bytes": 95631
+      },
+      "cpu_fp32_online": {
+        "device": "cpu",
+        "precision": "fp32",
+        "batch_size": 1,
+        "iterations": 250,
+        "mean_latency_ms": 1.7907432000502013,
+        "throughput_samples_per_s": 558.4273613167796,
+        "serialized_state_bytes": 597037,
+        "parameters": 147655
+      },
+      "cpu_fp32_fleet": {
+        "device": "cpu",
+        "precision": "fp32",
+        "batch_size": 256,
+        "iterations": 100,
+        "mean_latency_ms": 179.16772600001423,
+        "throughput_samples_per_s": 1428.8287612690897,
+        "serialized_state_bytes": 597037
+      },
+      "cpu_fp32_accuracy": {
+        "soh": {
+          "count": 21017,
+          "mae": 0.01422838165433671,
+          "rmse": 0.02513173775592907,
+          "r2": 0.9578519410805911
+        },
+        "rul": {
+          "count": 6365,
+          "mae": 59.53554239977277,
+          "rmse": 89.51209339901241,
+          "r2": 0.8722981511695272
+        }
+      },
+      "cpu_int8_online": {
+        "device": "cpu",
+        "precision": "int8_dynamic",
+        "batch_size": 1,
+        "iterations": 250,
+        "mean_latency_ms": 5.735060399980284,
+        "throughput_samples_per_s": 174.36607991145792,
+        "serialized_state_bytes": 193231,
+        "parameters": 147655
+      },
+      "cpu_int8_fleet": {
+        "device": "cpu",
+        "precision": "int8_dynamic",
+        "batch_size": 256,
+        "iterations": 100,
+        "mean_latency_ms": 206.18244199999026,
+        "throughput_samples_per_s": 1241.6188183473553,
+        "serialized_state_bytes": 193231
+      },
+      "cpu_int8_accuracy": {
+        "soh": {
+          "count": 21017,
+          "mae": 0.016081989036956557,
+          "rmse": 0.028176844938366984,
+          "r2": 0.9470193522344258
+        },
+        "rul": {
+          "count": 6365,
+          "mae": 60.215322063929996,
+          "rmse": 91.9308835790457,
+          "r2": 0.8653034024649491
+        }
+      },
+      "int8_output_delta_calibration_batch": {
+        "soh_mean_abs_delta": 0.002500239759683609,
+        "rul_normalized_mean_abs_delta": 0.022910773754119873
+      },
+      "pruned_30pct": {
+        "target_prune_amount": 0.3,
+        "actual_zero_fraction": 0.05604280158877373,
+        "interpretation": "Negative systems result: unstructured zero weights retain the same dense topology and therefore do not promise state-size or dense-runtime savings.",
+        "output_delta_calibration_batch": {
+          "soh_mean_abs_delta": 0.0019116902258247137,
+          "rul_normalized_mean_abs_delta": 0.10793790966272354
+        },
+        "cpu_online": {
+          "device": "cpu",
+          "precision": "fp32_pruned",
+          "batch_size": 1,
+          "iterations": 250,
+          "mean_latency_ms": 1.0856728000217117,
+          "throughput_samples_per_s": 921.0878268111733,
+          "serialized_state_bytes": 597037,
+          "parameters": 147655
+        },
+        "accuracy": {
+          "soh": {
+            "count": 21017,
+            "mae": 0.016243091256253107,
+            "rmse": 0.02618300227445921,
+            "r2": 0.9542520722246663
+          },
+          "rul": {
+            "count": 6365,
+            "mae": 97.19491031310358,
+            "rmse": 146.61531129324456,
+            "r2": 0.6573960147119442
+          }
+        }
+      },
+      "gpu_fp32_online": {
+        "device": "cuda",
+        "precision": "fp32",
+        "batch_size": 1,
+        "iterations": 250,
+        "mean_latency_ms": 1.4525620000204071,
+        "throughput_samples_per_s": 688.4387723112342,
+        "serialized_state_bytes": 596726,
+        "parameters": 147655
+      },
+      "gpu_fp32_fleet": {
+        "device": "cuda",
+        "precision": "fp32",
+        "batch_size": 256,
+        "iterations": 100,
+        "mean_latency_ms": 14.997268000006443,
+        "throughput_samples_per_s": 17069.775641796226,
+        "serialized_state_bytes": 596726
+      },
+      "gpu_fp16_online": {
+        "device": "cuda",
+        "precision": "fp16",
+        "batch_size": 1,
+        "iterations": 250,
+        "mean_latency_ms": 1.232572800014168,
+        "throughput_samples_per_s": 811.3111046978364,
+        "serialized_state_bytes": 301430,
+        "parameters": 147655
+      },
+      "gpu_fp16_fleet": {
+        "device": "cuda",
+        "precision": "fp16",
+        "batch_size": 256,
+        "iterations": 100,
+        "mean_latency_ms": 9.11108600004809,
+        "throughput_samples_per_s": 28097.638415294157,
+        "serialized_state_bytes": 301430
+      },
+      "gpu_fp32_accuracy": {
+        "soh": {
+          "count": 21017,
+          "mae": 0.014230048147539727,
+          "rmse": 0.025135254364537236,
+          "r2": 0.9578401449526736
+        },
+        "rul": {
+          "count": 6365,
+          "mae": 59.54380007868944,
+          "rmse": 89.52272276032177,
+          "r2": 0.8722678207497369
+        }
+      },
+      "gpu_fp16_accuracy": {
+        "soh": {
+          "count": 21017,
+          "mae": 0.014203389014424994,
+          "rmse": 0.025121627939123686,
+          "r2": 0.9578858443030769
+        },
+        "rul": {
+          "count": 6365,
+          "mae": 59.54999659022101,
+          "rmse": 89.53677179713934,
+          "r2": 0.8722277269089185
+        }
+      }
+    },
+    "partial_robust_lstm": {
+      "fp32_state_bytes": 596781,
+      "parameters": 147655,
+      "onnx": {
+        "exported": true,
+        "path": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase5_research\\seed11\\partial_robust_lstm.onnx",
+        "bytes": 95644
+      },
+      "cpu_fp32_online": {
+        "device": "cpu",
+        "precision": "fp32",
+        "batch_size": 1,
+        "iterations": 250,
+        "mean_latency_ms": 1.6853804000420496,
+        "throughput_samples_per_s": 593.3378600908438,
+        "serialized_state_bytes": 597037,
+        "parameters": 147655
+      },
+      "cpu_fp32_fleet": {
+        "device": "cpu",
+        "precision": "fp32",
+        "batch_size": 256,
+        "iterations": 100,
+        "mean_latency_ms": 179.1984049999155,
+        "throughput_samples_per_s": 1428.5841439276242,
+        "serialized_state_bytes": 597037
+      },
+      "cpu_fp32_accuracy": {
+        "soh": {
+          "count": 21017,
+          "mae": 0.013492249892884093,
+          "rmse": 0.02497453824717763,
+          "r2": 0.9583775658840373
+        },
+        "rul": {
+          "count": 6365,
+          "mae": 60.88460813950856,
+          "rmse": 94.88618774501637,
+          "r2": 0.8565040137657898
+        }
+      },
+      "cpu_int8_online": {
+        "device": "cpu",
+        "precision": "int8_dynamic",
+        "batch_size": 1,
+        "iterations": 250,
+        "mean_latency_ms": 4.622949999989942,
+        "throughput_samples_per_s": 216.31209509126765,
+        "serialized_state_bytes": 193231,
+        "parameters": 147655
+      },
+      "cpu_int8_fleet": {
+        "device": "cpu",
+        "precision": "int8_dynamic",
+        "batch_size": 256,
+        "iterations": 100,
+        "mean_latency_ms": 207.00838799995836,
+        "throughput_samples_per_s": 1236.6648640346473,
+        "serialized_state_bytes": 193231
+      },
+      "cpu_int8_accuracy": {
+        "soh": {
+          "count": 21017,
+          "mae": 0.015248059230288196,
+          "rmse": 0.02769768806814866,
+          "r2": 0.9488059392188329
+        },
+        "rul": {
+          "count": 6365,
+          "mae": 60.945604135441386,
+          "rmse": 96.18318394915686,
+          "r2": 0.8525543189726359
+        }
+      },
+      "int8_output_delta_calibration_batch": {
+        "soh_mean_abs_delta": 0.003809957765042782,
+        "rul_normalized_mean_abs_delta": 0.03787050396203995
+      },
+      "pruned_30pct": {
+        "target_prune_amount": 0.3,
+        "actual_zero_fraction": 0.05604280158877373,
+        "interpretation": "Negative systems result: unstructured zero weights retain the same dense topology and therefore do not promise state-size or dense-runtime savings.",
+        "output_delta_calibration_batch": {
+          "soh_mean_abs_delta": 0.003331254469230771,
+          "rul_normalized_mean_abs_delta": 0.12682992219924927
+        },
+        "cpu_online": {
+          "device": "cpu",
+          "precision": "fp32_pruned",
+          "batch_size": 1,
+          "iterations": 250,
+          "mean_latency_ms": 2.168085200013593,
+          "throughput_samples_per_s": 461.23648645990966,
+          "serialized_state_bytes": 597037,
+          "parameters": 147655
+        },
+        "accuracy": {
+          "soh": {
+            "count": 21017,
+            "mae": 0.016198578482294262,
+            "rmse": 0.026233252307953255,
+            "r2": 0.9540763062201442
+          },
+          "rul": {
+            "count": 6365,
+            "mae": 98.94203329678136,
+            "rmse": 152.39145127069438,
+            "r2": 0.6298694207367397
+          }
+        }
+      },
+      "gpu_fp32_online": {
+        "device": "cuda",
+        "precision": "fp32",
+        "batch_size": 1,
+        "iterations": 250,
+        "mean_latency_ms": 1.6983632000046782,
+        "throughput_samples_per_s": 588.8022067348406,
+        "serialized_state_bytes": 596726,
+        "parameters": 147655
+      },
+      "gpu_fp32_fleet": {
+        "device": "cuda",
+        "precision": "fp32",
+        "batch_size": 256,
+        "iterations": 100,
+        "mean_latency_ms": 14.967083999945316,
+        "throughput_samples_per_s": 17104.200123479986,
+        "serialized_state_bytes": 596726
+      },
+      "gpu_fp16_online": {
+        "device": "cuda",
+        "precision": "fp16",
+        "batch_size": 1,
+        "iterations": 250,
+        "mean_latency_ms": 1.4340924000134692,
+        "throughput_samples_per_s": 697.305138769725,
+        "serialized_state_bytes": 301430,
+        "parameters": 147655
+      },
+      "gpu_fp16_fleet": {
+        "device": "cuda",
+        "precision": "fp16",
+        "batch_size": 256,
+        "iterations": 100,
+        "mean_latency_ms": 9.097328999923775,
+        "throughput_samples_per_s": 28140.127723438934,
+        "serialized_state_bytes": 301430
+      },
+      "gpu_fp32_accuracy": {
+        "soh": {
+          "count": 21017,
+          "mae": 0.01349217939579323,
+          "rmse": 0.024975211495812426,
+          "r2": 0.9583753217885213
+        },
+        "rul": {
+          "count": 6365,
+          "mae": 60.888379665218935,
+          "rmse": 94.89400161686905,
+          "r2": 0.856480379021002
+        }
+      },
+      "gpu_fp16_accuracy": {
+        "soh": {
+          "count": 21017,
+          "mae": 0.013518323470700245,
+          "rmse": 0.024986282701801088,
+          "r2": 0.9583384101869425
+        },
+        "rul": {
+          "count": 6365,
+          "mae": 60.88642766245312,
+          "rmse": 94.89139234128417,
+          "r2": 0.8564882715555788
+        }
+      }
+    }
+  },
+  "recommendation": {
+    "selected_candidate": "partial_robust_lstm",
+    "default_format": "CPU dynamic INT8 only if its complete-held-out-test output drift is acceptable; otherwise FP32/FP16.",
+    "reason": "Partial-cycle model selection must be based on Phase 4 validation metrics, followed by this deployment measurement; it is not selected by its test score.",
+    "required_before_production": "Benchmark on the actual gateway/NPU/MCU target and validate against OEM pack telemetry."
+  },
+  "lowest_observed_test_mae_variant_not_a_selection_rule": {
+    "candidate": "partial_robust_lstm",
+    "variant": "gpu_fp32",
+    "device": "cuda",
+    "precision": "fp32",
+    "parameters": 147655,
+    "model_size_bytes": 596726,
+    "model_size_kib": 582.740234375,
+    "size_reduction_pct": 0.009216111102727798,
+    "online_latency_ms": 1.6983632000046782,
+    "online_throughput_samples_per_s": 588.8022067348406,
+    "test_soh_mae": 0.01349217939579323,
+    "test_soh_rmse": 0.024975211495812426,
+    "test_soh_r2": 0.9583753217885213,
+    "test_rul_mae_cycles": 60.888379665218935,
+    "test_rul_rmse_cycles": 94.89400161686905,
+    "test_rul_r2": 0.856480379021002,
+    "notes": "RTX 3050 measurement"
+  }
+}

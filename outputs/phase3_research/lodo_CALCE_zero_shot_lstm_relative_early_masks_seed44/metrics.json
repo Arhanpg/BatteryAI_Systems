@@ -1,0 +1,113 @@
+{
+  "holdout_source": "CALCE",
+  "mode": "zero_shot",
+  "model": "lstm",
+  "seed": 44,
+  "availability_masks_included": true,
+  "label_mode": "relative_early",
+  "rows": 179614,
+  "features": [
+    "voltage_mean",
+    "voltage_std",
+    "voltage_min",
+    "voltage_max",
+    "voltage_skew",
+    "voltage_kurtosis",
+    "voltage_slope",
+    "voltage_entropy",
+    "current_mean",
+    "current_std",
+    "current_min",
+    "current_max",
+    "current_skew",
+    "current_kurtosis",
+    "current_slope",
+    "current_entropy",
+    "temperature_mean",
+    "temperature_std",
+    "temperature_max",
+    "temperature_slope",
+    "temperature_entropy",
+    "internal_resistance_ohm",
+    "internal_resistance_change_ohm",
+    "charge_duration_s",
+    "cc_duration_s",
+    "cv_duration_s",
+    "charge_samples",
+    "discharge_samples",
+    "cc_samples",
+    "cv_samples",
+    "dqdv_peak_height",
+    "dqdv_peak_voltage",
+    "qdlin_min",
+    "qdlin_variance",
+    "qdlin_skew",
+    "qdlin_kurtosis",
+    "qdlin_log_abs_min",
+    "temperature_available",
+    "internal_resistance_ohm_available",
+    "temperature_mean_available"
+  ],
+  "train_sequences": 97703,
+  "adaptation_sequences": 18709,
+  "test_sequences": 19741,
+  "device": "cuda",
+  "cuda_available": true,
+  "torch": "2.14.0+cu126",
+  "cuda_build": "12.6",
+  "selection_metric": "validation SOH RMSE only; held-out test metrics are not used for model selection",
+  "validation_soh": {
+    "count": 18414,
+    "mae": 0.006268925033509731,
+    "rmse": 0.015968451276421547,
+    "r2": 0.9665517210960388
+  },
+  "validation_rul": {
+    "count": 3758,
+    "mae": 25.144046783447266,
+    "rmse": 32.2668342590332,
+    "r2": 0.9517554044723511
+  },
+  "test_soh": {
+    "count": 19741,
+    "mae": 0.2634661793708801,
+    "rmse": 0.3194752633571625,
+    "r2": -0.8329864740371704
+  },
+  "test_soh_cell_bootstrap": {
+    "count": 19741,
+    "mae": 0.26346617336429534,
+    "rmse": 0.3194752447779242,
+    "r2": -0.8329865232468965,
+    "independent_cells": 15,
+    "bootstrap_repeats": 1000,
+    "ci_95": {
+      "mae": [
+        0.22515027246574618,
+        0.30358655948916025
+      ],
+      "rmse": [
+        0.272712064862376,
+        0.367350151064343
+      ],
+      "r2": [
+        -2.5300105312035024,
+        -0.1514437605029153
+      ]
+    }
+  },
+  "test_rul": {
+    "count": 1336,
+    "mae": 192.89651489257812,
+    "rmse": 222.04315185546875,
+    "r2": -8.30397891998291,
+    "selection_note": "RUL is evaluated only for sequences with independently observed EOL; it is not representative of censored/unobserved-EOL cells."
+  },
+  "conformal": {
+    "calibration_multiplier": 5.002534866333008,
+    "test_95_coverage": 0.9992908160680817,
+    "mean_interval_width": 7.59236478805542
+  },
+  "base_epochs": 50,
+  "adapt_epochs": 0
+}

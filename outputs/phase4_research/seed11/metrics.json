@@ -1,0 +1,272 @@
+{
+  "phase": 4,
+  "foundation_checkpoint": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase3_research\\foundation_mixed_lstm_native_seed55_masks\\foundation_lstm_selected.pt",
+  "rows": 184689,
+  "features": [
+    "voltage_mean",
+    "voltage_std",
+    "voltage_min",
+    "voltage_max",
+    "voltage_skew",
+    "voltage_kurtosis",
+    "voltage_slope",
+    "voltage_entropy",
+    "current_mean",
+    "current_std",
+    "current_min",
+    "current_max",
+    "current_skew",
+    "current_kurtosis",
+    "current_slope",
+    "current_entropy",
+    "temperature_mean",
+    "temperature_std",
+    "temperature_max",
+    "temperature_slope",
+    "temperature_entropy",
+    "internal_resistance_ohm",
+    "internal_resistance_change_ohm",
+    "charge_duration_s",
+    "cc_duration_s",
+    "cv_duration_s",
+    "charge_samples",
+    "discharge_samples",
+    "cc_samples",
+    "cv_samples",
+    "dqdv_peak_height",
+    "dqdv_peak_voltage",
+    "qdlin_min",
+    "qdlin_variance",
+    "qdlin_skew",
+    "qdlin_kurtosis",
+    "qdlin_log_abs_min",
+    "temperature_available",
+    "internal_resistance_ohm_available",
+    "temperature_mean_available"
+  ],
+  "partial_contract": {
+    "fractions": [
+      1.0,
+      0.75,
+      0.5,
+      0.25
+    ],
+    "curve_dependent_features": [
+      "cc_duration_s",
+      "cc_samples",
+      "charge_duration_s",
+      "charge_samples",
+      "current_entropy",
+      "current_kurtosis",
+      "current_max",
+      "current_mean",
+      "current_min",
+      "current_skew",
+      "current_slope",
+      "current_std",
+      "cv_duration_s",
+      "cv_samples",
+      "discharge_samples",
+      "dqdv_peak_height",
+      "dqdv_peak_voltage",
+      "qdlin_kurtosis",
+      "qdlin_log_abs_min",
+      "qdlin_min",
+      "qdlin_skew",
+      "qdlin_variance",
+      "voltage_entropy",
+      "voltage_kurtosis",
+      "voltage_max",
+      "voltage_mean",
+      "voltage_min",
+      "voltage_skew",
+      "voltage_slope",
+      "voltage_std"
+    ],
+    "method": "Voltage-only partial-cycle surrogate: voltage-derived features are recomputed from each observed prefix; current/time/full-cycle features are masked. Not an OEM partial-charge validation."
+  },
+  "train_sequences": 128611,
+  "validation_sequences": 28145,
+  "test_sequences": 21017,
+  "device": "cuda",
+  "cuda_available": true,
+  "torch": "2.14.0+cu126",
+  "baseline_foundation": {
+    "1.0": {
+      "soh": {
+        "count": 21017,
+        "mae": 0.011541849002242088,
+        "rmse": 0.022512536495923996,
+        "r2": 0.966179370880127
+      },
+      "rul": {
+        "count": 6365,
+        "mae": 52.79990005493164,
+        "rmse": 76.64826202392578,
+        "r2": 0.9063649773597717
+      }
+    },
+    "0.75": {
+      "soh": {
+        "count": 21017,
+        "mae": 0.48309561610221863,
+        "rmse": 0.5155037045478821,
+        "r2": -16.733570098876953
+      },
+      "rul": {
+        "count": 6365,
+        "mae": 322.6711730957031,
+        "rmse": 403.5165100097656,
+        "r2": -1.595113754272461
+      }
+    },
+    "0.5": {
+      "soh": {
+        "count": 21017,
+        "mae": 0.18796460330486298,
+        "rmse": 0.31463488936424255,
+        "r2": -5.6061177253723145
+      },
+      "rul": {
+        "count": 6365,
+        "mae": 260.12255859375,
+        "rmse": 308.8647155761719,
+        "r2": -0.5204437971115112
+      }
+    },
+    "0.25": {
+      "soh": {
+        "count": 21017,
+        "mae": 0.2511858344078064,
+        "rmse": 0.3880700170993805,
+        "r2": -9.049690246582031
+      },
+      "rul": {
+        "count": 6365,
+        "mae": 284.7513427734375,
+        "rmse": 337.73712158203125,
+        "r2": -0.8179895877838135
+      }
+    }
+  },
+  "partial_robust_lstm": {
+    "1.0": {
+      "soh": {
+        "count": 21017,
+        "mae": 0.010137449949979782,
+        "rmse": 0.02232779935002327,
+        "r2": 0.9667322039604187
+      },
+      "rul": {
+        "count": 6365,
+        "mae": 52.08651351928711,
+        "rmse": 78.1036376953125,
+        "r2": 0.9027754068374634
+      }
+    },
+    "0.75": {
+      "soh": {
+        "count": 21017,
+        "mae": 0.03722377493977547,
+        "rmse": 0.07698171585798264,
+        "r2": 0.6045353412628174
+      },
+      "rul": {
+        "count": 6365,
+        "mae": 152.08485412597656,
+        "rmse": 202.12890625,
+        "r2": 0.34883564710617065
+      }
+    },
+    "0.5": {
+      "soh": {
+        "count": 21017,
+        "mae": 0.03244306519627571,
+        "rmse": 0.0671936646103859,
+        "r2": 0.698706865310669
+      },
+      "rul": {
+        "count": 6365,
+        "mae": 160.6409912109375,
+        "rmse": 198.2737579345703,
+        "r2": 0.373437762260437
+      }
+    },
+    "0.25": {
+      "soh": {
+        "count": 21017,
+        "mae": 0.028332898393273354,
+        "rmse": 0.05404656380414963,
+        "r2": 0.8050744533538818
+      },
+      "rul": {
+        "count": 6365,
+        "mae": 144.95838928222656,
+        "rmse": 214.234619140625,
+        "r2": 0.2685021162033081
+      }
+    }
+  },
+  "full_telemetry_soh_cell_bootstrap": {
+    "count": 21017,
+    "mae": 0.010176320436333547,
+    "rmse": 0.02237671971757013,
+    "r2": 0.9665862372931111,
+    "independent_cells": 32,
+    "bootstrap_repeats": 1000,
+    "ci_95": {
+      "mae": [
+        0.007011918565486535,
+        0.013665313467632993
+      ],
+      "rmse": [
+        0.011385215559342807,
+        0.031330543871744505
+      ],
+      "r2": [
+        0.9506908554883442,
+        0.9767900252753786
+      ]
+    }
+  },
+  "full_telemetry_conformal": {
+    "multiplier": 2.517385244369507,
+    "test_95_coverage": 0.8787172289099301,
+    "mean_interval_width": 0.06681966781616211
+  },
+  "ood": {
+    "method": "median/MAD feature-distance with constant dimensions excluded",
+    "threshold": 27930.22265625,
+    "test_abstention_rate": 0.006994337916924395,
+    "held_out_source_screening": {
+      "CALCE": {
+        "positive_test_sequences": 2886,
+        "negative_test_sequences": 18131,
+        "auroc": 0.9978446688501291,
+        "threshold_at_train_99pct": 1563.4908447265625,
+        "tpr_at_threshold": 0.9528759528759528,
+        "fpr_at_threshold": 0.02487452429540566
+      },
+      "MIT": {
+        "positive_test_sequences": 14193,
+        "negative_test_sequences": 6824,
+        "auroc": 1.0,
+        "threshold_at_train_99pct": 328.8681640625,
+        "tpr_at_threshold": 1.0,
+        "fpr_at_threshold": 0.0
+      },
+      "XJTU": {
+        "positive_test_sequences": 3938,
+        "negative_test_sequences": 17079,
+        "auroc": 0.8323757838986283,
+        "threshold_at_train_99pct": 32971.33203125,
+        "tpr_at_threshold": 0.0,
+        "fpr_at_threshold": 0.006967621055096903
+      }
+    },
+    "claim_limit": "AUROC measures public-source shift screening only; it is not evidence of real-world/OEM OOD detection."
+  },
+  "action_policy": "Decision support only: abstain for OOD, then uncertainty/risk tiers. Not an automated safety controller.",
+  "fault_policy": "Signature hypotheses only; no component-level diagnosis claim without labelled pack-fault data.",
+  "epochs_completed": 8
+}

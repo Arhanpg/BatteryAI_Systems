@@ -8,6 +8,10 @@ tmp/
 
 # Raw extraction/workspace files. Reproducible artifacts remain under outputs/.
 work/
+outputs/research/label_audit_smoke/
+outputs/research/feature_baselines_smoke/
+outputs/research/phase3_smoke/
+outputs/research/phase4_smoke/
 phase1_smoke2_work/
 xjtu_smoke_work/
 

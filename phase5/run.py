@@ -155,18 +155,18 @@ def main():
     p.add_argument("--foundation", type=Path, default=PHASE3); p.add_argument("--partial-robust", type=Path, default=PHASE4)
     p.add_argument("--data", type=Path, default=PHASE5_CSV if PHASE5_CSV.exists() else DATA); p.add_argument("--lookback", type=int, default=32); p.add_argument("--hidden", type=int, default=128); p.add_argument("--dropout", type=float, default=.20)
     p.add_argument("--online-iterations", type=int, default=250); p.add_argument("--fleet-iterations", type=int, default=100); p.add_argument("--warmup", type=int, default=25)
-    p.add_argument("--calibration-samples", type=int, default=256); p.add_argument("--eval-batch-size", type=int, default=256); p.add_argument("--prune-amount", type=float, default=.30); p.add_argument("--seed", type=int, default=42); p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--calibration-samples", type=int, default=256); p.add_argument("--eval-batch-size", type=int, default=256); p.add_argument("--prune-amount", type=float, default=.30); p.add_argument("--seed", type=int, default=42); p.add_argument("--output", type=Path, default=ROOT / "outputs" / "phase5_research"); p.add_argument("--dry-run", action="store_true")
     args = p.parse_args(); set_seed(args.seed)
     for path in (args.foundation, args.partial_robust):
         if not path.exists(): raise FileNotFoundError(f"Required model checkpoint is missing: {path}")
-    output = ROOT / "outputs" / "phase5"; output.mkdir(parents=True, exist_ok=True)
+    output = args.output / f"seed{args.seed}"; output.mkdir(parents=True, exist_ok=True)
     data = prepare_mixed(args.data); test = sequences(data, data.test, args.lookback)
     batch = [test[i] for i in range(min(args.calibration_samples, len(test)))]
     x = torch.from_numpy(np.stack([a[0] for a in batch]).astype(np.float32)); curve = torch.from_numpy(np.stack([a[1] for a in batch]).astype(np.float32))
     contract = {"phase": 5, "models": {"foundation_lstm": str(args.foundation), "partial_robust_lstm": str(args.partial_robust)}, "evaluation_data": str(args.data),
                 "test_sequences": len(test), "features": data.features, "lookback": args.lookback, "calibration_samples": len(batch),
                 "hardware": {"os": platform.platform(), "cpu": platform.processor(), "cuda_available": torch.cuda.is_available(), "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None, "torch": torch.__version__, "cuda_build": torch.version.cuda},
-                "limits": ["CPU INT8 uses PyTorch dynamic quantization.", "GPU INT8/TensorRT and real MCU deployment are not claimed without target hardware/runtime.", "Pruning is a sparsity study; unstructured masks do not guarantee dense-hardware speed-up.", "Binary neural networks are excluded from the deployment candidate because no safety/accuracy validation exists.", "Every reported accuracy is measured across the complete Phase 1 test sequences."]}
+                "limits": ["CPU INT8 uses PyTorch dynamic quantization.", "GPU INT8/TensorRT, NPU, power, and real MCU deployment are not claimed without target hardware/runtime measurements.", "The pruning result is explicitly a negative unstructured-sparsity result: dense serialization and dense CPU kernels do not become smaller/faster merely because weights are zero.", "Structured pruning requires architecture recompilation plus retraining and is intentionally not claimed by this script.", "Binary neural networks are excluded from the deployment candidate because no safety/accuracy validation exists.", "Every reported accuracy is measured across the complete Phase 1 test sequences; RUL is restricted to observed-EOL sequences."]}
     if args.dry_run: print(json.dumps(contract, indent=2)); return
     (output / "config.json").write_text(json.dumps({**contract, **vars(args)}, indent=2, default=str))
     models = {"foundation_lstm": load_checkpoint(args.foundation, test.nfeatures, args.hidden, args.dropout, torch.device("cpu")),
@@ -193,13 +193,13 @@ def main():
         except Exception as exc:
             candidate["cpu_int8_error"] = f"{type(exc).__name__}: {exc}"
         pruned = prune_copy(fp32, args.prune_amount)
-        candidate["pruned_30pct"] = {"target_prune_amount": args.prune_amount, "actual_zero_fraction": zero_fraction(pruned),
+        candidate["pruned_30pct"] = {"target_prune_amount": args.prune_amount, "actual_zero_fraction": zero_fraction(pruned), "interpretation": "Negative systems result: unstructured zero weights retain the same dense topology and therefore do not promise state-size or dense-runtime savings.",
                                       "output_delta_calibration_batch": output_delta(fp32, pruned, x, curve),
                                       "cpu_online": benchmark(pruned, x[:1], curve[:1], torch.device("cpu"), args.online_iterations, args.warmup, "fp32_pruned")}
         candidate["pruned_30pct"]["accuracy"] = evaluate_accuracy(pruned, test, data, torch.device("cpu"), "fp32", args.eval_batch_size)
         torch.save(pruned.state_dict(), output / f"{name}_pruned_state.pt")
         candidate["pruned_30pct"]["cpu_online"]["parameters"] = candidate["parameters"]
-        rows.append(comparison_row(name, "cpu_fp32_pruned", candidate["pruned_30pct"]["accuracy"], candidate["pruned_30pct"]["cpu_online"], candidate["fp32_state_bytes"], "Unstructured sparsity; dense CPU speed is hardware-dependent"))
+        rows.append(comparison_row(name, "cpu_fp32_pruned", candidate["pruned_30pct"]["accuracy"], candidate["pruned_30pct"]["cpu_online"], candidate["fp32_state_bytes"], "Negative result: unstructured sparsity has no guaranteed dense-runtime or serialized-size benefit"))
         if torch.cuda.is_available():
             candidate["gpu_fp32_online"] = benchmark(fp32, x[:1], curve[:1], torch.device("cuda"), args.online_iterations, args.warmup, "fp32")
             candidate["gpu_fp32_fleet"] = benchmark(fp32, x, curve, torch.device("cuda"), args.fleet_iterations, args.warmup, "fp32")
@@ -214,22 +214,22 @@ def main():
         report["candidates"][name] = candidate
     # Phase 4 showed the partial-robust LSTM is better with both complete and
     # incomplete telemetry, so it is the default candidate pending benchmark.
-    report["recommendation"] = {"selected_candidate": "partial_robust_lstm", "default_format": "CPU dynamic INT8 if its output drift is acceptable; otherwise FP32/FP16.",
-                                "reason": "Phase 4 improves complete and partial-telemetry SOH while retaining the same deployable architecture.",
+    report["recommendation"] = {"selected_candidate": "partial_robust_lstm", "default_format": "CPU dynamic INT8 only if its complete-held-out-test output drift is acceptable; otherwise FP32/FP16.",
+                                "reason": "Partial-cycle model selection must be based on Phase 4 validation metrics, followed by this deployment measurement; it is not selected by its test score.",
                                 "required_before_production": "Benchmark on the actual gateway/NPU/MCU target and validate against OEM pack telemetry."}
     comparison = pd.DataFrame(rows).sort_values(["test_soh_mae", "online_latency_ms"], na_position="last")
     comparison.to_csv(output / "comparison.csv", index=False)
     # Retain the old filename as a latency-only compatibility view.
     comparison.to_csv(output / "benchmark.csv", index=False)
     best = comparison.iloc[0].to_dict()
-    report["best_measured_variant_by_soh_mae"] = best
+    report["lowest_observed_test_mae_variant_not_a_selection_rule"] = best
     (output / "deployment_report.json").write_text(json.dumps(report, indent=2))
     (output / "comparison.md").write_text(
         "# Phase 5 model comparison\n\n"
         "`comparison.csv` is the authoritative side-by-side result. Every row includes complete held-out-test SOH/RUL accuracy, serialized model size, online latency and throughput. "
         "The CPU dynamic-INT8 rows quantify size reduction and full-test accuracy drift. GPU FP16 rows quantify RTX 3050 performance. "
-        "Do not treat unstructured pruning as a guaranteed latency improvement on a dense runtime.\n")
-    (output / "PHASE5_MODEL_CARD.md").write_text("# Phase 5 deployment benchmark\n\nThis report measures the host laptop only. CPU INT8 is PyTorch dynamic quantization; GPU FP16 is CUDA execution. ONNX export is provided for a later hardware runtime. Do not claim NPU, MCU, TensorRT INT8, power, or safety performance until those exact targets are measured.\n")
+        "Unstructured pruning is reported as a negative result: it does not guarantee latency or size gains with a dense runtime.\n")
+    (output / "PHASE5_MODEL_CARD.md").write_text("# Phase 5 deployment benchmark\n\nThis report measures the host laptop only. CPU INT8 is PyTorch dynamic quantization; GPU FP16 is CUDA execution. ONNX export is provided for a later hardware runtime. Unstructured magnitude pruning is a negative sparsity ablation, not a deployment compression claim. Do not claim NPU, MCU, TensorRT INT8, power, structured-pruning speedup, or safety performance until those exact targets are measured.\n")
     print(json.dumps(report, indent=2))
 
 

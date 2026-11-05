@@ -1,0 +1,137 @@
+{
+  "phase": "3.5",
+  "purpose": "all-source public-data LSTM foundation model",
+  "model": "lstm",
+  "rows_after_validity_filter": 184689,
+  "features": [
+    "voltage_mean",
+    "voltage_std",
+    "voltage_min",
+    "voltage_max",
+    "voltage_skew",
+    "voltage_kurtosis",
+    "voltage_slope",
+    "voltage_entropy",
+    "current_mean",
+    "current_std",
+    "current_min",
+    "current_max",
+    "current_skew",
+    "current_kurtosis",
+    "current_slope",
+    "current_entropy",
+    "temperature_mean",
+    "temperature_std",
+    "temperature_max",
+    "temperature_slope",
+    "temperature_entropy",
+    "internal_resistance_ohm",
+    "internal_resistance_change_ohm",
+    "charge_duration_s",
+    "cc_duration_s",
+    "cv_duration_s",
+    "charge_samples",
+    "discharge_samples",
+    "cc_samples",
+    "cv_samples",
+    "dqdv_peak_height",
+    "dqdv_peak_voltage",
+    "qdlin_min",
+    "qdlin_variance",
+    "qdlin_skew",
+    "qdlin_kurtosis",
+    "qdlin_log_abs_min",
+    "temperature_available",
+    "internal_resistance_ohm_available",
+    "temperature_mean_available"
+  ],
+  "feature_count": 40,
+  "seed": 11,
+  "availability_masks_included": true,
+  "label_mode": "native",
+  "raw_curve_input": "raw_voltage_curve_128",
+  "lookback_cycles": 32,
+  "split_unit": "battery cell",
+  "source_rows": {
+    "CALCE": 44169,
+    "MIT": 117716,
+    "XJTU": 22804
+  },
+  "train_source_rows": {
+    "CALCE": 31346,
+    "MIT": 87210,
+    "XJTU": 14877
+  },
+  "validation_source_rows": {
+    "CALCE": 9837,
+    "MIT": 15641,
+    "XJTU": 3733
+  },
+  "test_source_rows": {
+    "CALCE": 2986,
+    "MIT": 14865,
+    "XJTU": 4194
+  },
+  "train_sequences": 128611,
+  "validation_sequences": 28145,
+  "test_sequences": 21017,
+  "device": "cuda",
+  "cuda_available": true,
+  "torch": "2.14.0+cu126",
+  "cuda_build": "12.6",
+  "selection_metric": "validation SOH RMSE only; held-out test metrics are not used for checkpoint selection",
+  "validation_soh": {
+    "count": 28145,
+    "mae": 0.019426897168159485,
+    "rmse": 0.061080362647771835,
+    "r2": 0.9634057879447937
+  },
+  "validation_rul": {
+    "count": 3758,
+    "mae": 36.897117614746094,
+    "rmse": 54.0818977355957,
+    "r2": 0.8644686937332153
+  },
+  "test_soh": {
+    "count": 21017,
+    "mae": 0.011499671265482903,
+    "rmse": 0.035383861511945724,
+    "r2": 0.9164506793022156
+  },
+  "test_soh_cell_bootstrap": {
+    "count": 21017,
+    "mae": 0.011499670112020152,
+    "rmse": 0.03538385786563589,
+    "r2": 0.9164506830794669,
+    "independent_cells": 32,
+    "bootstrap_repeats": 1000,
+    "ci_95": {
+      "mae": [
+        0.0073074487233477274,
+        0.017417188858071638
+      ],
+      "rmse": [
+        0.01135520937628909,
+        0.058098615202725266
+      ],
+      "r2": [
+        0.8259528316221211,
+        0.9781544057755506
+      ]
+    }
+  },
+  "test_rul": {
+    "count": 6365,
+    "mae": 37.25602722167969,
+    "rmse": 52.464202880859375,
+    "r2": 0.9561308026313782,
+    "selection_note": "RUL is evaluated only on sequences with observed EOL."
+  },
+  "conformal": {
+    "calibration_multiplier": 1.8723090887069702,
+    "test_95_coverage": 0.9611742874815625,
+    "mean_interval_width": 0.06427692621946335
+  },
+  "epochs_completed": 14,
+  "deployment_limit": "Public lab-cell foundation only; OEM pack telemetry calibration and field validation are required before operational use."
+}

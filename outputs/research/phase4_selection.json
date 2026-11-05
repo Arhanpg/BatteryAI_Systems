@@ -1,0 +1,47 @@
+{
+  "selection_rule": "lowest validation SOH RMSE across Phase 4 seeds; test metrics were not used",
+  "candidates": [
+    {
+      "run": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase4_research\\seed11",
+      "checkpoint": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase4_research\\seed11\\partial_robust_lstm.pt",
+      "seed": 11,
+      "validation_soh_rmse": 0.0947820246219635,
+      "foundation_checkpoint": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase3_research\\foundation_mixed_lstm_native_seed55_masks\\foundation_lstm_selected.pt"
+    },
+    {
+      "run": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase4_research\\seed22",
+      "checkpoint": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase4_research\\seed22\\partial_robust_lstm.pt",
+      "seed": 22,
+      "validation_soh_rmse": 0.08995569497346878,
+      "foundation_checkpoint": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase3_research\\foundation_mixed_lstm_native_seed55_masks\\foundation_lstm_selected.pt"
+    },
+    {
+      "run": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase4_research\\seed33",
+      "checkpoint": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase4_research\\seed33\\partial_robust_lstm.pt",
+      "seed": 33,
+      "validation_soh_rmse": 0.09243085980415344,
+      "foundation_checkpoint": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase3_research\\foundation_mixed_lstm_native_seed55_masks\\foundation_lstm_selected.pt"
+    },
+    {
+      "run": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase4_research\\seed44",
+      "checkpoint": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase4_research\\seed44\\partial_robust_lstm.pt",
+      "seed": 44,
+      "validation_soh_rmse": 0.09471530467271805,
+      "foundation_checkpoint": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase3_research\\foundation_mixed_lstm_native_seed55_masks\\foundation_lstm_selected.pt"
+    },
+    {
+      "run": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase4_research\\seed55",
+      "checkpoint": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase4_research\\seed55\\partial_robust_lstm.pt",
+      "seed": 55,
+      "validation_soh_rmse": 0.08903753012418747,
+      "foundation_checkpoint": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase3_research\\foundation_mixed_lstm_native_seed55_masks\\foundation_lstm_selected.pt"
+    }
+  ],
+  "selected": {
+    "run": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase4_research\\seed55",
+    "checkpoint": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase4_research\\seed55\\partial_robust_lstm.pt",
+    "seed": 55,
+    "validation_soh_rmse": 0.08903753012418747,
+    "foundation_checkpoint": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase3_research\\foundation_mixed_lstm_native_seed55_masks\\foundation_lstm_selected.pt"
+  }
+}

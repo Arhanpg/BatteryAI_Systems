@@ -13,6 +13,7 @@ from torch.utils.data import DataLoader
 
 from .data import prepare, sequences
 from .models import CrossDomainRNN
+from research.statistics import cell_bootstrap
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "outputs" / "phase1" / "model_ready_all_sources.parquet"
@@ -107,17 +108,19 @@ def main():
     p=argparse.ArgumentParser(description="Phase 3 cross-domain battery adaptation")
     p.add_argument("--model",choices=["lstm","gru"],default="lstm"); p.add_argument("--holdout-source",choices=["CALCE","MIT","XJTU"],required=True)
     p.add_argument("--mode",choices=["zero_shot","few_shot"],default="zero_shot");p.add_argument("--adapt-fraction",type=float,default=.20);p.add_argument("--adapt-epochs",type=int,default=12);p.add_argument("--adapt-lr",type=float,default=3e-4)
-    p.add_argument("--data",type=Path,default=DATA);p.add_argument("--epochs",type=int,default=50);p.add_argument("--batch-size",type=int,default=128);p.add_argument("--lookback",type=int,default=32);p.add_argument("--hidden",type=int,default=128);p.add_argument("--dropout",type=float,default=.20);p.add_argument("--lr",type=float,default=1e-3);p.add_argument("--weight-decay",type=float,default=1e-4);p.add_argument("--rul-weight",type=float,default=.15);p.add_argument("--domain-weight",type=float,default=.03);p.add_argument("--mc-dropout",type=int,default=20);p.add_argument("--patience",type=int,default=8);p.add_argument("--seed",type=int,default=42);p.add_argument("--dry-run",action="store_true")
+    p.add_argument("--data",type=Path,default=DATA);p.add_argument("--epochs",type=int,default=50);p.add_argument("--batch-size",type=int,default=128);p.add_argument("--lookback",type=int,default=32);p.add_argument("--hidden",type=int,default=128);p.add_argument("--dropout",type=float,default=.20);p.add_argument("--lr",type=float,default=1e-3);p.add_argument("--weight-decay",type=float,default=1e-4);p.add_argument("--rul-weight",type=float,default=.15);p.add_argument("--domain-weight",type=float,default=.03);p.add_argument("--mc-dropout",type=int,default=20);p.add_argument("--patience",type=int,default=8);p.add_argument("--seed",type=int,default=42);p.add_argument("--bootstrap-repeats",type=int,default=1000);p.add_argument("--output-root",type=Path,default=ROOT/"outputs"/"phase3_research");p.add_argument("--include-availability-masks",action=argparse.BooleanOptionalAction,default=True);p.add_argument("--label-mode",choices=["native","relative_early"],default="native");p.add_argument("--dry-run",action="store_true")
     args=p.parse_args(); set_seed(args.seed)
-    tag=f"lodo_{args.holdout_source}_{args.mode}_{args.model}"; args.output=ROOT/"outputs"/"phase3"/tag;args.output.mkdir(parents=True,exist_ok=True)
-    data=prepare(args.data,args.holdout_source,args.adapt_fraction); tr=sequences(data,data.train,args.lookback);va=sequences(data,data.validation,args.lookback);ad=sequences(data,data.adaptation,args.lookback);te=sequences(data,data.test,args.lookback)
-    contract={"holdout_source":args.holdout_source,"mode":args.mode,"model":args.model,"rows":len(data.frame),"features":data.features,"train_sequences":len(tr),"adaptation_sequences":len(ad),"test_sequences":len(te),"device":str(device()),"cuda_available":torch.cuda.is_available(),"torch":torch.__version__,"cuda_build":torch.version.cuda}
+    tag=f"lodo_{args.holdout_source}_{args.mode}_{args.model}_{args.label_mode}_{'masks' if args.include_availability_masks else 'no_masks'}_seed{args.seed}"; args.output=args.output_root/tag;args.output.mkdir(parents=True,exist_ok=True)
+    data=prepare(args.data,args.holdout_source,args.adapt_fraction,args.include_availability_masks,args.label_mode); tr=sequences(data,data.train,args.lookback);va=sequences(data,data.validation,args.lookback);ad=sequences(data,data.adaptation,args.lookback);te=sequences(data,data.test,args.lookback)
+    contract={"holdout_source":args.holdout_source,"mode":args.mode,"model":args.model,"seed":args.seed,"availability_masks_included":args.include_availability_masks,"label_mode":args.label_mode,"rows":len(data.frame),"features":data.features,"train_sequences":len(tr),"adaptation_sequences":len(ad),"test_sequences":len(te),"device":str(device()),"cuda_available":torch.cuda.is_available(),"torch":torch.__version__,"cuda_build":torch.version.cuda}
     if args.dry_run: print(json.dumps(contract,indent=2));return
     (args.output/"config.json").write_text(json.dumps({**vars(args),**contract,"data":str(args.data),"output":str(args.output)},indent=2,default=str))
     model,history=train_base(args,data,tr,va); adapt_history=adapt(model,args,data,ad); torch.save(model.state_dict(),args.output/"final.pt")
     dev=device(); vm,vr,vy,vp,vs=evaluate(model,loader(va,args.batch_size),data,dev,args.mc_dropout); tm,trul,y,pred,std=evaluate(model,loader(te,args.batch_size),data,dev,args.mc_dropout)
     q=float(np.quantile(np.abs(vy-vp)/np.maximum(vs,1e-6),.95)); coverage=float((np.abs(y-pred)<=q*std).mean())
-    result={**contract,"validation_soh":vm,"validation_rul":vr,"test_soh":tm,"test_rul":trul,"conformal":{"calibration_multiplier":q,"test_95_coverage":coverage,"mean_interval_width":float(np.mean(2*q*std))},"base_epochs":len(history),"adapt_epochs":len(adapt_history)}
+    records=pd.DataFrame(te.info,columns=["cell_id","source","cycle_index","actual_rul_cycles","rul_observed"]).assign(actual_soh=y,predicted_soh=pred,predictive_std=std)
+    soh_ci=cell_bootstrap(records,"actual_soh","predicted_soh",repeats=args.bootstrap_repeats,seed=args.seed)
+    result={**contract,"selection_metric":"validation SOH RMSE only; held-out test metrics are not used for model selection","validation_soh":vm,"validation_rul":vr,"test_soh":tm,"test_soh_cell_bootstrap":soh_ci,"test_rul":{**trul,"selection_note":"RUL is evaluated only for sequences with independently observed EOL; it is not representative of censored/unobserved-EOL cells."},"conformal":{"calibration_multiplier":q,"test_95_coverage":coverage,"mean_interval_width":float(np.mean(2*q*std))},"base_epochs":len(history),"adapt_epochs":len(adapt_history)}
     (args.output/"metrics.json").write_text(json.dumps(result,indent=2)); pd.DataFrame(history+adapt_history).to_csv(args.output/"history.csv",index=False)
-    pd.DataFrame(te.info,columns=["cell_id","source","cycle_index","actual_rul_cycles"]).assign(actual_soh=y,predicted_soh=pred,predictive_std=std).to_csv(args.output/"test_predictions.csv",index=False)
+    records.to_csv(args.output/"test_predictions.csv",index=False)
     print(json.dumps(result,indent=2))
