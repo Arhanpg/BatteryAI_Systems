@@ -187,6 +187,68 @@
         "status",
         "reason"
       ]
+    },
+    {
+      "file": "table_13_lodo_partial_telemetry.csv",
+      "rows": 30,
+      "columns": [
+        "heldout_source",
+        "model",
+        "condition",
+        "soh_mae_mean",
+        "soh_mae_std",
+        "seeds"
+      ]
+    },
+    {
+      "file": "table_14_grouped_conformal.csv",
+      "rows": 1,
+      "columns": [
+        "claim_limit",
+        "calibration_sequences",
+        "calibration_cells",
+        "results"
+      ]
+    },
+    {
+      "file": "table_15_selective_prediction.csv",
+      "rows": 1,
+      "columns": [
+        "status",
+        "reason"
+      ]
+    },
+    {
+      "file": "table_16_within_source_ood.csv",
+      "rows": 12,
+      "columns": [
+        "source",
+        "condition",
+        "synthetic",
+        "auroc",
+        "auprc",
+        "threshold_selected_on_validation",
+        "tpr_at_validation_threshold",
+        "fpr_at_validation_threshold",
+        "n_clean",
+        "n_corrupt"
+      ]
+    },
+    {
+      "file": "table_17_embedded_feasibility.csv",
+      "rows": 1,
+      "columns": [
+        "claim",
+        "parameters",
+        "weight_bytes_fp32",
+        "weight_bytes_int8_ideal",
+        "input_tensor_bytes_fp32",
+        "activation_memory_note",
+        "activation_proxy_bytes_fp32",
+        "macs_analytical_per_inference",
+        "operator_inventory",
+        "static_int8_status"
+      ]
     }
   ]
 }

@@ -48,7 +48,19 @@ def main():
     deployment = ROOT / "outputs" / "phase5_research" / "seed11" / "comparison.csv"
     manifest.append(save(args.output, "table_11_deployment_comparison.csv", pd.read_csv(deployment) if deployment.exists() else [{"status":"MISSING: deployment benchmark not available"}]))
     # Tables not measured by this code are explicitly disclosed, not fabricated.
-    manifest.append(save(args.output, "table_09_selective_prediction.csv", [{"status":"NOT_MEASURED", "reason":"Risk-coverage/selective-prediction evaluation is not implemented in the validated pipeline."}]))
+    selective = ROOT / "outputs" / "research" / "reliability" / "selective_prediction.csv"
+    manifest.append(save(args.output, "table_09_selective_prediction.csv", pd.read_csv(selective) if selective.exists() else [{"status":"NOT_MEASURED", "reason":"Run run_selective_prediction.py first."}]))
+    # Targeted post-audit studies are optional until their commands complete;
+    # retain an explicit status row rather than manufacturing a result.
+    lodo_partial = ROOT / "outputs" / "lodo_partial_telemetry" / "lodo_partial_summary.csv"
+    manifest.append(save(args.output, "table_13_lodo_partial_telemetry.csv", pd.read_csv(lodo_partial) if lodo_partial.exists() else [{"status":"NOT_MEASURED", "reason":"Run research/run_lodo_partial_telemetry.py first."}]))
+    grouped = ROOT / "outputs" / "research" / "reliability" / "grouped_conformal.json"
+    manifest.append(save(args.output, "table_14_grouped_conformal.csv", pd.DataFrame([json.loads(grouped.read_text())]) if grouped.exists() else [{"status":"NOT_MEASURED", "reason":"Run evaluate_grouped_conformal.py first."}]))
+    manifest.append(save(args.output, "table_15_selective_prediction.csv", pd.read_csv(selective) if selective.exists() else [{"status":"NOT_MEASURED", "reason":"Run run_selective_prediction.py first."}]))
+    within = ROOT / "outputs" / "research" / "reliability" / "within_source_ood.csv"
+    manifest.append(save(args.output, "table_16_within_source_ood.csv", pd.read_csv(within) if within.exists() else [{"status":"NOT_MEASURED", "reason":"Run run_within_source_ood.py first."}]))
+    embedded = ROOT / "outputs" / "phase_mcu" / "final" / "embedded_resource_analysis.json"
+    manifest.append(save(args.output, "table_17_embedded_feasibility.csv", pd.DataFrame([json.loads(embedded.read_text())]) if embedded.exists() else [{"status":"NOT_MEASURED", "reason":"Run deployment feasibility tools first."}]))
     (args.output / "tables_manifest.json").write_text(json.dumps({"aggregation":"source files preserve seed/run provenance; no unavailable metric was synthesized.","tables":manifest}, indent=2))
     print(json.dumps({"output":str(args.output),"tables":len(manifest)}, indent=2))
 

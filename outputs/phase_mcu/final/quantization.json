@@ -1,0 +1,31 @@
+{
+  "method": "CPU dynamic INT8 measured on this host; static integer graph conversion is NOT claimed. Calibration test data was not used.",
+  "fp32": {
+    "size_bytes": 596781,
+    "soh": {
+      "count": 21017,
+      "mae": 0.012891312129795551,
+      "rmse": 0.025053510442376137,
+      "r2": 0.9581139087677002
+    },
+    "latency": {
+      "p50_ms": 1.0096500045619905,
+      "p95_ms": 1.4965000154916197
+    }
+  },
+  "dynamic_int8": {
+    "size_bytes": 192911,
+    "soh": {
+      "count": 21017,
+      "mae": 0.014105653390288353,
+      "rmse": 0.026792680844664574,
+      "r2": 0.9520967602729797
+    },
+    "latency": {
+      "p50_ms": 4.3189499992877245,
+      "p95_ms": 5.491084989625959
+    }
+  },
+  "soh_mae_drift": 0.0012143412604928017,
+  "static_int8": "NOT_ATTEMPTED: recurrent operator/backend support must be validated per target toolchain."
+}

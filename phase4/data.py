@@ -67,13 +67,14 @@ class PartialTelemetryDataset(Dataset):
     not raw current/temperature traces. Current/time/full-cycle features are
     masked, while voltage-derived features are re-extracted from each prefix.
     """
-    def __init__(self, store, features, imputer, scaler, fraction=1.0, augment=False, seed=42):
+    def __init__(self, store, features, imputer, scaler, fraction=1.0, augment=False, seed=42, mask_temperature=False):
         self.store, self.features, self.fraction, self.augment = store, list(features), float(fraction), bool(augment)
         if not .10 <= self.fraction <= 1.0:
             raise ValueError("fraction must be within [0.10, 1.0]")
         self.mask_columns = np.array([i for i, f in enumerate(self.features) if f in CURVE_DEPENDENT], dtype=np.int64)
         self.recompute_columns = {f: i for i, f in enumerate(self.features) if f in VOLTAGE_RECOMPUTABLE}
-        self.imputer, self.scaler = imputer, scaler
+        self.imputer, self.scaler, self.mask_temperature = imputer, scaler, bool(mask_temperature)
+        self.temperature_columns = np.array([i for i, f in enumerate(self.features) if f.startswith("temperature_") and not f.endswith("_available")], dtype=np.int64)
         self.rng = np.random.default_rng(seed)
         # A sample is a sliding window; recomputing the same cycle prefix for
         # every overlapping window would be both slow and error-prone. Cache at
@@ -103,6 +104,11 @@ class PartialTelemetryDataset(Dataset):
         x, curve, y, rul, rul_mask, domain, regime = self.store[index]
         frac = float(self.rng.choice([.25, .50, .75, 1.0])) if self.augment else self.fraction
         if frac >= .999:
+            x = x.copy()
+            if self.mask_temperature:
+                # Values are robust-scaled around the training-only median (0).
+                # Availability flags, if present, are intentionally retained.
+                x[..., self.temperature_columns] = 0.0
             return x, curve, y, rul, rul_mask, domain, regime
         cell, target = self.store.index[index]
         key = (int(cell), frac)
@@ -111,6 +117,8 @@ class PartialTelemetryDataset(Dataset):
             all_curve = self.store.curves_by_cell[int(cell)]
             self._cell_cache[key], _ = self._replace_features(all_x, all_curve, frac)
         x = self._cell_cache[key][target - self.store.lookback:target].copy()
+        if self.mask_temperature:
+            x[..., self.temperature_columns] = 0.0
         curve = curve.copy()
         observed = max(4, int(round(curve.shape[-1] * frac)))
         curve[..., observed:] = curve[..., observed - 1:observed]

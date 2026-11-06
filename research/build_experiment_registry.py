@@ -37,6 +37,7 @@ def main():
     groups = [("phase3_lodo", ROOT / "outputs" / "phase3_research", ("config.json", "metrics.json", "final.pt", "test_predictions.csv")),
               ("phase3_foundation", ROOT / "outputs" / "phase3_research", ("config.json", "metrics.json", "foundation_lstm_selected.pt", "test_predictions.csv")),
               ("phase4_reliability", ROOT / "outputs" / "phase4_research", ("config.json", "metrics.json", "partial_robust_lstm.pt", "safety_decisions.csv")),
+              ("lodo_partial_telemetry", ROOT / "outputs" / "lodo_partial_telemetry", ("config.json", "metrics.json", "baseline_lstm.pt", "partial_robust_lstm.pt", "predictions.csv")),
               ("phase5_deployment", ROOT / "outputs" / "phase5_research", ("config.json", "deployment_report.json", "comparison.csv"))]
     commit = "unknown"
     try:
@@ -55,11 +56,11 @@ def main():
             status, reason = state(directory, expected)
             run_id = hashlib.sha256(str(directory.relative_to(ROOT)).encode()).hexdigest()[:16]
             checkpoint = None
-            for candidate in (directory / "final.pt", directory / "foundation_lstm_selected.pt", directory / "partial_robust_lstm.pt"):
+            for candidate in (directory / "final.pt", directory / "foundation_lstm_selected.pt", directory / "partial_robust_lstm.pt", directory / "baseline_lstm.pt"):
                 if candidate.exists():
                     checkpoint = str(candidate.relative_to(ROOT)); break
             rows.append({"run_id": run_id, "experiment_family": family, "dataset_version": config.get("data", config.get("evaluation_data", "unknown")),
-                "model_name": config.get("model", "foundation_lstm" if family == "phase3_foundation" else "partial_robust_lstm" if family == "phase4_reliability" else "deployment"),
+                "model_name": config.get("model", "foundation_lstm" if family == "phase3_foundation" else "partial_robust_lstm" if family in {"phase4_reliability", "lodo_partial_telemetry"} else "deployment"),
                 "heldout_source": result.get("holdout_source"), "evaluation_mode": result.get("mode"), "seed": result.get("seed", config.get("seed")),
                 "telemetry_condition": config.get("fractions"), "label_definition": result.get("label_mode", config.get("label_mode")),
                 "config_hash": file_hash(directory / "config.json") if (directory / "config.json").exists() else None, "code_commit": commit,

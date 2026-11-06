@@ -1,0 +1,1400 @@
+
+pytorch2.14.0+cu126:‚€
+¿
+curves
+val_4view	node_view"Reshape*
+	allowzero†Jj
+	namespace]: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/view: aten.view.defaultJz
+pkg.torch.onnx.class_hierarchyX['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'aten.view.default']Jê
+pkg.torch.onnx.fx_nodev%view : [num_users=1] = call_function[target=torch.ops.aten.view.default](args = (%curves, [32, 1, 128]), kwargs = {})J3
+pkg.torch.onnx.name_scopes['', 'curve', 'view']J“
+pkg.torch.onnx.stack_trace≥File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+∫
+view
+curve.network.0.weight
+curve.network.0.biasconv1dnode_conv1d"Conv*
+kernel_shape@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@†*
+strides@†*
+pads@@†J“
+	namespaceƒ: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.0: torch.nn.modules.conv.Conv1d/conv1d: aten.conv1d.defaultJ∆
+pkg.torch.onnx.class_hierarchy£['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv1d', 'aten.conv1d.default']J√
+pkg.torch.onnx.fx_node®%conv1d : [num_users=1] = call_function[target=torch.ops.aten.conv1d.default](args = (%view, %p_curve_network_0_weight, %p_curve_network_0_bias, [1], [2]), kwargs = {})JY
+pkg.torch.onnx.name_scopes;['', 'curve', 'curve.network', 'curve.network.0', 'conv1d']Jæ
+pkg.torch.onnx.stack_traceüFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 385, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+Á
+
+conv1d
+val_5val_6
+node_Div_6"DivJ“
+	namespaceƒ: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.1: torch.nn.modules.activation.GELU/gelu: aten.gelu.defaultJ»
+pkg.torch.onnx.class_hierarchy•['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']JÉ
+pkg.torch.onnx.fx_nodei%gelu : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%conv1d,), kwargs = {})JW
+pkg.torch.onnx.name_scopes9['', 'curve', 'curve.network', 'curve.network.1', 'gelu']Jæ
+pkg.torch.onnx.stack_traceüFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+ﬂ
+
+val_6val_7
+node_Erf_7"ErfJ“
+	namespaceƒ: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.1: torch.nn.modules.activation.GELU/gelu: aten.gelu.defaultJ»
+pkg.torch.onnx.class_hierarchy•['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']JÉ
+pkg.torch.onnx.fx_nodei%gelu : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%conv1d,), kwargs = {})JW
+pkg.torch.onnx.name_scopes9['', 'curve', 'curve.network', 'curve.network.1', 'gelu']Jæ
+pkg.torch.onnx.stack_traceüFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+Ê
+
+val_7
+val_8val_9
+node_Add_9"AddJ“
+	namespaceƒ: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.1: torch.nn.modules.activation.GELU/gelu: aten.gelu.defaultJ»
+pkg.torch.onnx.class_hierarchy•['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']JÉ
+pkg.torch.onnx.fx_nodei%gelu : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%conv1d,), kwargs = {})JW
+pkg.torch.onnx.name_scopes9['', 'curve', 'curve.network', 'curve.network.1', 'gelu']Jæ
+pkg.torch.onnx.stack_traceüFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+È
+
+val_10
+val_9val_11node_Mul_11"MulJ“
+	namespaceƒ: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.1: torch.nn.modules.activation.GELU/gelu: aten.gelu.defaultJ»
+pkg.torch.onnx.class_hierarchy•['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']JÉ
+pkg.torch.onnx.fx_nodei%gelu : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%conv1d,), kwargs = {})JW
+pkg.torch.onnx.name_scopes9['', 'curve', 'curve.network', 'curve.network.1', 'gelu']Jæ
+pkg.torch.onnx.stack_traceüFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+Ê
+
+conv1d
+val_11gelu	node_gelu"MulJ“
+	namespaceƒ: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.1: torch.nn.modules.activation.GELU/gelu: aten.gelu.defaultJ»
+pkg.torch.onnx.class_hierarchy•['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']JÉ
+pkg.torch.onnx.fx_nodei%gelu : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%conv1d,), kwargs = {})JW
+pkg.torch.onnx.name_scopes9['', 'curve', 'curve.network', 'curve.network.1', 'gelu']Jæ
+pkg.torch.onnx.stack_traceüFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+ˇ
+gelu
+max_pool1dnode_max_pool1d"MaxPool*
+kernel_shape@†*
+strides@†*
+	dilations@†*
+auto_pad"NOTSET†*
+pads@ @ †*
+	ceil_mode †*
+storage_order †J‡
+	namespace“: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.2: torch.nn.modules.pooling.MaxPool1d/max_pool1d: aten.max_pool1d.defaultJ–
+pkg.torch.onnx.class_hierarchy≠['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.pooling.MaxPool1d', 'aten.max_pool1d.default']Jñ
+pkg.torch.onnx.fx_node|%max_pool1d : [num_users=1] = call_function[target=torch.ops.aten.max_pool1d.default](args = (%gelu, [2], [2]), kwargs = {})J]
+pkg.torch.onnx.name_scopes?['', 'curve', 'curve.network', 'curve.network.2', 'max_pool1d']Jù
+pkg.torch.onnx.stack_trace˛File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\pooling.py", line 144, in forward
+    return F.max_pool1d(
+–
+
+max_pool1d
+curve.network.3.weight
+curve.network.3.biasconv1d_1node_conv1d_1"Conv*
+kernel_shape@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@†*
+strides@†*
+pads@@†J‘
+	namespace∆: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.3: torch.nn.modules.conv.Conv1d/conv1d_1: aten.conv1d.defaultJ∆
+pkg.torch.onnx.class_hierarchy£['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv1d', 'aten.conv1d.default']JÀ
+pkg.torch.onnx.fx_node∞%conv1d_1 : [num_users=1] = call_function[target=torch.ops.aten.conv1d.default](args = (%max_pool1d, %p_curve_network_3_weight, %p_curve_network_3_bias, [1], [2]), kwargs = {})J[
+pkg.torch.onnx.name_scopes=['', 'curve', 'curve.network', 'curve.network.3', 'conv1d_1']Jæ
+pkg.torch.onnx.stack_traceüFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 385, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+Û
+
+conv1d_1
+val_5val_14node_Div_13"DivJ‘
+	namespace∆: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.4: torch.nn.modules.activation.GELU/gelu_1: aten.gelu.defaultJ»
+pkg.torch.onnx.class_hierarchy•['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']Já
+pkg.torch.onnx.fx_nodem%gelu_1 : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%conv1d_1,), kwargs = {})JY
+pkg.torch.onnx.name_scopes;['', 'curve', 'curve.network', 'curve.network.4', 'gelu_1']Jæ
+pkg.torch.onnx.stack_traceüFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+Í
+
+val_14val_15node_Erf_14"ErfJ‘
+	namespace∆: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.4: torch.nn.modules.activation.GELU/gelu_1: aten.gelu.defaultJ»
+pkg.torch.onnx.class_hierarchy•['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']Já
+pkg.torch.onnx.fx_nodem%gelu_1 : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%conv1d_1,), kwargs = {})JY
+pkg.torch.onnx.name_scopes;['', 'curve', 'curve.network', 'curve.network.4', 'gelu_1']Jæ
+pkg.torch.onnx.stack_traceüFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+Ò
+
+val_15
+val_8val_17node_Add_16"AddJ‘
+	namespace∆: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.4: torch.nn.modules.activation.GELU/gelu_1: aten.gelu.defaultJ»
+pkg.torch.onnx.class_hierarchy•['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']Já
+pkg.torch.onnx.fx_nodem%gelu_1 : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%conv1d_1,), kwargs = {})JY
+pkg.torch.onnx.name_scopes;['', 'curve', 'curve.network', 'curve.network.4', 'gelu_1']Jæ
+pkg.torch.onnx.stack_traceüFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+Ú
+
+val_10
+val_17val_19node_Mul_18"MulJ‘
+	namespace∆: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.4: torch.nn.modules.activation.GELU/gelu_1: aten.gelu.defaultJ»
+pkg.torch.onnx.class_hierarchy•['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']Já
+pkg.torch.onnx.fx_nodem%gelu_1 : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%conv1d_1,), kwargs = {})JY
+pkg.torch.onnx.name_scopes;['', 'curve', 'curve.network', 'curve.network.4', 'gelu_1']Jæ
+pkg.torch.onnx.stack_traceüFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+Ù
+
+conv1d_1
+val_19gelu_1node_gelu_1"MulJ‘
+	namespace∆: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.4: torch.nn.modules.activation.GELU/gelu_1: aten.gelu.defaultJ»
+pkg.torch.onnx.class_hierarchy•['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']Já
+pkg.torch.onnx.fx_nodem%gelu_1 : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%conv1d_1,), kwargs = {})JY
+pkg.torch.onnx.name_scopes;['', 'curve', 'curve.network', 'curve.network.4', 'gelu_1']Jæ
+pkg.torch.onnx.stack_traceüFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+¨
+gelu_1
+val_20	unsqueezenode_unsqueeze"	UnsqueezeJÊ
+	namespaceÿ: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.5: torch.nn.modules.pooling.AdaptiveAvgPool1d/unsqueeze: aten.unsqueeze.defaultJ◊
+pkg.torch.onnx.class_hierarchy¥['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.unsqueeze.default']Jê
+pkg.torch.onnx.fx_nodev%unsqueeze : [num_users=1] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%gelu_1, -2), kwargs = {})J\
+pkg.torch.onnx.name_scopes>['', 'curve', 'curve.network', 'curve.network.5', 'unsqueeze']Jø
+pkg.torch.onnx.stack_trace†File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+π
+	unsqueeze
+val_23mean	node_mean"
+ReduceMean*
+keepdims†*
+noop_with_empty_axes †Jÿ
+	namespace : phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.5: torch.nn.modules.pooling.AdaptiveAvgPool1d/mean: aten.mean.dimJŒ
+pkg.torch.onnx.class_hierarchy´['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.mean.dim']Jë
+pkg.torch.onnx.fx_nodew%mean : [num_users=1] = call_function[target=torch.ops.aten.mean.dim](args = (%unsqueeze, [-1, -2], True), kwargs = {})JW
+pkg.torch.onnx.name_scopes9['', 'curve', 'curve.network', 'curve.network.5', 'mean']Jø
+pkg.torch.onnx.stack_trace†File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+ä
+mean
+val_20squeezenode_squeeze"SqueezeJﬁ
+	namespace–: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.5: torch.nn.modules.pooling.AdaptiveAvgPool1d/squeeze: aten.squeeze.dimJ—
+pkg.torch.onnx.class_hierarchyÆ['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.squeeze.dim']JÜ
+pkg.torch.onnx.fx_nodel%squeeze : [num_users=1] = call_function[target=torch.ops.aten.squeeze.dim](args = (%mean, -2), kwargs = {})JZ
+pkg.torch.onnx.name_scopes<['', 'curve', 'curve.network', 'curve.network.5', 'squeeze']Jø
+pkg.torch.onnx.stack_trace†File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+ç
+squeeze
+val_27view_1node_view_1"Reshape*
+	allowzero†J‘
+	namespace∆: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.6: torch.nn.modules.flatten.Flatten/view_1: aten.view.defaultJ»
+pkg.torch.onnx.class_hierarchy•['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.flatten.Flatten', 'aten.view.default']Jè
+pkg.torch.onnx.fx_nodeu%view_1 : [num_users=1] = call_function[target=torch.ops.aten.view.default](args = (%squeeze, [32, 64]), kwargs = {})JY
+pkg.torch.onnx.name_scopes;['', 'curve', 'curve.network', 'curve.network.6', 'view_1']J∫
+pkg.torch.onnx.stack_traceõFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\flatten.py", line 55, in forward
+    return input.flatten(self.start_dim, self.end_dim)
+Ñ
+view_1
+curve.network.7.weight
+curve.network.7.biaslinearnode_linear"Gemm*
+transA †*
+transB†*
+alpha  Ä?†*
+beta  Ä?†J‘
+	namespace∆: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.7: torch.nn.modules.linear.Linear/linear: aten.linear.defaultJ»
+pkg.torch.onnx.class_hierarchy•['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']Jª
+pkg.torch.onnx.fx_node†%linear : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%view_1, %p_curve_network_7_weight, %p_curve_network_7_bias), kwargs = {})JY
+pkg.torch.onnx.name_scopes;['', 'curve', 'curve.network', 'curve.network.7', 'linear']J∂
+pkg.torch.onnx.stack_traceóFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+Ô
+
+linear
+val_5val_29node_Div_28"DivJ‘
+	namespace∆: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.8: torch.nn.modules.activation.GELU/gelu_2: aten.gelu.defaultJ»
+pkg.torch.onnx.class_hierarchy•['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']JÖ
+pkg.torch.onnx.fx_nodek%gelu_2 : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%linear,), kwargs = {})JY
+pkg.torch.onnx.name_scopes;['', 'curve', 'curve.network', 'curve.network.8', 'gelu_2']Jæ
+pkg.torch.onnx.stack_traceüFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+Ë
+
+val_29val_30node_Erf_29"ErfJ‘
+	namespace∆: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.8: torch.nn.modules.activation.GELU/gelu_2: aten.gelu.defaultJ»
+pkg.torch.onnx.class_hierarchy•['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']JÖ
+pkg.torch.onnx.fx_nodek%gelu_2 : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%linear,), kwargs = {})JY
+pkg.torch.onnx.name_scopes;['', 'curve', 'curve.network', 'curve.network.8', 'gelu_2']Jæ
+pkg.torch.onnx.stack_traceüFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+Ô
+
+val_30
+val_8val_32node_Add_31"AddJ‘
+	namespace∆: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.8: torch.nn.modules.activation.GELU/gelu_2: aten.gelu.defaultJ»
+pkg.torch.onnx.class_hierarchy•['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']JÖ
+pkg.torch.onnx.fx_nodek%gelu_2 : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%linear,), kwargs = {})JY
+pkg.torch.onnx.name_scopes;['', 'curve', 'curve.network', 'curve.network.8', 'gelu_2']Jæ
+pkg.torch.onnx.stack_traceüFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+
+
+val_10
+val_32val_34node_Mul_33"MulJ‘
+	namespace∆: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.8: torch.nn.modules.activation.GELU/gelu_2: aten.gelu.defaultJ»
+pkg.torch.onnx.class_hierarchy•['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']JÖ
+pkg.torch.onnx.fx_nodek%gelu_2 : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%linear,), kwargs = {})JY
+pkg.torch.onnx.name_scopes;['', 'curve', 'curve.network', 'curve.network.8', 'gelu_2']Jæ
+pkg.torch.onnx.stack_traceüFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+
+
+linear
+val_34gelu_2node_gelu_2"MulJ‘
+	namespace∆: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/curve.network: torch.nn.modules.container.Sequential/curve.network.8: torch.nn.modules.activation.GELU/gelu_2: aten.gelu.defaultJ»
+pkg.torch.onnx.class_hierarchy•['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']JÖ
+pkg.torch.onnx.fx_nodek%gelu_2 : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%linear,), kwargs = {})JY
+pkg.torch.onnx.name_scopes;['', 'curve', 'curve.network', 'curve.network.8', 'gelu_2']Jæ
+pkg.torch.onnx.stack_traceüFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+ 
+gelu_2
+val_39view_2node_view_2"Reshape*
+	allowzero†Jl
+	namespace_: phase3.models.CrossDomainRNN/curve: phase3.models.CurveCycleEncoder/view_2: aten.view.defaultJz
+pkg.torch.onnx.class_hierarchyX['phase3.models.CrossDomainRNN', 'phase3.models.CurveCycleEncoder', 'aten.view.default']Jë
+pkg.torch.onnx.fx_nodew%view_2 : [num_users=1] = call_function[target=torch.ops.aten.view.default](args = (%gelu_2, [1, 32, -1]), kwargs = {})J5
+pkg.torch.onnx.name_scopes['', 'curve', 'view_2']J“
+pkg.torch.onnx.stack_trace≥File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 35, in forward
+    return self.network(curves.reshape(batch * steps, 1, points)).reshape(batch, steps, -1)
+∑
+features
+view_2catnode_cat"Concat*
+axisˇˇˇˇˇˇˇˇˇ†JA
+	namespace4: phase3.models.CrossDomainRNN/cat: aten.cat.defaultJV
+pkg.torch.onnx.class_hierarchy4['phase3.models.CrossDomainRNN', 'aten.cat.default']Jë
+pkg.torch.onnx.fx_nodew%cat : [num_users=1] = call_function[target=torch.ops.aten.cat.default](args = ([%features, %view_2], -1), kwargs = {})J)
+pkg.torch.onnx.name_scopes['', 'cat']Jõ
+pkg.torch.onnx.stack_trace}File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+™
+catval_52node_Transpose_51"	Transpose*
+perm@@ @†Je
+	namespaceX: phase3.models.CrossDomainRNN/temporal: torch.nn.modules.rnn.LSTM/lstm: aten.lstm.inputJr
+pkg.torch.onnx.class_hierarchyP['phase3.models.CrossDomainRNN', 'torch.nn.modules.rnn.LSTM', 'aten.lstm.input']Jö
+pkg.torch.onnx.fx_nodeˇ%lstm : [num_users=1] = call_function[target=torch.ops.aten.lstm.input](args = (%cat, [%zeros, %zeros_1], [%p_temporal_weight_ih_l0, %p_temporal_weight_hh_l0, %p_temporal_bias_ih_l0, %p_temporal_bias_hh_l0], True, 1, 0.0, False, False, True), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'temporal', 'lstm']Jª
+pkg.torch.onnx.stack_traceúFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+Ω
+temporal.weight_ih_l0
+val_124
+val_53
+val_124val_58node_Slice_57"SliceJe
+	namespaceX: phase3.models.CrossDomainRNN/temporal: torch.nn.modules.rnn.LSTM/lstm: aten.lstm.inputJr
+pkg.torch.onnx.class_hierarchyP['phase3.models.CrossDomainRNN', 'torch.nn.modules.rnn.LSTM', 'aten.lstm.input']Jö
+pkg.torch.onnx.fx_nodeˇ%lstm : [num_users=1] = call_function[target=torch.ops.aten.lstm.input](args = (%cat, [%zeros, %zeros_1], [%p_temporal_weight_ih_l0, %p_temporal_weight_hh_l0, %p_temporal_bias_ih_l0, %p_temporal_bias_hh_l0], True, 1, 0.0, False, False, True), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'temporal', 'lstm']Jª
+pkg.torch.onnx.stack_traceúFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+º
+temporal.weight_ih_l0
+val_53
+val_60
+val_124val_61node_Slice_60"SliceJe
+	namespaceX: phase3.models.CrossDomainRNN/temporal: torch.nn.modules.rnn.LSTM/lstm: aten.lstm.inputJr
+pkg.torch.onnx.class_hierarchyP['phase3.models.CrossDomainRNN', 'torch.nn.modules.rnn.LSTM', 'aten.lstm.input']Jö
+pkg.torch.onnx.fx_nodeˇ%lstm : [num_users=1] = call_function[target=torch.ops.aten.lstm.input](args = (%cat, [%zeros, %zeros_1], [%p_temporal_weight_ih_l0, %p_temporal_weight_hh_l0, %p_temporal_bias_ih_l0, %p_temporal_bias_hh_l0], True, 1, 0.0, False, False, True), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'temporal', 'lstm']Jª
+pkg.torch.onnx.stack_traceúFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+º
+temporal.weight_ih_l0
+val_60
+val_64
+val_124val_65node_Slice_64"SliceJe
+	namespaceX: phase3.models.CrossDomainRNN/temporal: torch.nn.modules.rnn.LSTM/lstm: aten.lstm.inputJr
+pkg.torch.onnx.class_hierarchyP['phase3.models.CrossDomainRNN', 'torch.nn.modules.rnn.LSTM', 'aten.lstm.input']Jö
+pkg.torch.onnx.fx_nodeˇ%lstm : [num_users=1] = call_function[target=torch.ops.aten.lstm.input](args = (%cat, [%zeros, %zeros_1], [%p_temporal_weight_ih_l0, %p_temporal_weight_hh_l0, %p_temporal_bias_ih_l0, %p_temporal_bias_hh_l0], True, 1, 0.0, False, False, True), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'temporal', 'lstm']Jª
+pkg.torch.onnx.stack_traceúFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+º
+temporal.weight_ih_l0
+val_64
+val_68
+val_124val_69node_Slice_68"SliceJe
+	namespaceX: phase3.models.CrossDomainRNN/temporal: torch.nn.modules.rnn.LSTM/lstm: aten.lstm.inputJr
+pkg.torch.onnx.class_hierarchyP['phase3.models.CrossDomainRNN', 'torch.nn.modules.rnn.LSTM', 'aten.lstm.input']Jö
+pkg.torch.onnx.fx_nodeˇ%lstm : [num_users=1] = call_function[target=torch.ops.aten.lstm.input](args = (%cat, [%zeros, %zeros_1], [%p_temporal_weight_ih_l0, %p_temporal_weight_hh_l0, %p_temporal_bias_ih_l0, %p_temporal_bias_hh_l0], True, 1, 0.0, False, False, True), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'temporal', 'lstm']Jª
+pkg.torch.onnx.stack_traceúFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+Ω
+temporal.weight_hh_l0
+val_124
+val_53
+val_124val_70node_Slice_69"SliceJe
+	namespaceX: phase3.models.CrossDomainRNN/temporal: torch.nn.modules.rnn.LSTM/lstm: aten.lstm.inputJr
+pkg.torch.onnx.class_hierarchyP['phase3.models.CrossDomainRNN', 'torch.nn.modules.rnn.LSTM', 'aten.lstm.input']Jö
+pkg.torch.onnx.fx_nodeˇ%lstm : [num_users=1] = call_function[target=torch.ops.aten.lstm.input](args = (%cat, [%zeros, %zeros_1], [%p_temporal_weight_ih_l0, %p_temporal_weight_hh_l0, %p_temporal_bias_ih_l0, %p_temporal_bias_hh_l0], True, 1, 0.0, False, False, True), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'temporal', 'lstm']Jª
+pkg.torch.onnx.stack_traceúFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+º
+temporal.weight_hh_l0
+val_53
+val_60
+val_124val_72node_Slice_71"SliceJe
+	namespaceX: phase3.models.CrossDomainRNN/temporal: torch.nn.modules.rnn.LSTM/lstm: aten.lstm.inputJr
+pkg.torch.onnx.class_hierarchyP['phase3.models.CrossDomainRNN', 'torch.nn.modules.rnn.LSTM', 'aten.lstm.input']Jö
+pkg.torch.onnx.fx_nodeˇ%lstm : [num_users=1] = call_function[target=torch.ops.aten.lstm.input](args = (%cat, [%zeros, %zeros_1], [%p_temporal_weight_ih_l0, %p_temporal_weight_hh_l0, %p_temporal_bias_ih_l0, %p_temporal_bias_hh_l0], True, 1, 0.0, False, False, True), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'temporal', 'lstm']Jª
+pkg.torch.onnx.stack_traceúFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+º
+temporal.weight_hh_l0
+val_60
+val_64
+val_124val_75node_Slice_74"SliceJe
+	namespaceX: phase3.models.CrossDomainRNN/temporal: torch.nn.modules.rnn.LSTM/lstm: aten.lstm.inputJr
+pkg.torch.onnx.class_hierarchyP['phase3.models.CrossDomainRNN', 'torch.nn.modules.rnn.LSTM', 'aten.lstm.input']Jö
+pkg.torch.onnx.fx_nodeˇ%lstm : [num_users=1] = call_function[target=torch.ops.aten.lstm.input](args = (%cat, [%zeros, %zeros_1], [%p_temporal_weight_ih_l0, %p_temporal_weight_hh_l0, %p_temporal_bias_ih_l0, %p_temporal_bias_hh_l0], True, 1, 0.0, False, False, True), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'temporal', 'lstm']Jª
+pkg.torch.onnx.stack_traceúFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+º
+temporal.weight_hh_l0
+val_64
+val_68
+val_124val_78node_Slice_77"SliceJe
+	namespaceX: phase3.models.CrossDomainRNN/temporal: torch.nn.modules.rnn.LSTM/lstm: aten.lstm.inputJr
+pkg.torch.onnx.class_hierarchyP['phase3.models.CrossDomainRNN', 'torch.nn.modules.rnn.LSTM', 'aten.lstm.input']Jö
+pkg.torch.onnx.fx_nodeˇ%lstm : [num_users=1] = call_function[target=torch.ops.aten.lstm.input](args = (%cat, [%zeros, %zeros_1], [%p_temporal_weight_ih_l0, %p_temporal_weight_hh_l0, %p_temporal_bias_ih_l0, %p_temporal_bias_hh_l0], True, 1, 0.0, False, False, True), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'temporal', 'lstm']Jª
+pkg.torch.onnx.stack_traceúFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+ª
+val_58
+val_69
+val_61
+val_65val_79node_Concat_78"Concat*
+axis †Je
+	namespaceX: phase3.models.CrossDomainRNN/temporal: torch.nn.modules.rnn.LSTM/lstm: aten.lstm.inputJr
+pkg.torch.onnx.class_hierarchyP['phase3.models.CrossDomainRNN', 'torch.nn.modules.rnn.LSTM', 'aten.lstm.input']Jö
+pkg.torch.onnx.fx_nodeˇ%lstm : [num_users=1] = call_function[target=torch.ops.aten.lstm.input](args = (%cat, [%zeros, %zeros_1], [%p_temporal_weight_ih_l0, %p_temporal_weight_hh_l0, %p_temporal_bias_ih_l0, %p_temporal_bias_hh_l0], True, 1, 0.0, False, False, True), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'temporal', 'lstm']Jª
+pkg.torch.onnx.stack_traceúFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+ª
+val_70
+val_78
+val_72
+val_75val_80node_Concat_79"Concat*
+axis †Je
+	namespaceX: phase3.models.CrossDomainRNN/temporal: torch.nn.modules.rnn.LSTM/lstm: aten.lstm.inputJr
+pkg.torch.onnx.class_hierarchyP['phase3.models.CrossDomainRNN', 'torch.nn.modules.rnn.LSTM', 'aten.lstm.input']Jö
+pkg.torch.onnx.fx_nodeˇ%lstm : [num_users=1] = call_function[target=torch.ops.aten.lstm.input](args = (%cat, [%zeros, %zeros_1], [%p_temporal_weight_ih_l0, %p_temporal_weight_hh_l0, %p_temporal_bias_ih_l0, %p_temporal_bias_hh_l0], True, 1, 0.0, False, False, True), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'temporal', 'lstm']Jª
+pkg.torch.onnx.stack_traceúFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+•
+val_79
+val_124val_81node_Unsqueeze_80"	UnsqueezeJe
+	namespaceX: phase3.models.CrossDomainRNN/temporal: torch.nn.modules.rnn.LSTM/lstm: aten.lstm.inputJr
+pkg.torch.onnx.class_hierarchyP['phase3.models.CrossDomainRNN', 'torch.nn.modules.rnn.LSTM', 'aten.lstm.input']Jö
+pkg.torch.onnx.fx_nodeˇ%lstm : [num_users=1] = call_function[target=torch.ops.aten.lstm.input](args = (%cat, [%zeros, %zeros_1], [%p_temporal_weight_ih_l0, %p_temporal_weight_hh_l0, %p_temporal_bias_ih_l0, %p_temporal_bias_hh_l0], True, 1, 0.0, False, False, True), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'temporal', 'lstm']Jª
+pkg.torch.onnx.stack_traceúFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+•
+val_80
+val_124val_82node_Unsqueeze_81"	UnsqueezeJe
+	namespaceX: phase3.models.CrossDomainRNN/temporal: torch.nn.modules.rnn.LSTM/lstm: aten.lstm.inputJr
+pkg.torch.onnx.class_hierarchyP['phase3.models.CrossDomainRNN', 'torch.nn.modules.rnn.LSTM', 'aten.lstm.input']Jö
+pkg.torch.onnx.fx_nodeˇ%lstm : [num_users=1] = call_function[target=torch.ops.aten.lstm.input](args = (%cat, [%zeros, %zeros_1], [%p_temporal_weight_ih_l0, %p_temporal_weight_hh_l0, %p_temporal_bias_ih_l0, %p_temporal_bias_hh_l0], True, 1, 0.0, False, False, True), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'temporal', 'lstm']Jª
+pkg.torch.onnx.stack_traceúFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+ê
+val_52
+val_81
+val_82
+val_104
+ 
+val_56
+val_56val_105node_lstm__2"LSTM*
+	direction"forward†*
+layout †*
+input_forget †*
+hidden_sizeÄ†Je
+	namespaceX: phase3.models.CrossDomainRNN/temporal: torch.nn.modules.rnn.LSTM/lstm: aten.lstm.inputJr
+pkg.torch.onnx.class_hierarchyP['phase3.models.CrossDomainRNN', 'torch.nn.modules.rnn.LSTM', 'aten.lstm.input']Jö
+pkg.torch.onnx.fx_nodeˇ%lstm : [num_users=1] = call_function[target=torch.ops.aten.lstm.input](args = (%cat, [%zeros, %zeros_1], [%p_temporal_weight_ih_l0, %p_temporal_weight_hh_l0, %p_temporal_bias_ih_l0, %p_temporal_bias_hh_l0], True, 1, 0.0, False, False, True), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'temporal', 'lstm']Jª
+pkg.torch.onnx.stack_traceúFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+≤
+val_105val_106node_Transpose_104"	Transpose*
+perm@ @@@†Je
+	namespaceX: phase3.models.CrossDomainRNN/temporal: torch.nn.modules.rnn.LSTM/lstm: aten.lstm.inputJr
+pkg.torch.onnx.class_hierarchyP['phase3.models.CrossDomainRNN', 'torch.nn.modules.rnn.LSTM', 'aten.lstm.input']Jö
+pkg.torch.onnx.fx_nodeˇ%lstm : [num_users=1] = call_function[target=torch.ops.aten.lstm.input](args = (%cat, [%zeros, %zeros_1], [%p_temporal_weight_ih_l0, %p_temporal_weight_hh_l0, %p_temporal_bias_ih_l0, %p_temporal_bias_hh_l0], True, 1, 0.0, False, False, True), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'temporal', 'lstm']Jª
+pkg.torch.onnx.stack_traceúFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+¥
+val_106
+val_4val_119node_Reshape_117"Reshape*
+	allowzero †Je
+	namespaceX: phase3.models.CrossDomainRNN/temporal: torch.nn.modules.rnn.LSTM/lstm: aten.lstm.inputJr
+pkg.torch.onnx.class_hierarchyP['phase3.models.CrossDomainRNN', 'torch.nn.modules.rnn.LSTM', 'aten.lstm.input']Jö
+pkg.torch.onnx.fx_nodeˇ%lstm : [num_users=1] = call_function[target=torch.ops.aten.lstm.input](args = (%cat, [%zeros, %zeros_1], [%p_temporal_weight_ih_l0, %p_temporal_weight_hh_l0, %p_temporal_bias_ih_l0, %p_temporal_bias_hh_l0], True, 1, 0.0, False, False, True), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'temporal', 'lstm']Jª
+pkg.torch.onnx.stack_traceúFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+™
+val_119getitemnode_lstm__0"	Transpose*
+perm@@ @†Je
+	namespaceX: phase3.models.CrossDomainRNN/temporal: torch.nn.modules.rnn.LSTM/lstm: aten.lstm.inputJr
+pkg.torch.onnx.class_hierarchyP['phase3.models.CrossDomainRNN', 'torch.nn.modules.rnn.LSTM', 'aten.lstm.input']Jö
+pkg.torch.onnx.fx_nodeˇ%lstm : [num_users=1] = call_function[target=torch.ops.aten.lstm.input](args = (%cat, [%zeros, %zeros_1], [%p_temporal_weight_ih_l0, %p_temporal_weight_hh_l0, %p_temporal_bias_ih_l0, %p_temporal_bias_hh_l0], True, 1, 0.0, False, False, True), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'temporal', 'lstm']Jª
+pkg.torch.onnx.stack_traceúFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+±
+getitem
+val_120selectnode_select"Gather*
+axis†JC
+	namespace6: phase3.models.CrossDomainRNN/select: aten.select.intJU
+pkg.torch.onnx.class_hierarchy3['phase3.models.CrossDomainRNN', 'aten.select.int']Jä
+pkg.torch.onnx.fx_nodep%select : [num_users=3] = call_function[target=torch.ops.aten.select.int](args = (%getitem, 1, -1), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'select']Jõ
+pkg.torch.onnx.stack_trace}File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 60, in forward
+    h = self.encode(features, curves)
+∫
+select
+soh_head.weight
+soh_head.biaslinear_1node_linear_1"Gemm*
+transA †*
+transB†*
+alpha  Ä?†*
+beta  Ä?†Jr
+	namespacee: phase3.models.CrossDomainRNN/soh_head: torch.nn.modules.linear.Linear/linear_1: aten.linear.defaultJ{
+pkg.torch.onnx.class_hierarchyY['phase3.models.CrossDomainRNN', 'torch.nn.modules.linear.Linear', 'aten.linear.default']JØ
+pkg.torch.onnx.fx_nodeî%linear_1 : [num_users=2] = call_function[target=torch.ops.aten.linear.default](args = (%select, %p_soh_head_weight, %p_soh_head_bias), kwargs = {})J:
+pkg.torch.onnx.name_scopes['', 'soh_head', 'linear_1']J“
+pkg.torch.onnx.stack_trace≥File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 61, in forward
+    soh_raw = self.soh_head(h)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+˚
+linear_1
+val_124
+val_128
+val_128
+val_128slice_1node_slice_1"SliceJF
+	namespace9: phase3.models.CrossDomainRNN/slice_1: aten.slice.TensorJW
+pkg.torch.onnx.class_hierarchy5['phase3.models.CrossDomainRNN', 'aten.slice.Tensor']Jê
+pkg.torch.onnx.fx_nodev%slice_1 : [num_users=1] = call_function[target=torch.ops.aten.slice.Tensor](args = (%linear_1, 1, 0, 1), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'slice_1']J…
+pkg.torch.onnx.stack_trace™File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 62, in forward
+    soh = torch.cat((1.30 * torch.sigmoid(soh_raw[:, :1]), soh_raw[:, 1:]), dim=1)
+ÿ
+slice_1sigmoidnode_sigmoid"SigmoidJI
+	namespace<: phase3.models.CrossDomainRNN/sigmoid: aten.sigmoid.defaultJZ
+pkg.torch.onnx.class_hierarchy8['phase3.models.CrossDomainRNN', 'aten.sigmoid.default']Jä
+pkg.torch.onnx.fx_nodep%sigmoid : [num_users=1] = call_function[target=torch.ops.aten.sigmoid.default](args = (%slice_1,), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'sigmoid']J…
+pkg.torch.onnx.stack_trace™File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 62, in forward
+    soh = torch.cat((1.30 * torch.sigmoid(soh_raw[:, :1]), soh_raw[:, 1:]), dim=1)
+æ
+sigmoid
+val_133mulnode_mul"MulJ@
+	namespace3: phase3.models.CrossDomainRNN/mul: aten.mul.TensorJU
+pkg.torch.onnx.class_hierarchy3['phase3.models.CrossDomainRNN', 'aten.mul.Tensor']JÖ
+pkg.torch.onnx.fx_nodek%mul : [num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%sigmoid, 1.3), kwargs = {})J)
+pkg.torch.onnx.name_scopes['', 'mul']J…
+pkg.torch.onnx.stack_trace™File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 62, in forward
+    soh = torch.cat((1.30 * torch.sigmoid(soh_raw[:, :1]), soh_raw[:, 1:]), dim=1)
+é
+linear_1
+val_128
+val_140
+val_128
+val_128slice_2node_slice_2"SliceJF
+	namespace9: phase3.models.CrossDomainRNN/slice_2: aten.slice.TensorJW
+pkg.torch.onnx.class_hierarchy5['phase3.models.CrossDomainRNN', 'aten.slice.Tensor']J£
+pkg.torch.onnx.fx_nodeà%slice_2 : [num_users=1] = call_function[target=torch.ops.aten.slice.Tensor](args = (%linear_1, 1, 1, 9223372036854775807), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'slice_2']J…
+pkg.torch.onnx.stack_trace™File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 62, in forward
+    soh = torch.cat((1.30 * torch.sigmoid(soh_raw[:, :1]), soh_raw[:, 1:]), dim=1)
+€
+mul
+slice_2soh
+node_cat_1"Concat*
+axis†JC
+	namespace6: phase3.models.CrossDomainRNN/cat_1: aten.cat.defaultJV
+pkg.torch.onnx.class_hierarchy4['phase3.models.CrossDomainRNN', 'aten.cat.default']Jé
+pkg.torch.onnx.fx_nodet%cat_1 : [num_users=1] = call_function[target=torch.ops.aten.cat.default](args = ([%mul, %slice_2], 1), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'cat_1']J…
+pkg.torch.onnx.stack_trace™File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 62, in forward
+    soh = torch.cat((1.30 * torch.sigmoid(soh_raw[:, :1]), soh_raw[:, 1:]), dim=1)
+Ê
+select
+rul_head.weight
+rul_head.biasrulnode_linear_2"Gemm*
+transA †*
+transB†*
+alpha  Ä?†*
+beta  Ä?†Jr
+	namespacee: phase3.models.CrossDomainRNN/rul_head: torch.nn.modules.linear.Linear/linear_2: aten.linear.defaultJ{
+pkg.torch.onnx.class_hierarchyY['phase3.models.CrossDomainRNN', 'torch.nn.modules.linear.Linear', 'aten.linear.default']JØ
+pkg.torch.onnx.fx_nodeî%linear_2 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%select, %p_rul_head_weight, %p_rul_head_bias), kwargs = {})J:
+pkg.torch.onnx.name_scopes['', 'rul_head', 'linear_2']JÉ
+pkg.torch.onnx.stack_trace‰File "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 63, in forward
+    return soh, self.rul_head(h), self.domain_head(reverse(h, reversal_weight))
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+ü
+
+select
+domain_head.0.weight
+domain_head.0.biaslinear_3node_linear_3"Gemm*
+transA †*
+transB†*
+alpha  Ä?†*
+beta  Ä?†J´
+	namespaceù: phase3.models.CrossDomainRNN/domain_head: torch.nn.modules.container.Sequential/domain_head.0: torch.nn.modules.linear.Linear/linear_3: aten.linear.defaultJ•
+pkg.torch.onnx.class_hierarchyÇ['phase3.models.CrossDomainRNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']Jπ
+pkg.torch.onnx.fx_nodeû%linear_3 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%view_3, %p_domain_head_0_weight, %p_domain_head_0_bias), kwargs = {})JN
+pkg.torch.onnx.name_scopes0['', 'domain_head', 'domain_head.0', 'linear_3']J™
+pkg.torch.onnx.stack_traceãFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 63, in forward
+    return soh, self.rul_head(h), self.domain_head(reverse(h, reversal_weight))
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+é	
+linear_3
+val_5val_150node_Div_148"DivJ©
+	namespaceõ: phase3.models.CrossDomainRNN/domain_head: torch.nn.modules.container.Sequential/domain_head.1: torch.nn.modules.activation.GELU/gelu_3: aten.gelu.defaultJ•
+pkg.torch.onnx.class_hierarchyÇ['phase3.models.CrossDomainRNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']Já
+pkg.torch.onnx.fx_nodem%gelu_3 : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%linear_3,), kwargs = {})JL
+pkg.torch.onnx.name_scopes.['', 'domain_head', 'domain_head.1', 'gelu_3']J≤
+pkg.torch.onnx.stack_traceìFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 63, in forward
+    return soh, self.rul_head(h), self.domain_head(reverse(h, reversal_weight))
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+Ü	
+val_150val_151node_Erf_149"ErfJ©
+	namespaceõ: phase3.models.CrossDomainRNN/domain_head: torch.nn.modules.container.Sequential/domain_head.1: torch.nn.modules.activation.GELU/gelu_3: aten.gelu.defaultJ•
+pkg.torch.onnx.class_hierarchyÇ['phase3.models.CrossDomainRNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']Já
+pkg.torch.onnx.fx_nodem%gelu_3 : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%linear_3,), kwargs = {})JL
+pkg.torch.onnx.name_scopes.['', 'domain_head', 'domain_head.1', 'gelu_3']J≤
+pkg.torch.onnx.stack_traceìFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 63, in forward
+    return soh, self.rul_head(h), self.domain_head(reverse(h, reversal_weight))
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+ç	
+val_151
+val_8val_153node_Add_151"AddJ©
+	namespaceõ: phase3.models.CrossDomainRNN/domain_head: torch.nn.modules.container.Sequential/domain_head.1: torch.nn.modules.activation.GELU/gelu_3: aten.gelu.defaultJ•
+pkg.torch.onnx.class_hierarchyÇ['phase3.models.CrossDomainRNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']Já
+pkg.torch.onnx.fx_nodem%gelu_3 : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%linear_3,), kwargs = {})JL
+pkg.torch.onnx.name_scopes.['', 'domain_head', 'domain_head.1', 'gelu_3']J≤
+pkg.torch.onnx.stack_traceìFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 63, in forward
+    return soh, self.rul_head(h), self.domain_head(reverse(h, reversal_weight))
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+é	
+val_10
+val_153val_155node_Mul_153"MulJ©
+	namespaceõ: phase3.models.CrossDomainRNN/domain_head: torch.nn.modules.container.Sequential/domain_head.1: torch.nn.modules.activation.GELU/gelu_3: aten.gelu.defaultJ•
+pkg.torch.onnx.class_hierarchyÇ['phase3.models.CrossDomainRNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']Já
+pkg.torch.onnx.fx_nodem%gelu_3 : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%linear_3,), kwargs = {})JL
+pkg.torch.onnx.name_scopes.['', 'domain_head', 'domain_head.1', 'gelu_3']J≤
+pkg.torch.onnx.stack_traceìFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 63, in forward
+    return soh, self.rul_head(h), self.domain_head(reverse(h, reversal_weight))
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+é	
+linear_3
+val_155gelu_3node_gelu_3"MulJ©
+	namespaceõ: phase3.models.CrossDomainRNN/domain_head: torch.nn.modules.container.Sequential/domain_head.1: torch.nn.modules.activation.GELU/gelu_3: aten.gelu.defaultJ•
+pkg.torch.onnx.class_hierarchyÇ['phase3.models.CrossDomainRNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.GELU', 'aten.gelu.default']Já
+pkg.torch.onnx.fx_nodem%gelu_3 : [num_users=1] = call_function[target=torch.ops.aten.gelu.default](args = (%linear_3,), kwargs = {})JL
+pkg.torch.onnx.name_scopes.['', 'domain_head', 'domain_head.1', 'gelu_3']J≤
+pkg.torch.onnx.stack_traceìFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 63, in forward
+    return soh, self.rul_head(h), self.domain_head(reverse(h, reversal_weight))
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 817, in forward
+    return F.gelu(input, approximate=self.approximate)
+ù
+
+gelu_3
+domain_head.3.weight
+domain_head.3.biasdomainnode_linear_4"Gemm*
+transA †*
+transB†*
+alpha  Ä?†*
+beta  Ä?†J´
+	namespaceù: phase3.models.CrossDomainRNN/domain_head: torch.nn.modules.container.Sequential/domain_head.3: torch.nn.modules.linear.Linear/linear_4: aten.linear.defaultJ•
+pkg.torch.onnx.class_hierarchyÇ['phase3.models.CrossDomainRNN', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']Jπ
+pkg.torch.onnx.fx_nodeû%linear_4 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%gelu_3, %p_domain_head_3_weight, %p_domain_head_3_bias), kwargs = {})JN
+pkg.torch.onnx.name_scopes0['', 'domain_head', 'domain_head.3', 'linear_4']J™
+pkg.torch.onnx.stack_traceãFile "D:\Battery datasett\EV_ACCELERATOR_PROJECT\phase3\models.py", line 63, in forward
+    return soh, self.rul_head(h), self.domain_head(reverse(h, reversal_weight))
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\Battery datasett\EV_Battery_Feature_Pipeline_Package\.venv\Lib\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+main_graph*e Bcurve.network.0.weightj#
+locationselected_lstm.onnx.dataj
+offset896j
+length640p*ù Bcurve.network.0.biasJÄ‹◊ä>ﬂ°>’'’æ+·∫>Ùçæö Ω7[Q>|9e>d/K>ˇØèæ¡ﬂöæıÁ=+>∆{Q<2æÁæ∂∂‚=gDΩ>x 8>”¥=æ¶ôΩ+`Sæ9pû>ß¡É>fÊ≠>Çuêæêe=ÒûıæsçÇ>‹∆>Ãç≠ægˆÿΩˇ^næ*ù@Bcurve.network.3.biasJÄgmÄΩ‰üîΩ¶ΩÁ˝=p∞a=¢qæFeºL9˝<å~íΩnΩñÁΩˇ]ºΩ©"Ωp$ænÛŒΩˇª¬;±©=o($æ%&<—ÖjΩ…
+ﬂΩ‘ﬁ<‚zÌº}>
+æDeiº˜€Í<¡¢!æ÷2‹Ωã∞MΩìœæw¸?æ4≥∑ΩÄ≠Ωî√åº°ÑGΩ:›BæI^ΩV)©;s≥‘:|3á=˘€ñΩt◊‹<Ç3ΩÏÍŸºEÏéΩâÂªºDÅ⁄ΩR™3æ:©–º%”NΩ≥4æü,Ω»1¡Ωq√ æq{æ7;Ωı7e<”Oåº¶IΩ/éáΩQ»QΩc⁄¬ΩŸΩªˇ–Ω*ù@Bcurve.network.7.biasJÄ‰‡ºgËºÓ∏ßºËÑÉº¯ÙπNÀÅº>,'ΩkãπŸb<,"í<˚¨U=\ñ<N?<lÔ∞∫ìzé:	l<RÄÜºÀË:‡w=∫K•<ûI´º.ÃU;«9^<ÕúûªÌ¢ª£ÜIΩ]kΩC°;-êoºÁg=aä<"∆ºﬂr⁄ª! ÆºçFÊº`=<IXT;=w≈‘ºV◊;cú¨ºddº'‡ºˆâ+=ùhqºwê*<YéπLY<=‰<∞˙Âº™Ã4Ω¿êYºB±<º*∏;gÒ=–ò;ﬂ—´ºˆùº?ÑWΩR_ß<p—<ÄÇ”ª∑E∑ºÑ˘"=*_ÄBsoh_head.weightj#
+locationselected_lstm.onnx.dataj
+offset1536j
+length1024p*Bsoh_head.biasJåïà?k‰2ø*_ÄBrul_head.weightj#
+locationselected_lstm.onnx.dataj
+offset2560j
+length1024p*Brul_head.biasJ4ƒëªπ09æ*[`Bdomain_head.0.biasj#
+locationselected_lstm.onnx.dataj
+offset0j
+length384p*c`Bdomain_head.3.weightj#
+locationselected_lstm.onnx.dataj
+offset3584j
+length1152p*&Bdomain_head.3.biasJ´≠=O÷àΩ,~îΩ*i@ Bcurve.network.3.weightj#
+locationselected_lstm.onnx.dataj
+offset25216j
+length40960p*f@@Bcurve.network.7.weightj#
+locationselected_lstm.onnx.dataj
+offset8832j
+length16384p*iÄhBtemporal.weight_ih_l0j#
+locationselected_lstm.onnx.dataj
+offset115328j
+length212992p*jÄÄBtemporal.weight_hh_l0j#
+locationselected_lstm.onnx.dataj
+offset328320j
+length262144p*f`ÄBdomain_head.0.weightj#
+locationselected_lstm.onnx.dataj
+offset66176j
+length49152p*%Bval_4J               Ä       *Bval_23Jˇˇˇˇˇˇˇˇ˛ˇˇˇˇˇˇˇ*Bval_27J        @       *&Bval_39J               ˇˇˇˇˇˇˇˇ*VÄBval_56j#
+locationselected_lstm.onnx.dataj
+offset384j
+length512p*Bval_60J       *Bval_64JÄ      *Bval_68J       *WÄBval_104j#
+locationselected_lstm.onnx.dataj
+offset4736j
+length4096p*Bval_124J        *Bval_128J       *Bval_140Jˇˇˇˇˇˇˇ*Bval_5JÛµ?*Bval_8J  Ä?*Bval_10J   ?*Bval_20J˛ˇˇˇˇˇˇˇ*Bval_53JÄ       *Bval_120Jˇˇˇˇˇˇˇˇ*Bval_133Jff¶?ZÀ
+features
+
+
+ 
+("=
+/pkg.torch.export.graph_signature.InputSpec.kind
+USER_INPUT"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"-
+!pkg.torch.onnx.original_node_namefeaturesZ»
+curves
+
+
+ 
+Ä"=
+/pkg.torch.export.graph_signature.InputSpec.kind
+USER_INPUT"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"+
+!pkg.torch.onnx.original_node_namecurvesbÇ
+soh
+
+
+"?
+0pkg.torch.export.graph_signature.OutputSpec.kindUSER_OUTPUT"*
+!pkg.torch.onnx.original_node_namecat_1bÖ
+rul
+
+
+"?
+0pkg.torch.export.graph_signature.OutputSpec.kindUSER_OUTPUT"-
+!pkg.torch.onnx.original_node_namelinear_2bà
+domain
+
+
+"?
+0pkg.torch.export.graph_signature.OutputSpec.kindUSER_OUTPUT"-
+!pkg.torch.onnx.original_node_namelinear_4jË
+curve.network.0.weight
+
+ 
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"=
+!pkg.torch.onnx.original_node_namep_curve_network_0_weightj‹
+curve.network.0.bias
+
+
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone";
+!pkg.torch.onnx.original_node_namep_curve_network_0_biasj‹
+curve.network.3.bias
+
+
+@"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone";
+!pkg.torch.onnx.original_node_namep_curve_network_3_biasj‹
+curve.network.7.bias
+
+
+@"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone";
+!pkg.torch.onnx.original_node_namep_curve_network_7_biasj◊
+soh_head.weight
+	
+
+Ä"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"6
+!pkg.torch.onnx.original_node_namep_soh_head_weightjŒ
+soh_head.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"4
+!pkg.torch.onnx.original_node_namep_soh_head_biasj◊
+rul_head.weight
+	
+
+Ä"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"6
+!pkg.torch.onnx.original_node_namep_rul_head_weightjŒ
+rul_head.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"4
+!pkg.torch.onnx.original_node_namep_rul_head_biasjÿ
+domain_head.0.bias
+
+
+`"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"9
+!pkg.torch.onnx.original_node_namep_domain_head_0_biasj‡
+domain_head.3.weight
+
+
+`"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone";
+!pkg.torch.onnx.original_node_namep_domain_head_3_weightjÿ
+domain_head.3.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"9
+!pkg.torch.onnx.original_node_namep_domain_head_3_biasjË
+curve.network.3.weight
+
+@
+ 
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"=
+!pkg.torch.onnx.original_node_namep_curve_network_3_weightj‰
+curve.network.7.weight
+
+@
+@"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"=
+!pkg.torch.onnx.original_node_namep_curve_network_7_weightj„
+temporal.weight_ih_l0
+	
+Ä
+h"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"<
+!pkg.torch.onnx.original_node_namep_temporal_weight_ih_l0j‰
+temporal.weight_hh_l0
+
+
+Ä
+Ä"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"<
+!pkg.torch.onnx.original_node_namep_temporal_weight_hh_l0j·
+domain_head.0.weight
+	
+`
+Ä"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone";
+!pkg.torch.onnx.original_node_namep_domain_head_0_weightjX
+val_4
+
+
+"C
+$pkg.onnxscript.optimizer.folded_from['val_1', 'val_2', 'val_3']jR
+val_23
+
+
+"<
+$pkg.onnxscript.optimizer.folded_from['val_21', 'val_22']jR
+val_27
+
+
+"<
+$pkg.onnxscript.optimizer.folded_from['val_25', 'val_26']j\
+val_39
+
+
+"F
+$pkg.onnxscript.optimizer.folded_from['val_36', 'val_37', 'val_38']jñ
+val_56
+
+
+
+Ä"w
+$pkg.onnxscript.optimizer.folded_fromO['val_40', 'val_42', 'val_43', 'val_44', 'val_45', 'val_54', 'val_55', 'zeros']jç
+val_60
+
+
+"w
+$pkg.onnxscript.optimizer.folded_fromO['val_40', 'val_42', 'val_43', 'val_44', 'val_45', 'val_53', 'val_59', 'zeros']jç
+val_64
+
+
+"w
+$pkg.onnxscript.optimizer.folded_fromO['val_40', 'val_42', 'val_43', 'val_44', 'val_45', 'val_53', 'val_63', 'zeros']jç
+val_68
+
+
+"w
+$pkg.onnxscript.optimizer.folded_fromO['val_40', 'val_42', 'val_43', 'val_44', 'val_45', 'val_53', 'val_67', 'zeros']j∑
+val_104
+	
+
+Ä"ö
+$pkg.onnxscript.optimizer.folded_fromÒ['temporal.bias_hh_l0', 'temporal.bias_ih_l0', 'val_100', 'val_101', 'val_102', 'val_103', 'val_40', 'val_42', 'val_43', 'val_44', 'val_45', 'val_53', 'val_54', 'val_59', 'val_63', 'val_67', 'val_83', 'val_84', 'val_85', 'val_86', 'val_87', 'val_88', 'val_89', 'val_90', 'val_91', 'val_92', 'val_93', 'val_94', 'val_95', 'val_96', 'val_97', 'val_98', 'val_99', 'zeros']j`
+val_124
+
+
+"I
+$pkg.onnxscript.optimizer.folded_from!['val_121', 'val_122', 'val_123']j`
+val_128
+
+
+"I
+$pkg.onnxscript.optimizer.folded_from!['val_125', 'val_126', 'val_127']j`
+val_140
+
+
+"I
+$pkg.onnxscript.optimizer.folded_from!['val_137', 'val_138', 'val_139']j
+val_5
+ j
+val_8
+ j
+val_10
+ j
+val_20
+
+
+jy
+val_53
+
+
+"c
+$pkg.onnxscript.optimizer.folded_from;['val_40', 'val_42', 'val_43', 'val_44', 'val_45', 'zeros']j
+val_120
+ j
+val_133
+ j
+view
+
+ 
+
+Äj
+conv1d
+
+ 
+ 
+Äj
+val_6
+
+ 
+ 
+Äj
+val_7
+
+ 
+ 
+Äj
+val_9
+
+ 
+ 
+Äj
+val_11
+
+ 
+ 
+Äj
+gelu
+
+ 
+ 
+Äj 
+
+max_pool1d
+
+ 
+ 
+@j
+conv1d_1
+
+ 
+@
+@j
+val_14
+
+ 
+@
+@j
+val_15
+
+ 
+@
+@j
+val_17
+
+ 
+@
+@j
+val_19
+
+ 
+@
+@j
+gelu_1
+
+ 
+@
+@j#
+	unsqueeze
+
+ 
+@
+
+@j
+mean
+
+ 
+@
+
+j
+squeeze
+
+ 
+@
+j
+view_1
+
+ 
+@j
+linear
+
+ 
+@j
+val_29
+
+ 
+@j
+val_30
+
+ 
+@j
+val_32
+
+ 
+@j
+val_34
+
+ 
+@j
+gelu_2
+
+ 
+@j
+view_2
+
+
+ 
+@j
+cat
+
+
+ 
+hj
+val_52
+
+ 
+
+hj
+val_58
+	
+Ä
+hj
+val_61
+	
+Ä
+hj
+val_65
+	
+Ä
+hj
+val_69
+	
+Ä
+hj
+val_70
+
+
+Ä
+Äj
+val_72
+
+
+Ä
+Äj
+val_75
+
+
+Ä
+Äj
+val_78
+
+
+Ä
+Äj
+val_79
+	
+Ä
+hj
+val_80
+
+
+Ä
+Äj
+val_81
+
+
+Ä
+hj
+val_82
+
+
+Ä
+Äj"
+val_105
+
+ 
+
+
+Äj"
+val_106
+
+ 
+
+
+Äj
+val_119
+
+ 
+
+Äj
+getitem
+
+
+ 
+Äj
+select
+	
+
+Äj
+linear_1
+
+
+j
+slice_1
+
+
+j
+sigmoid
+
+
+j
+mul
+
+
+j
+slice_2
+
+
+j
+linear_3
+
+
+`j
+val_150
+
+
+`j
+val_151
+
+
+`j
+val_153
+
+
+`j
+val_155
+
+
+`j
+gelu_3
+
+
+`Ç°
+
+0pkg.torch.export.ExportedProgram.graph_signatureÏ	
+# inputs
+p_curve_network_0_weight: PARAMETER target='curve.network.0.weight'
+p_curve_network_0_bias: PARAMETER target='curve.network.0.bias'
+p_curve_network_3_weight: PARAMETER target='curve.network.3.weight'
+p_curve_network_3_bias: PARAMETER target='curve.network.3.bias'
+p_curve_network_7_weight: PARAMETER target='curve.network.7.weight'
+p_curve_network_7_bias: PARAMETER target='curve.network.7.bias'
+p_temporal_weight_ih_l0: PARAMETER target='temporal.weight_ih_l0'
+p_temporal_weight_hh_l0: PARAMETER target='temporal.weight_hh_l0'
+p_temporal_bias_ih_l0: PARAMETER target='temporal.bias_ih_l0'
+p_temporal_bias_hh_l0: PARAMETER target='temporal.bias_hh_l0'
+p_soh_head_weight: PARAMETER target='soh_head.weight'
+p_soh_head_bias: PARAMETER target='soh_head.bias'
+p_rul_head_weight: PARAMETER target='rul_head.weight'
+p_rul_head_bias: PARAMETER target='rul_head.bias'
+p_domain_head_0_weight: PARAMETER target='domain_head.0.weight'
+p_domain_head_0_bias: PARAMETER target='domain_head.0.bias'
+p_domain_head_3_weight: PARAMETER target='domain_head.3.weight'
+p_domain_head_3_bias: PARAMETER target='domain_head.3.bias'
+features: USER_INPUT
+curves: USER_INPUT
+reversal_weight: USER_INPUT
+
+# outputs
+cat_1: USER_OUTPUT
+linear_2: USER_OUTPUT
+linear_4: USER_OUTPUT
+Ç8
+2pkg.torch.export.ExportedProgram.range_constraints{}B
+ 

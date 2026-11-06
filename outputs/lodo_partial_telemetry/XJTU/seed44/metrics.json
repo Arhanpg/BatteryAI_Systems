@@ -1,0 +1,285 @@
+{
+  "study": "strict_lodo_partial_telemetry",
+  "heldout_source": "XJTU",
+  "seed": 44,
+  "data": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase1\\model_ready_all_sources.parquet",
+  "rows": 184689,
+  "features": [
+    "voltage_mean",
+    "voltage_std",
+    "voltage_min",
+    "voltage_max",
+    "voltage_skew",
+    "voltage_kurtosis",
+    "voltage_slope",
+    "voltage_entropy",
+    "current_mean",
+    "current_std",
+    "current_min",
+    "current_max",
+    "current_skew",
+    "current_kurtosis",
+    "current_slope",
+    "current_entropy",
+    "temperature_mean",
+    "temperature_std",
+    "temperature_max",
+    "temperature_slope",
+    "temperature_entropy",
+    "internal_resistance_ohm",
+    "internal_resistance_change_ohm",
+    "charge_duration_s",
+    "cc_duration_s",
+    "cv_duration_s",
+    "charge_samples",
+    "discharge_samples",
+    "cc_samples",
+    "cv_samples",
+    "dqdv_peak_height",
+    "dqdv_peak_voltage",
+    "qdlin_min",
+    "qdlin_variance",
+    "qdlin_skew",
+    "qdlin_kurtosis",
+    "qdlin_log_abs_min",
+    "temperature_available",
+    "internal_resistance_ohm_available",
+    "temperature_mean_available"
+  ],
+  "lookback": 32,
+  "test_cells": 49,
+  "selection": "validation sources only; held-out source excluded from preprocessing/training/early stopping",
+  "conditions": {
+    "full": "all model-ready inputs",
+    "prefix_50": "first 50% voltage prefix; unavailable current/time/full-cycle features masked",
+    "prefix_25": "first 25% voltage prefix; unavailable current/time/full-cycle features masked",
+    "voltage_only": "same 25% voltage-only surrogate (not raw partial charge)",
+    "missing_temperature": "full curve with temperature values masked to training median"
+  },
+  "models": {
+    "baseline_lstm": {
+      "full": {
+        "count": 19290,
+        "mae": 0.08675104618852715,
+        "rmse": 0.1467009134773503,
+        "r2": 0.053854474230532356,
+        "independent_cells": 49,
+        "bootstrap_repeats": 1000,
+        "ci_95": {
+          "mae": [
+            0.06288175061935705,
+            0.11302545332266438
+          ],
+          "rmse": [
+            0.10090396159942083,
+            0.1842642145015637
+          ],
+          "r2": [
+            -0.04783292971135925,
+            0.08674872965696419
+          ]
+        }
+      },
+      "prefix_50": {
+        "count": 19290,
+        "mae": 0.5695092635062181,
+        "rmse": 0.5890887669332712,
+        "r2": -14.256460418764421,
+        "independent_cells": 49,
+        "bootstrap_repeats": 1000,
+        "ci_95": {
+          "mae": [
+            0.5536935516971143,
+            0.5852478529798918
+          ],
+          "rmse": [
+            0.5693562843119657,
+            0.6080679124344089
+          ],
+          "r2": [
+            -33.0022963978925,
+            -8.653711316135032
+          ]
+        }
+      },
+      "prefix_25": {
+        "count": 19290,
+        "mae": 0.5641372241620544,
+        "rmse": 0.5888387894980989,
+        "r2": -14.243515131465788,
+        "independent_cells": 49,
+        "bootstrap_repeats": 1000,
+        "ci_95": {
+          "mae": [
+            0.5406530767210421,
+            0.5888891249779875
+          ],
+          "rmse": [
+            0.5630242716861092,
+            0.6153724523219465
+          ],
+          "r2": [
+            -32.71175704955775,
+            -8.795238378371542
+          ]
+        }
+      },
+      "voltage_only": {
+        "count": 19290,
+        "mae": 0.5641616108702248,
+        "rmse": 0.5888669126189752,
+        "r2": -14.244971236136795,
+        "independent_cells": 49,
+        "bootstrap_repeats": 1000,
+        "ci_95": {
+          "mae": [
+            0.5407713514376016,
+            0.5890043584471739
+          ],
+          "rmse": [
+            0.5629957352314017,
+            0.6153699063557675
+          ],
+          "r2": [
+            -32.713980117824455,
+            -8.79230450407132
+          ]
+        }
+      },
+      "missing_temperature": {
+        "count": 19290,
+        "mae": 0.08434602029007479,
+        "rmse": 0.14617325817062768,
+        "r2": 0.06064844520744961,
+        "independent_cells": 49,
+        "bootstrap_repeats": 1000,
+        "ci_95": {
+          "mae": [
+            0.06030766895367749,
+            0.11071426101755717
+          ],
+          "rmse": [
+            0.09942690714035413,
+            0.1840918979099025
+          ],
+          "r2": [
+            -0.0173506412370816,
+            0.08515552539473277
+          ]
+        }
+      }
+    },
+    "partial_robust_lstm": {
+      "full": {
+        "count": 19290,
+        "mae": 0.0886147738248496,
+        "rmse": 0.15426041806952392,
+        "r2": -0.046167711011540824,
+        "independent_cells": 49,
+        "bootstrap_repeats": 1000,
+        "ci_95": {
+          "mae": [
+            0.06417191839078643,
+            0.11548026547252536
+          ],
+          "rmse": [
+            0.10605842876977913,
+            0.1935329764157856
+          ],
+          "r2": [
+            -0.15818152669141564,
+            -0.009186473593409114
+          ]
+        }
+      },
+      "prefix_50": {
+        "count": 19290,
+        "mae": 0.1822024238845763,
+        "rmse": 0.29421531660583794,
+        "r2": -2.805597557914453,
+        "independent_cells": 49,
+        "bootstrap_repeats": 1000,
+        "ci_95": {
+          "mae": [
+            0.135010698174414,
+            0.23294692980366952
+          ],
+          "rmse": [
+            0.227085492361987,
+            0.3542998932791423
+          ],
+          "r2": [
+            -4.6238620027341,
+            -2.1184894479153003
+          ]
+        }
+      },
+      "prefix_25": {
+        "count": 19290,
+        "mae": 0.19827651844788177,
+        "rmse": 0.31484391491353214,
+        "r2": -3.357956708432382,
+        "independent_cells": 49,
+        "bootstrap_repeats": 1000,
+        "ci_95": {
+          "mae": [
+            0.15033098565442132,
+            0.2495939974166355
+          ],
+          "rmse": [
+            0.25171889904302797,
+            0.3730473301395316
+          ],
+          "r2": [
+            -5.740298007105027,
+            -2.4628434578584497
+          ]
+        }
+      },
+      "voltage_only": {
+        "count": 19290,
+        "mae": 0.1981703508824898,
+        "rmse": 0.3147840887020352,
+        "r2": -3.35630067980009,
+        "independent_cells": 49,
+        "bootstrap_repeats": 1000,
+        "ci_95": {
+          "mae": [
+            0.15025558537418637,
+            0.24931449076422793
+          ],
+          "rmse": [
+            0.25188870629724674,
+            0.37283983782577684
+          ],
+          "r2": [
+            -5.743717323403326,
+            -2.463452286493106
+          ]
+        }
+      },
+      "missing_temperature": {
+        "count": 19290,
+        "mae": 0.0856039773099252,
+        "rmse": 0.1506330921961513,
+        "r2": 0.002453643993297172,
+        "independent_cells": 49,
+        "bootstrap_repeats": 1000,
+        "ci_95": {
+          "mae": [
+            0.061918796959191134,
+            0.11144799227667618
+          ],
+          "rmse": [
+            0.10331151476296944,
+            0.18916442289577792
+          ],
+          "r2": [
+            -0.09784768606169465,
+            0.035122142556805
+          ]
+        }
+      }
+    }
+  }
+}

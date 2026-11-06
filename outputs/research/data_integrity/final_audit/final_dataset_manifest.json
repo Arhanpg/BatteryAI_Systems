@@ -1,0 +1,38 @@
+{
+  "dataset_version": "v004_candidate_not_frozen",
+  "created_at_utc": "2026-11-06T04:55:24.311361+00:00",
+  "model_ready_path": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase1\\model_ready_all_sources.csv",
+  "model_ready_sha256": "2dc608de125f8406cc096cc0c70eafbf145fc3027fb135cb5725bee1ad52243e",
+  "rows": 189569,
+  "cells": 231,
+  "source_rows": {
+    "MIT": 117729,
+    "CALCE": 44198,
+    "XJTU": 27642
+  },
+  "source_archives": [
+    {
+      "source": "CALCE",
+      "archive_count": 91,
+      "member_count": 2153
+    },
+    {
+      "source": "MIT",
+      "archive_count": 5,
+      "member_count": 713
+    },
+    {
+      "source": "XJTU",
+      "archive_count": 5,
+      "member_count": 245
+    }
+  ],
+  "immutability": "No source data, Phase 1 part, label, split, or model-ready record was edited by this audit.",
+  "freeze_status": "NOT_FROZEN_PENDING_ORIGINAL_DATASET_PROTOCOL_REVIEW",
+  "required_before_freeze": [
+    "Resolve A123 protocol roles from primary documentation",
+    "Resolve XJTU Batch-6 denominator and protocol semantics",
+    "Resolve every flagged high-SOH label definition",
+    "Record an explicit include/exclude decision per cell"
+  ]
+}

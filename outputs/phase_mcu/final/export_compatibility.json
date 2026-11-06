@@ -1,0 +1,5 @@
+{
+  "onnx_export": "SUCCESS",
+  "claim_limit": "ONNX export compatibility is not MCU-toolchain compatibility.",
+  "path": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase_mcu\\final\\selected_lstm.onnx"
+}

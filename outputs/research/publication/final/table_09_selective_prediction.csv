@@ -1,2 +1,2 @@
 status,reason
-NOT_MEASURED,Risk-coverage/selective-prediction evaluation is not implemented in the validated pipeline.
+NOT_MEASURED,Run run_selective_prediction.py first.

@@ -5,6 +5,7 @@ param(
     [switch]$RunBenchmark,
     [switch]$RunReliability,
     [switch]$RunDeployment,
+    [switch]$RunNewValidation,
     [switch]$Resume,
     [string]$DataRoot = (Split-Path -Parent $PSScriptRoot),
     [int]$Epochs = 50,
@@ -51,6 +52,21 @@ if ($RunDeployment) {
     $foundation = (Get-Content .\outputs\research\foundation_selection.json -Raw | ConvertFrom-Json).selected.checkpoint
     $partial = (Get-Content .\outputs\research\phase4_selection.json -Raw | ConvertFrom-Json).selected.checkpoint
     Invoke-ResearchStep 'phase5_deployment' { & $Python -u -B .\run_phase5.py --foundation $foundation --partial-robust $partial --seed 11 --eval-batch-size 256 }
+}
+
+if ($RunNewValidation) {
+    $foundation = (Get-Content .\outputs\research\foundation_selection.json -Raw | ConvertFrom-Json).selected.checkpoint
+    Invoke-ResearchStep 'final_data_audit' { & $Python -u -B .\research\data_quality\finalize_data_audit.py }
+    Invoke-ResearchStep 'provenance_audit' { & $Python -u -B .\research\verify_run_provenance.py }
+    Invoke-ResearchStep 'lodo_partial_telemetry' { & $Python -u -B .\research\run_lodo_partial_telemetry.py --epochs $Epochs --batch-size $BatchSize --bootstrap-repeats $BootstrapRepeats --resume }
+    Invoke-ResearchStep 'grouped_conformal' { & $Python -u -B .\research\evaluation\evaluate_grouped_conformal.py --checkpoint $foundation }
+    Invoke-ResearchStep 'prediction_partitions' { & $Python -u -B .\research\evaluation\generate_prediction_partitions.py --checkpoint $foundation }
+    Invoke-ResearchStep 'selective_prediction' { & $Python -u -B .\research\evaluation\run_selective_prediction.py --validation-predictions .\outputs\research\reliability\prediction_partitions\validation_predictions.csv --test-predictions .\outputs\research\reliability\prediction_partitions\test_predictions.csv }
+    Invoke-ResearchStep 'within_source_ood' { & $Python -u -B .\research\evaluation\run_within_source_ood.py }
+    Invoke-ResearchStep 'embedded_analysis' { & $Python -u -B .\research\deployment\analyze_embedded_model.py --checkpoint $foundation }
+    Invoke-ResearchStep 'export_compatibility' { & $Python -u -B .\research\deployment\export_selected_model.py --checkpoint $foundation }
+    Invoke-ResearchStep 'quantization_proxy' { & $Python -u -B .\research\deployment\evaluate_quantization.py --checkpoint $foundation }
+    Invoke-ResearchStep 'telemetry_replay' { & $Python -u -B .\research\deployment\run_telemetry_replay.py --checkpoint $foundation }
 }
 
 Invoke-ResearchStep 'experiment_registry_final' { & $Python -u -B .\research\build_experiment_registry.py }

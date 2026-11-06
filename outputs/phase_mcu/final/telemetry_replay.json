@@ -1,0 +1,9 @@
+{
+  "claim_limit": "Measured host CPU replay of recorded laboratory sequences. Not MCU, BMS, EV pack, vehicle, energy, or real-time CAN validation.",
+  "samples": 2000,
+  "latency_ms": {
+    "mean": 1.2712841500760987,
+    "p50": 1.2317500077188015,
+    "p95": 1.6573150162003003
+  }
+}

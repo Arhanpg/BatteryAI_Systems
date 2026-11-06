@@ -1,3 +1,8 @@
 outputs/phase1/model_ready_all_sources.csv filter=lfs diff=lfs merge=lfs -text
 outputs/phase1/model_ready_all_sources.parquet filter=lfs diff=lfs merge=lfs -text
 phase5/Document[[:space:]]from[[:space:]]Arhan[[:space:]]Ghosarwade.csv filter=lfs diff=lfs merge=lfs -text
+outputs/lodo_partial_telemetry/MIT/seed11/predictions.csv filter=lfs diff=lfs merge=lfs -text
+outputs/lodo_partial_telemetry/MIT/seed22/predictions.csv filter=lfs diff=lfs merge=lfs -text
+outputs/lodo_partial_telemetry/MIT/seed33/predictions.csv filter=lfs diff=lfs merge=lfs -text
+outputs/lodo_partial_telemetry/MIT/seed44/predictions.csv filter=lfs diff=lfs merge=lfs -text
+outputs/lodo_partial_telemetry/MIT/seed55/predictions.csv filter=lfs diff=lfs merge=lfs -text

@@ -5,7 +5,7 @@
 ## Evidence available
 - Data gate: **CONDITIONAL_PASS**.
 - Primary five-seed groups complete: **True**.
-- Registered completed experiment artefacts: **101**.
+- Registered completed experiment artefacts: **116**.
 - Selected Phase 4 checkpoint: `D:\Battery datasett\EV_ACCELERATOR_PROJECT\outputs\phase4_research\seed55\partial_robust_lstm.pt` (validation RMSE 0.0890).
 
 ## Data issues and limitations
