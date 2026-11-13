@@ -21,3 +21,9 @@ outputs.zip
 
 # Local process/database sidecars
 *.db-journal
+
+# Local research archives are multi-gigabyte forensic exports. They are not
+# suitable for GitHub's ordinary Git transport; retain them locally or place
+# them in an external archival store with checksums.
+MASTER_RESEARCH_DUMP.md
+MASTER_RESEARCH_DUMP.zip
