@@ -27,3 +27,9 @@ outputs.zip
 # them in an external archival store with checksums.
 MASTER_RESEARCH_DUMP.md
 MASTER_RESEARCH_DUMP.zip
+
+# Exploratory event-row CSVs are regenerated from the versioned code and raw
+# source files. Keep them local: each exceeds GitHub's normal-file limit.
+outputs/research/measurement_semantics_v2/events/measurement_events_exploratory.csv
+outputs/research/measurement_semantics_v2/manifests/cycle_semantics_exploratory.csv
+outputs/research/measurement_semantics_v2/manifests/unknown_manual_review.csv
