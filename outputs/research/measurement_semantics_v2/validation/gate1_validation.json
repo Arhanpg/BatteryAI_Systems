@@ -1,0 +1,53 @@
+{
+  "gate": 1,
+  "created_at_utc": "2026-11-14T16:05:30.927709+00:00",
+  "structural_checks_passed": true,
+  "scientific_gate_decision": "STOP_FOR_HUMAN_REVIEW",
+  "checks": [
+    {
+      "name": "source_archive_manifest.csv_exists",
+      "passed": true,
+      "detail": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\research\\measurement_semantics_v2\\manifests\\source_archive_manifest.csv"
+    },
+    {
+      "name": "source_archive_manifest.csv_schema",
+      "passed": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "source_member_manifest.csv_exists",
+      "passed": true,
+      "detail": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\research\\measurement_semantics_v2\\manifests\\source_member_manifest.csv"
+    },
+    {
+      "name": "source_member_manifest.csv_schema",
+      "passed": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "physical_cell_manifest.csv_exists",
+      "passed": true,
+      "detail": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\research\\measurement_semantics_v2\\manifests\\physical_cell_manifest.csv"
+    },
+    {
+      "name": "physical_cell_manifest.csv_schema",
+      "passed": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "unresolved_not_primary",
+      "passed": true,
+      "detail": "Unresolved identities cannot enter a primary evaluation."
+    },
+    {
+      "name": "no_silent_duplicate_removal",
+      "passed": true,
+      "detail": "No record deletion occurs in Gate 1; duplicate candidates remain in member manifest."
+    },
+    {
+      "name": "physical_identity_gate",
+      "passed": false,
+      "detail": "Scientific physical identity requires primary source documentation/manual review; audit correctly stops."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "gate": 0,
+  "created_at_utc": "2026-11-14T16:04:34.846443+00:00",
+  "repository": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "disk_free_bytes": 12941316096,
+  "raw_sources": {
+    "CALCE": {
+      "path": "D:\\Battery datasett\\University of maryland",
+      "exists": true,
+      "zip_files": 91
+    },
+    "MIT": {
+      "path": "D:\\Battery datasett\\MIT Standford",
+      "exists": true,
+      "zip_files": 4
+    },
+    "XJTU": {
+      "path": "D:\\Battery datasett\\XJTU Dataset",
+      "exists": true,
+      "zip_files": 5
+    }
+  },
+  "phase1_parts_exists": true,
+  "historical_artifacts_modified": false,
+  "eligible_for_gate1": true
+}
