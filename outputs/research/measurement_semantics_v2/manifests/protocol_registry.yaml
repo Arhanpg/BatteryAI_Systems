@@ -1,0 +1,22 @@
+# Exploratory/provisional protocol registry. Not a final SOH reference policy.
+
+CALCE:
+  source: CALCE
+  confidence: PROVISIONAL
+  official_source: PENDING_MANUAL_SOURCE_DOCUMENT_REVIEW
+  observed_event_classes: DYNAMIC_DRIVE_PROFILE, INITIAL_CAPACITY_CHARACTERIZATION, PARTIAL_VOLTAGE_WINDOW, UNKNOWN_REVIEW_REQUIRED
+  source_evidence: v1 extracted provenance plus conservative source/protocol rules
+
+MIT:
+  source: MIT
+  confidence: PROVISIONAL
+  official_source: PENDING_MANUAL_SOURCE_DOCUMENT_REVIEW
+  observed_event_classes: UNKNOWN_REVIEW_REQUIRED
+  source_evidence: v1 extracted provenance plus conservative source/protocol rules
+
+XJTU:
+  source: XJTU
+  confidence: PROVISIONAL
+  official_source: PENDING_MANUAL_SOURCE_DOCUMENT_REVIEW
+  observed_event_classes: DYNAMIC_DRIVE_PROFILE, FULL_REFERENCE_STANDARD, PARTIAL_RANDOM_WALK, PARTIAL_VOLTAGE_WINDOW
+  source_evidence: v1 extracted provenance plus conservative source/protocol rules

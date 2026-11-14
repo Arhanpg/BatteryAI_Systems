@@ -1,0 +1,18 @@
+{
+  "gate": 2,
+  "status": "EXPLORATORY_ONLY",
+  "created_at_utc": "2026-11-14T16:49:21.939963+00:00",
+  "events": 193677,
+  "measurement_type_counts": {
+    "UNKNOWN_REVIEW_REQUIRED": 141097,
+    "PARTIAL_VOLTAGE_WINDOW": 30580,
+    "FULL_REFERENCE_STANDARD": 11577,
+    "DYNAMIC_DRIVE_PROFILE": 8424,
+    "PARTIAL_RANDOM_WALK": 1983,
+    "INITIAL_CAPACITY_CHARACTERIZATION": 16
+  },
+  "identity_confidence_counts": {
+    "UNRESOLVED": 193677
+  },
+  "historical_artifacts_modified": false
+}

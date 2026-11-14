@@ -15,6 +15,8 @@ def main():
   path=m/n; exists=path.exists();checks.append(check(n+'_exists',exists,str(path)))
   if exists:
    tables[n]=pd.read_csv(path);checks.append(check(n+'_schema',set(cols)<=set(tables[n].columns),f'missing={sorted(set(cols)-set(tables[n].columns))}'))
+ evidence=m/'identity_evidence_manifest.csv'; review=m/'identity_manual_review.csv'; continuation=m/'continuation_candidate_audit.csv'
+ for path in (evidence,review,continuation): checks.append(check(path.stem+'_exists',path.exists(),str(path)))
  cells=tables.get('physical_cell_manifest.csv',pd.DataFrame())
  if len(cells):
   unresolved=cells.identity_confidence.eq('UNRESOLVED')
