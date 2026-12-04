@@ -1,0 +1,44 @@
+{
+  "checkpoints_inspected": 279,
+  "experiments": {
+    "total_scanned_runs": 157,
+    "in_registry_count": 116,
+    "not_in_registry_count": 41,
+    "metric_recalc_rows": 137,
+    "max_mae_diff": 3.9372573641437494e-05,
+    "max_rmse_diff": 0.00019809540243038992,
+    "alignment_duplicates_any": 0,
+    "alignment_nans_any": 0
+  },
+  "misc": {
+    "reliability_files": [
+      "research/reliability/grouped_conformal.json",
+      "research/reliability/prediction_partitions/test_predictions.csv",
+      "research/reliability/prediction_partitions/validation_predictions.csv",
+      "research/reliability/within_source_ood.csv",
+      "research/reliability/within_source_ood.json"
+    ],
+    "phase_mcu_files": [
+      "phase_mcu/final/embedded_resource_analysis.json",
+      "phase_mcu/final/export_compatibility.json",
+      "phase_mcu/final/quantization.json",
+      "phase_mcu/final/selected_lstm.onnx",
+      "phase_mcu/final/selected_lstm.onnx.data",
+      "phase_mcu/final/telemetry_replay.json"
+    ],
+    "phase6_db_tables": {
+      "telemetry_events": 0,
+      "predictions": 0
+    },
+    "phase7_files": [
+      "phase7/oem_pilot_intake_template.csv",
+      "phase7/pilot_data_contract.json",
+      "phase7/PILOT_PROTOCOL.md",
+      "phase7/shadow_action_distribution.csv",
+      "phase7/shadow_pilot_report.json",
+      "phase7/shadow_source_coverage.csv"
+    ],
+    "lodo_partial_recalc_count": 150,
+    "lodo_partial_max_mae_diff": 1.591495310537816e-09
+  }
+}

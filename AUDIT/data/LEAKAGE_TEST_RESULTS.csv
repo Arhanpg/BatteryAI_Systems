@@ -1,0 +1,10 @@
+test_name,status,detail
+cell_disjoint_split_mixed_ALL,PASS,"overlaps=(0, 0, 0)"
+cell_disjoint_split_leave-one-source-out_CALCE,PASS,"overlaps=(0, 0, 0)"
+cell_disjoint_split_leave-one-source-out_MIT,PASS,"overlaps=(0, 0, 0)"
+cell_disjoint_split_leave-one-source-out_XJTU,PASS,"overlaps=(0, 0, 0)"
+phase3_adapt_vs_target_test_disjoint_CALCE,PASS,"adapt_cells=8, test_cells=27, overlap=0"
+phase3_adapt_vs_target_test_disjoint_MIT,PASS,"adapt_cells=33, test_cells=108, overlap=0"
+phase3_adapt_vs_target_test_disjoint_XJTU,PASS,"adapt_cells=6, test_cells=49, overlap=0"
+sequence_window_cell_boundary_isolation,PASS,phase2/data.py:make_sequences and phase3/data.py:sequences group strictly by cell_id before slicing [idx-lookback:idx] -> y[idx]
+source_separability_from_40_features_and_37_without_masks,DOMAIN_SEPARABLE,LogisticRegression predicts source at 99.99% accuracy with 40 features and 100.00% without 3 availability masks; strong lab signature leakage even when masks are omitted.

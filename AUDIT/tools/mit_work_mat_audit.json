@@ -1,0 +1,9 @@
+{
+  "exists": true,
+  "path": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\work\\080e9bc874f10386_2018-02-20_batchdata_updated_struct_errorcorrect.mat",
+  "cells": [],
+  "shape_checks": [],
+  "readable": false,
+  "error": "OSError: Unable to synchronously open file (truncated file: eof = 1367342592, sblock->base_addr = 512, stored_eof = 2022599329)",
+  "actual_size_bytes": 1367343104
+}

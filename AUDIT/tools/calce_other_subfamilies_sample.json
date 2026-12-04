@@ -1,0 +1,191 @@
+{
+  "Capacity": {
+    "archive": "Capacity Characterization_Initialization.zip",
+    "member": "Capacity Characterization_Initialization/10_21_2014_PLN_1to6.xls",
+    "ext": ".xls",
+    "sheets": [
+      "Info",
+      "Channel_1-007",
+      "Channel_1-008",
+      "Channel_1-009",
+      "Channel_1-014",
+      "Channel_1-015",
+      "Channel_1-016"
+    ],
+    "columns": [
+      "Unnamed: 0",
+      "Unnamed: 1",
+      "Unnamed: 2",
+      "TEST REPORT",
+      "Unnamed: 4",
+      "Unnamed: 5",
+      "Unnamed: 6",
+      "Unnamed: 7",
+      "Unnamed: 8",
+      "Unnamed: 9",
+      "Unnamed: 10",
+      "Unnamed: 11",
+      "Unnamed: 12",
+      "Unnamed: 13",
+      "Unnamed: 14",
+      "Unnamed: 15",
+      "Unnamed: 16",
+      "Unnamed: 17",
+      "Unnamed: 18",
+      "Unnamed: 19",
+      "Unnamed: 20",
+      "Unnamed: 21",
+      "Unnamed: 22"
+    ]
+  },
+  "Impedance": {
+    "archive": "Impedance Characterization_Initialization.zip",
+    "member": "Impedance Characterization_Initialization/11_19_14_PLN_100_Impedance.csv",
+    "ext": ".csv",
+    "head": [
+      "0.0125, 0.05394508637173906, -0.013617212133313867, 0.05563722503808091, -14.167061378493594",
+      "0.025, 0.050723149010268115, -0.009005128732890229, 0.051516309932037915, -10.067107389972005",
+      "0.037500000000000006, 0.04931166635132942, -0.007314855356205713, 0.049851254219197394, -8.437682620367939",
+      "0.05, 0.048379215833767836, -0.006533749310622491, 0.048818422800663605, -7.691419691382683",
+      "0.07500000000000001, 0.04721313259677975, -0.005423024292761377, 0.04752356344047641, -6.552427945168353",
+      "0.1, 0.046484229658830624, -0.0048285250518908225, 0.04673433706763846, -5.9303010340884175"
+    ]
+  },
+  "PLN": {
+    "archive": "PLN_Number_SOC_Temp_StoragePeriod.zip",
+    "member": "PLN_Number_SOC_Temp_StoragePeriod/PLN_Number_SOC_Temp_StoragePeriod.xlsx",
+    "ext": ".xlsx",
+    "sheets": [
+      "Sheet1",
+      "Sheet2",
+      "Sheet3"
+    ],
+    "columns": [
+      "PLN",
+      "SOC",
+      "TEMP",
+      "Time",
+      "Discharge Capacity",
+      "Unnamed: 5"
+    ]
+  },
+  "SOC": {
+    "archive": "SOC_0-100_2C.zip",
+    "member": "SOC_0%-100%_2C/Readme.txt",
+    "ext": ".txt",
+    "head": [
+      "Two Cells (PL12 and PL14) have been tested under 0%-100% State of Charge condition at 2C rate at room temperature (25\ufffd2 degree C). Since no cooling mechanism has been applied for cells,",
+      "the temperature rise during cycling is significantly high and exceeds the ambient temperature by more than 15 degree C for 2C rate at 0%-100% cycling.",
+      "",
+      "",
+      "Following are the two files containing data for this test:",
+      ""
+    ]
+  },
+  "SP1": {
+    "archive": "SP1_0C_IC_OCV_02_26_2016.zip",
+    "member": "02_26_2016_SP20-1_0C_incrementalOCV.xls",
+    "ext": ".xls",
+    "sheets": [
+      "Info",
+      "Channel_1-005_1",
+      "Channel_1-005_2",
+      "Channel_1-005_3"
+    ],
+    "columns": [
+      "Unnamed: 0",
+      "Unnamed: 1",
+      "Unnamed: 2",
+      "TEST REPORT",
+      "Unnamed: 4",
+      "Unnamed: 5",
+      "Unnamed: 6",
+      "Unnamed: 7",
+      "Unnamed: 8",
+      "Unnamed: 9",
+      "Unnamed: 10",
+      "Unnamed: 11",
+      "Unnamed: 12",
+      "Unnamed: 13",
+      "Unnamed: 14",
+      "Unnamed: 15",
+      "Unnamed: 16",
+      "Unnamed: 17",
+      "Unnamed: 18",
+      "Unnamed: 19",
+      "Unnamed: 20",
+      "Unnamed: 21",
+      "Unnamed: 22"
+    ]
+  },
+  "SP2": {
+    "archive": "SP2_0C_BJDST.zip",
+    "member": "02_27_2016_SP20-2_0C_BJDST_80SOC.xls",
+    "ext": ".xls",
+    "sheets": [
+      "Info",
+      "Channel_1-006"
+    ],
+    "columns": [
+      "Unnamed: 0",
+      "Unnamed: 1",
+      "Unnamed: 2",
+      "TEST REPORT",
+      "Unnamed: 4",
+      "Unnamed: 5",
+      "Unnamed: 6",
+      "Unnamed: 7",
+      "Unnamed: 8",
+      "Unnamed: 9",
+      "Unnamed: 10",
+      "Unnamed: 11",
+      "Unnamed: 12",
+      "Unnamed: 13",
+      "Unnamed: 14",
+      "Unnamed: 15",
+      "Unnamed: 16",
+      "Unnamed: 17",
+      "Unnamed: 18",
+      "Unnamed: 19",
+      "Unnamed: 20",
+      "Unnamed: 21",
+      "Unnamed: 22"
+    ]
+  },
+  "SP3": {
+    "archive": "SP3_0C_IC_OCV_03_09_2016.zip",
+    "member": "03_09_2016_SP20-3_0C_incrementalOCV.xls",
+    "ext": ".xls",
+    "sheets": [
+      "Info",
+      "Channel_1-005_1",
+      "Channel_1-005_2",
+      "Channel_1-005_3"
+    ],
+    "columns": [
+      "Unnamed: 0",
+      "Unnamed: 1",
+      "Unnamed: 2",
+      "TEST REPORT",
+      "Unnamed: 4",
+      "Unnamed: 5",
+      "Unnamed: 6",
+      "Unnamed: 7",
+      "Unnamed: 8",
+      "Unnamed: 9",
+      "Unnamed: 10",
+      "Unnamed: 11",
+      "Unnamed: 12",
+      "Unnamed: 13",
+      "Unnamed: 14",
+      "Unnamed: 15",
+      "Unnamed: 16",
+      "Unnamed: 17",
+      "Unnamed: 18",
+      "Unnamed: 19",
+      "Unnamed: 20",
+      "Unnamed: 21",
+      "Unnamed: 22"
+    ]
+  }
+}

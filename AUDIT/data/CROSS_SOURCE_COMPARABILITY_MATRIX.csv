@@ -1,0 +1,4 @@
+source,cells_in_model_ready,rows_in_model_ready,rows_after_soh_le_130,cells_entering_seq_lookback32,chemistry_documented,nominal_ah_in_code,temperature_available_pct,ir_available_pct,voltage_min_median,voltage_max_median,eol_observed_cells,eol_observed_pct_rows,soh_label_bases
+CALCE,35,44198,44169,19,LiCoO2 (CS2/CX2); LiFePO4 (A123),1.1;1.35,0.08,100.0,2.6999,4.2,20,99.92,nominal_capacity;relative_baseline
+MIT,141,117729,117716,141,LiFePO4 (A123 APR18650M1A),,100.0,100.0,1.9996,3.6002,39,19.57,relative_baseline
+XJTU,55,27642,22804,55,NCM (Batches 1-5) + Sim_satellite (Batch-6),,100.0,0.0,2.5,4.2,20,54.63,relative_baseline
