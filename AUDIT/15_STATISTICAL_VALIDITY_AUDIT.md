@@ -6,7 +6,7 @@
 
 ## 1. Unit of Independence: Cell-Clustered Bootstrap vs Sequence-Level Averages
 
-* **Strength (`VERIFIED_FACT`):** `research/statistics.py::cell_bootstrap` (`repeats=1000`, `seed=42`) resamples **complete battery `cell_id` trajectories with replacement**, NOT individual cycles/rows. This properly respects within-cell serial autocorrelation (`32` test cells in mixed; `15` CALCE, `108` MIT, `49` XJTU test cells in LODO).
+* **Strength (`VERIFIED_FACT`):** `research/statistics.py::cell_bootstrap` (`repeats=1000`; default `seed=42` in `statistics.py`, passed run seed `11..55` in Phase 3/4/LODO) resamples **complete battery `cell_id` trajectories with replacement**, NOT individual cycles/rows. This properly respects within-cell serial autocorrelation (`32` test cells in mixed; `15` CALCE, `108` MIT, `49` XJTU test cells in LODO).
 * **Critical Statistical Limitation (`SCIENTIFIC_AMBIGUITY`, HIGH) — Small Sample Size in CALCE & XJTU Subgroups:**
   - In mixed test (`32` cells), **CALCE has only `3` cells** (`CS2_33`, `CS2_37`, `CS2_38`) and **XJTU has only `8` cells**, while **MIT dominates with `21` cells (`14,193 / 21,017 = 67.5%` of test rows)**.
   - Any single aggregate "mixed test MAE" (`0.01157`) is overwhelmingly weighted toward MIT LFP behavior (`0.00588` MAE on MIT vs `0.02623` on CALCE and `0.01037` on XJTU in `shadow_source_coverage.csv`!).

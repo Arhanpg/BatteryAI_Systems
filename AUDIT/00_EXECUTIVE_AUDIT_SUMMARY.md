@@ -33,7 +33,7 @@
 
 | Source | Raw Archives on Disk | Raw Files / Members | Parsed by Phase 1 | `model_ready` Cells / Rows | Passes `lookback=32` | Critical Raw Findings |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| **CALCE** | `91` ZIPs (`4.66 GB` unc.) | `2,153` members (`1,390` in `CS2`/`CX2`/`A123`) | `43` ZIPs (`39` non-empty; `48` ignored) | `35` cells / `44,187` rows | `19` cells | `4` cells (`CS2_21,8`, `CX2_31,4`) `.txt`/`.csv` skipped; `0%` temp in `CS2`/`CX2` Excel; cumulative `Qd` up to `12.5 Ah`; `M_DD_YY` string sort |
+| **CALCE** | `91` ZIPs (`4.66 GB` unc.) | `2,153` members (`1,390` in `CS2`/`CX2`/`A123`) | `43` ZIPs (`39` non-empty; `48` ignored) | `35` cells / `44,198` rows | `19` cells | `4` cells (`CS2_21,8`, `CX2_31,4`) `.txt`/`.csv` skipped; `0%` temp in `CS2`/`CX2` Excel (`44,162` rows); cumulative `Qd` up to `12.5 Ah`; `M_DD_YY` string sort |
 | **MIT/Stanford** | **`archive.zip` MISSING** (+4 unrelated zips, 3 PDFs) | `1.37 GB` truncated `2018-02-20` in `work/` | Prior `141` `parts/MIT` (`8.37 GB` raw when run) | `141` cells / `117,729` rows | `141` cells | `60x` min vs s unit bug; `Qdlin`/`V` index bug (`1.6e8` `dqdv`); `11` >1.30 spikes; `75%` vs `80%` EOL cutoff shift across batches |
 | **XJTU** | `2` cycling ZIPs (`2.90 GB` unc.) + `3` repo ZIPs | `75` members (`55` battery `.mat` + `18` `Codes/`) | `55` `.mat` cells (`27,642` raw cycles) | `55` cells / `27,642` rows | `55` cells | `0/31` reach 80% EOL in Batches 1–3; `4.64 V` glitch in `2C_battery-1`; `4,838` full Batch-6 cycles dropped by `soh <= 1.30` |
 

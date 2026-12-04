@@ -8,9 +8,9 @@
 
 * **Split Algorithm (`phase1/pipeline.py:368–375`):** Per source, cells are sorted deterministically by `SHA256("42:" + cell_id)` and partitioned `70%` train / `15%` validation / `15%` test.
 * **Observed Row & Cell Counts (`model_ready_all_sources.parquet`):**
-  - `train`: `137,213` rows across `160` cells (CALCE `24`, MIT `98`, XJTU `38`)
-  - `validation`: `30,307` rows across `35` cells (CALCE `5`, MIT `21`, XJTU `9`)
-  - `test`: `22,049` rows across `36` cells (CALCE `6`, MIT `22`, XJTU `8`)
+  - `train`: `137,213` rows across `161` cells (CALCE `24`, MIT `99`, XJTU `38`)
+  - `validation`: `30,307` rows across `36` cells (CALCE `6`, MIT `21`, XJTU `9`)
+  - `test`: `22,049` rows across `34` cells (CALCE `5`, MIT `21`, XJTU `8`)
   - **Disjointness:** `train ∩ val = ∅`, `train ∩ test = ∅`, `val ∩ test = ∅` (**0 overlapping cells** across mixed and all 3 LODO splits).
 * **Sequence Windows Isolation (`VERIFIED_FACT`):** Both `phase2/data.py::make_sequences` and `phase3/data.py::sequences` group strictly by `cell_id` before forming sliding windows `[t-32 .. t-1] -> t`. No window ever crosses a battery boundary or looks ahead to cycle `>= t`.
 * **Scaler & Imputer Fit Scope (`VERIFIED_FACT`):** `MedianImputer`, `RobustScalerNumpy`, and `log1p(rul)` stats (`rul_mean`, `rul_std`) are fit exclusively on `train_mask` (`base_train` in Phase 3). *(Except note that in `mixed` and `lodo_MIT`/`lodo_XJTU`, the 16 excluded `A123` cells still contribute 36 rows into the train scaler, though with robust percentiles their impact is minor.)*

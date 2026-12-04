@@ -7,7 +7,7 @@
 ## 1. Unproven & Missing Evidence Gaps (`MISSING_EVIDENCE` / `NOT_TESTED`)
 
 1. **Source Reconstruction Blockers:**
-   - **MIT/Stanford (`archive.zip` missing):** Fresh end-to-end Phase 1 re-parsing of all 141 MIT cells cannot be reproduced on disk until the original 4 Severson et al. (2019) `.mat` files (`2017-05-12`, `2017-06-30`, `2018-02-20`, `2018-04-12`) are restored and independently verified against `outputs/phase1/parts/MIT/`.
+   - **MIT/Stanford (`archive.zip` missing):** Fresh end-to-end Phase 1 re-parsing of all 141 MIT cells cannot be reproduced on disk until the original 4 Severson et al. / Attia et al. `.mat` files (`2017-05-12`, `2018-02-20`, `2018-04-03_varcharge`, `2018-04-12` per `outputs/phase1/inventory.csv`) are restored and independently verified against `outputs/phase1/parts/MIT/`.
    - **Physical Cell Identity (`gate1_1` & `gate1_2`):** `measurement_semantics_v2` stopped at `STOP_FOR_HUMAN_REVIEW`; neither MIT nor XJTU raw event reconstruction has been implemented.
 2. **Unisolated Architectural Claims (Zero Controlled Ablations):**
    - **128-pt Voltage Curve CNN (`CurveCycleEncoder`) marginal benefit:** Phase 3/4 never trained a tabular-only LSTM/GRU (`no_curve`) on identical Phase 3 preprocessing, so whether the CNN improves LODO or mixed SOH/RUL over raw tabular LSTM/GRU is unknown (`NOT_TESTED`).
@@ -18,7 +18,7 @@
 4. **Embedded / Real-World Deployment Evidence (`NOT_TESTED`):**
    - Static INT8 quantization (`quantization.json`: `"NOT_ATTEMPTED"`).
    - MCU/NPU flash, peak activation RAM, power, and board latency (only host laptop CPU/RTX 3050 forward pass timed).
-   - ONNX Runtime numerical equivalence verification (opset 17 & 18 exports unverified).
+   - ONNX Runtime numerical equivalence verification (`phase5/run.py` & `export_selected_model.py` exports unverified).
    - Pack-level / vehicle BMS/CAN field telemetry validation (only lab cell datasets evaluated; Phase 6 `battery_intelligence.db` has 0 logged predictions).
 
 ## 2. Methodological Ambiguities Requiring Scientific Resolution (`SCIENTIFIC_AMBIGUITY`)

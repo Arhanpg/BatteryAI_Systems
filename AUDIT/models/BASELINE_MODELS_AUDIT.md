@@ -8,9 +8,9 @@
 
 ## 1. Architecture & Preprocessing
 
-* **`Ridge`:** $\ell_2$-regularized linear regression (`sklearn.linear_model.Ridge(alpha=alpha)`). Zero hidden states, zero voltage-curve encoder. Uses the 40 scaled tabular features (with training-median imputation + train 10th–90th percentile robust scaling).
-* **`PCR` (Principal Component Regression):** `PCA(n_components=k, svd_solver="full")` -> `Ridge(alpha=alpha)`.
-* **Hyperparameter Grid (`run_feature_baselines.py`):** Exhaustive grid over `alpha in {0.1, 1.0, 10.0}` and `components in {8, 16, 24, 32}`, selected strictly on validation SOH RMSE. (Note: Phase 2 `static_train` fixed `alpha=10.0` and `min(24, x.shape[1])` without tuning.)
+* **`Ridge`:** Custom NumPy $\ell_2$-regularized linear regression (`phase2/train.py:26-30::NumpyRidge`, used by both `phase2` and `research/run_feature_baselines.py`). Zero hidden states, zero voltage-curve encoder. Uses the 40 scaled tabular features (with training-median imputation + train 10th–90th percentile robust scaling).
+* **`PCR` (Principal Component Regression):** Custom SVD-based PCA (`phase2/train.py:32-36::NumpyPCR`) -> `NumpyRidge(alpha=alpha)`.
+* **Hyperparameter Grid (`run_feature_baselines.py`):** Exhaustive grid over `alpha in {0.1, 1.0, 10.0}` and `components in {8, 16, 24, 32}`, selected strictly on validation SOH RMSE. (Note: Phase 2 `static_train` fixed `--ridge-alpha=2.0` and `--pca-components=24` without validation tuning.)
 
 ## 2. Temporal Alignment Bug in Phase 2 vs Fixed Research Baselines
 
@@ -21,8 +21,8 @@
 
 | Regime | Model | Best Val Params | Test Rows / Cells | Test SOH MAE | Test SOH RMSE | Test SOH $R^2$ |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| `phase2/mixed` (same-cycle) | `pcr` | `k=24, alpha=10` | `22,045 / 34` | `0.03561` | `0.05172` | `+0.8157` |
-| `phase2/mixed` (same-cycle) | `ridge` | `alpha=10` | `22,045 / 34` | `0.03705` | `0.05184` | `+0.8148` |
+| `phase2/mixed` (same-cycle) | `pcr` | `k=24, alpha=2.0` | `22,045 / 34` | `0.03561` | `0.05172` | `+0.8157` |
+| `phase2/mixed` (same-cycle) | `ridge` | `alpha=2.0` | `22,045 / 34` | `0.03705` | `0.05184` | `+0.8148` |
 | `research/lodo_CALCE` (`t-1`) | `ridge` | `alpha=0.1` | `24,635 / 15` | **`0.19353`** | `0.26835` | **`+0.1225`** |
 | `research/lodo_CALCE` (`t-1`) | `pcr` | `k=24, alpha=0.1` | `24,635 / 15` | `0.20918` | `0.26989` | **`+0.1124`** |
 | `research/lodo_MIT` (`t-1`) | `ridge` | `alpha=0.1` | `87,924 / 108` | `0.88474` | `0.89919` | `-392.199` |

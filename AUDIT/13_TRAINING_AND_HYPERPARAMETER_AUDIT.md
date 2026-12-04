@@ -44,4 +44,4 @@
      - `lodo_CALCE_few_shot_lstm_native_masks` runs up to epoch `62` (`50 + 12` adapt epochs), best epoch `44–50`.
      - Conversely, `lodo_XJTU_few_shot_lstm_native_masks_seed44` best base epoch is **`1.0`** (`val_rmse=0.0745`), and `seed55` is **`2.0`**, while `phase4_research` stops very quickly at epochs **`7–8`** (best epoch **`1.0`–`2.0`** of 20!) because fine-tuning starts from the converged Phase 3 `seed55` checkpoint and evaluates val at `fraction=0.50`.
 4. **Phase 2 Negative-RUL Loss Target Defect (`VERIFIED_DEFECT`, HIGH):**
-   - `phase2/train.py:97` trains `Hierarchical` and `DomainMultiTask` on unmasked `rul_cycles < 0` (post-EOL cycles) against a `softplus` head strictly constrained to `> 0`. Fixed in Phase 3 (`rul_cycles >= 0` + standardized `log1p`).
+   - `phase2/data.py:148-150` leaves post-EOL negative `rul_cycles < 0` in `rul_mask`, so `phase2/train.py:104,106` trains `Hierarchical` and `DomainMultiTask` on negative targets down to `-6,959` against a strictly positive `softplus` head. Fixed in Phase 3 (`rul_cycles >= 0` + standardized `log1p`).

@@ -14,7 +14,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **Cells (model-ready / seq)** | `35` / `19` (`16` A123 dropped) | `141` / `141` (`4` batches) | `55` / `55` (`6` batches) | Heavy class imbalance (`MIT` = `62.1%` of rows) |
 | **Chemistries** | `LiCoO2` (CS2/CX2) + `LiFePO4` (A123) | `LiFePO4` / graphite (`A123 APR18650M1A`) | `LiNiCoMnO2` (NCM) (mixed Batches 1–6) | Genuine cathode chemistry differences (`3.1V` LFP plateau vs `3.8V` LCO/NCM) |
-| **Nominal Capacity** | `1.10 Ah` (CS2), `1.35 Ah` (CX2), unmapped `A123` (`~2.3`? / dynamic Ah) | `1.10 Ah` (datasheet, unused by Phase 1!) | `~2.0 Ah` (unused by Phase 1!) | Only CS2/CX2 use `soh_nominal`; MIT/XJTU/A123 use `soh_relative_baseline` |
+| **Nominal Capacity** | `1.10 Ah` (CS2), `1.35 Ah` (CX2), unspecified in `NOMINAL_AH` (`A123`) | `1.10 Ah` (datasheet, unused by Phase 1!) | `~2.0 Ah` (unused by Phase 1!) | Only CS2/CX2 use `soh_nominal`; MIT/XJTU/A123 use `soh_relative_baseline` |
 | **Voltage Window (median)** | `2.70 V – 4.20 V` | `2.00 V – 3.60 V` | `2.50 V – 4.20 V` | `voltage_min` / `voltage_max` almost completely partition LFP vs LCO/NCM |
 | **Temperature Channel** | `0.08%` (`36` A123 rows only; **99.92% NaN**) | `100.0%` (`~34.2°C` median; `400°C` outlier) | `100.0%` (`~24.4°C` median) | Binary missingness distinguishes CALCE CS2/CX2 from MIT+XJTU |
 | **Internal Resistance (IR)** | `100.0%` (`~0.089` $\Omega$ median) | `100.0%` (`~0.016` $\Omega$ median) | **`0.0%` (`100% NaN`)** | Binary missingness distinguishes XJTU from CALCE+MIT |

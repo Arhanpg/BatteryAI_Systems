@@ -32,7 +32,7 @@
 
 * **Source Code (`ev_battery_dataset_auditor.py`, L1–100+):**
   - Recursive dataset/repo/ZIP/MAT/Excel/AST auditor (~1,835 lines) producing structured YAML/Markdown audits (`output_audit/`, `output_audit2/`).
-  - **Defect / Risk Note:** Historical runs left artifacts inside `EV_BATTERY_PIPELINE_OUTPUT_REBUILT\20260909_181738\mit_probe_index.json` which serves as indirect metadata evidence of the now-missing `MIT Standford/archive.zip` files (`2017-05-12`, `2017-06-30`, `2018-02-20`, `2018-04-12`).
+  - **Defect / Risk Note:** Historical runs left artifacts inside `EV_BATTERY_PIPELINE_OUTPUT_REBUILT\20260909_181738\mit_probe_index.json` which serves as indirect metadata evidence of the now-missing `MIT Standford/archive.zip` member (`2017-05-12`, alongside `outputs/phase1/inventory.csv` listing `2017-05-12`, `2018-02-20`, `2018-04-03_varcharge`, `2018-04-12`).
 
 ---
 
@@ -40,7 +40,7 @@
 
 * **`EV_ACCELERATOR_PROJECT\train_accelerator.py` (181 lines):** **Dead standalone prototype.** Hardcodes `MIT Standford/archive.zip` (L53), excludes `A123` CALCE cells (L75), trains a tiny 1-feature (`soh` only, `lookback=16`, `hidden=32`) RNN, and exports to `outputs/`. Never invoked by `run_phase*.py` or `research/`. (`VERIFIED_FACT`)
 * **`ev_battery_recursive_to_csv (1).py`:** Standalone recursive Excel/MAT flattener script outside the git repository (`D:\Battery datasett`). Not used by Phase 1–7.
-* **`private_reports\create_project_summary.py`:** Utility script generating DOCX/HTML project summary docs under `private_reports/`. Contains no training or evaluation logic.
+* **`private_reports\create_project_summary.py` (64 lines):** ReportLab script generating the 3-page PDF `private_reports/BatteryAI_Systems_Three_Page_Project_Report.pdf` (`L8`, inline hardcoded metrics; contains no training or evaluation logic).
 
 ---
 

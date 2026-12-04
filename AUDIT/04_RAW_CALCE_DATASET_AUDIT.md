@@ -27,7 +27,7 @@ Total members across all **91 ZIP archives**: **2,153 files** (`1,019 .xlsx`, `7
 | `PLN` | 1 | 1 | `0.000 GB` | **IGNORED by Phase 1** | `PLN_Number_SOC_Temp_StoragePeriod.xlsx` calendar storage metadata table |
 | `SOC` | 8 | 24 | `0.688 GB` | **IGNORED by Phase 1** | `PL12`/`PL14` `0%–100%` SOC 2C cycling (`SOC_0-100_2C.zip`, thermal rise tests) |
 | `SP1` / `SP2` / `SP3` | 29 (`8+13+8`) | 41 | `0.239 GB` | **IGNORED by Phase 1** | `SP20` cell incremental-OCV, aging & multi-temp cycling tests |
-| **Total** | **91** | **2,153** | **`4.657 GB`** | **43 parsed (`48` ignored = 52.7% of ZIPs)** | **35 included in `model_ready_all_sources.parquet` (`44,187` rows; only 19 pass `lookback=32`)** |
+| **Total** | **91** | **2,153** | **`4.657 GB`** | **43 parsed (`48` ignored = 52.7% of ZIPs)** | **35 included in `model_ready_all_sources.parquet` (`44,198` rows; only 19 pass `lookback=32`)** |
 
 ---
 
@@ -50,7 +50,7 @@ Inspecting all `1,390` Excel/CSV/TXT files across the 43 `CS2`/`CX2`/`A123` arch
 
 1. **Near-Total Absence of Temperature in `CS2` & `CX2` Excel Workbooks (`VERIFIED_FACT`, HIGH):**
    - `has_temperature = False` across **100% (`27/27`)** of `CS2` and `CX2` `.xlsx` cell archives (`CALCE_CHANNEL_AVAILABILITY.csv`), whereas `Internal_Resistance(Ohm)` is populated across all `23` parsed `CS2`/`CX2` archives (`0.0706–0.1790 Ω` median in cycling cells). Only `A123_DST-US06-FUDS-20` has temperature among the `955` `OK` workbooks.
-   - Consequence: `temperature_available` in `model_ready_all_sources.parquet` is `0.0` for all `44,151` `CS2`/`CX2` rows vs `1.0` for all `117,729` MIT and `27,642` XJTU rows — creating a direct lab-identity channel leak (`ISS-016`).
+   - Consequence: `temperature_available` in `model_ready_all_sources.parquet` is `0.0` for all **`44,162`** `CS2`/`CX2` rows vs `1.0` for all `117,729` MIT and `27,642` XJTU rows (and all `36` CALCE `A123` rows) — creating a direct lab-identity channel leak (`ISS-016`).
 
 2. **Manual Holdouts (`CALCE:CS2_3`, `CS2_9`, `CX2_3`, `CX2_8`) Verified Against Raw Counters (`VERIFIED_FACT`, HIGH):**
    - `CS2_3`: workbook `cyc_cap_max = 6.213 Ah`, reversed sheet timestamps (`2012-09 -> 2011-09`), `833` raw vs `329` Phase-1 cycles.
@@ -64,7 +64,7 @@ Inspecting all `1,390` Excel/CSV/TXT files across the 43 `CS2`/`CX2`/`A123` arch
      - These residual high capacities stem from `phase1/pipeline.py` reading multi-cycle or non-resetting `Discharge_Capacity(Ah)` Arbin counters directly rather than integrating `I(t) dt` over clean single cycles.
    - **Chronological Ordering Error Across Multi-Workbook Sequences:** Notice in `CALCE_CELL_LEVEL_STATISTICS.csv` that alphabetical workbook sorting inside ZIPs frequently orders later years/dates **after or before** earlier ones (`CS2_33`: `dt_start 2010-09-27` -> `dt_end 2010-09-06`; `CS2_34`: `09-24 -> 09-08`; `CS2_35`: `10-08 -> 09-08`; `CS2_3` & `CS2_9`: `2012 -> 2011`; `CX2_3`: `2013 -> 2010`), because Arbin filenames use `M_DD_YY` string sorting without zero-padded dates (`10_14_11` sorts before `9_4_11`). `phase1/pipeline.py:240` also increments `offset += len(g)` rather than `Date_Time` chronological sorting + `max(cycle)`.
    - **Voltage Polarity / Over-range Glitches:** Raw time-series `CS2_5` (`v_min = -2.5382 V`, `v_max = 5.3099 V`) and `CS2_6` (`v_min = -2.5440 V`, `v_max = 5.2748 V`) contain inverted/over-range terminal voltage samples (`phase1` retains `voltage_min = -2.538 V` verbatim).
-   - **Partial-Window Cells & False EOL:** `CS2_5` (`6,953` rows), `CS2_6` (`6,242` rows), `CS2_24` (`4,987` rows), `CS2_25` (`6,720` rows) represent `56.4%` of all `44,187` included CALCE rows and begin near partial capacity windows, causing Phase 1 to assign **`eol_cycle = 1..3`** and **`rul_cycles` down to `-6,959`**.
+   - **Partial-Window Cells & False EOL:** `CS2_5` (`6,918` model-ready rows), `CS2_6` (`6,242`), `CS2_24` (`4,987`), `CS2_25` (`6,720`) represent **`24,867 / 44,198 = 56.26%`** of all included CALCE rows and begin near partial capacity windows, causing Phase 1 to assign **`eol_cycle = 1..3`** and **`rul_cycles` down to `-6,959`**.
 
 4. **Physical-Identity & Lookback Issue on All 16 `A123_*` Archives (`SCIENTIFIC_AMBIGUITY` / `VERIFIED_DEFECT`, HIGH):**
    - Each `A123_*` ZIP represents a **temperature/test condition** (`0, 10, 20, 25, 30, 40, 50, -10 °C` for OCV and `DST-US06-FUDS`), NOT necessarily 16 physically distinct batteries, and only `2–6` `cycle_index` values survive into `model_ready_all_sources.parquet` (`36` rows total).
