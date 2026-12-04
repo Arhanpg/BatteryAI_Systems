@@ -1,0 +1,13 @@
+source,label_column,scope,count,mean,std,min,p50,max,gt_1_30_count,lt_0_80_count
+CALCE,soh,all_189569,44198,0.45899,0.29813,0.03036,0.30226,1.49934,29,34761
+CALCE,soh_relative_baseline,all_189569,44198,0.85862,0.47433,0.0314,0.83944,9.32481,5104,19256
+CALCE,soh_nominal,all_189569,44162,0.45854,0.29784,0.03036,0.30204,1.49934,29,34760
+CALCE,abs(soh - soh_relative_baseline),all_189569,44198,0.40872,0.51357,0.0,0.31896,7.82547,0,0
+MIT,soh,all_189569,117729,0.9649,0.04656,0.74586,0.98147,2.69951,13,898
+MIT,soh_relative_baseline,all_189569,117729,0.9649,0.04656,0.74586,0.98147,2.69951,13,898
+MIT,soh_nominal,all_189569,0,,,,,,0,0
+MIT,abs(soh - soh_relative_baseline),all_189569,117729,0.0,0.0,0.0,0.0,0.0,0,0
+XJTU,soh,all_189569,27642,1.07449,0.26838,0.10398,1.01591,1.90632,4838,1089
+XJTU,soh_relative_baseline,all_189569,27642,1.07449,0.26838,0.10398,1.01591,1.90632,4838,1089
+XJTU,soh_nominal,all_189569,0,,,,,,0,0
+XJTU,abs(soh - soh_relative_baseline),all_189569,27642,0.0,0.0,0.0,0.0,0.0,0,0

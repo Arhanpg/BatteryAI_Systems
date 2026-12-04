@@ -1,0 +1,198 @@
+{
+  "parts_files": 235,
+  "parts_rows_total": 193677,
+  "model_ready_rows": 189569,
+  "model_ready_cells": 231,
+  "load_frame_rows_soh_le_130": 184689,
+  "load_frame_cells": 231,
+  "rows_soh_gt_130": 4880,
+  "high_corr_pairs_ge_090_count": 20,
+  "high_corr_pairs_top25": [
+    {
+      "feature_a": "temperature_available",
+      "feature_b": "temperature_mean_available",
+      "abs_pearson_r": 1.0
+    },
+    {
+      "feature_a": "voltage_mean",
+      "feature_b": "voltage_max",
+      "abs_pearson_r": 0.9504
+    },
+    {
+      "feature_a": "cv_samples",
+      "feature_b": "internal_resistance_ohm_available",
+      "abs_pearson_r": 0.9501
+    },
+    {
+      "feature_a": "qdlin_skew",
+      "feature_b": "temperature_available",
+      "abs_pearson_r": 0.9478
+    },
+    {
+      "feature_a": "qdlin_skew",
+      "feature_b": "temperature_mean_available",
+      "abs_pearson_r": 0.9478
+    },
+    {
+      "feature_a": "current_std",
+      "feature_b": "qdlin_skew",
+      "abs_pearson_r": 0.9361
+    },
+    {
+      "feature_a": "current_std",
+      "feature_b": "temperature_available",
+      "abs_pearson_r": 0.934
+    },
+    {
+      "feature_a": "current_std",
+      "feature_b": "temperature_mean_available",
+      "abs_pearson_r": 0.934
+    },
+    {
+      "feature_a": "temperature_std",
+      "feature_b": "temperature_max",
+      "abs_pearson_r": 0.927
+    },
+    {
+      "feature_a": "voltage_skew",
+      "feature_b": "voltage_kurtosis",
+      "abs_pearson_r": 0.9224
+    },
+    {
+      "feature_a": "temperature_std",
+      "feature_b": "temperature_slope",
+      "abs_pearson_r": 0.9208
+    },
+    {
+      "feature_a": "voltage_mean",
+      "feature_b": "voltage_min",
+      "abs_pearson_r": 0.9185
+    },
+    {
+      "feature_a": "charge_samples",
+      "feature_b": "cv_samples",
+      "abs_pearson_r": 0.9174
+    },
+    {
+      "feature_a": "voltage_mean",
+      "feature_b": "voltage_std",
+      "abs_pearson_r": 0.9169
+    },
+    {
+      "feature_a": "current_std",
+      "feature_b": "current_max",
+      "abs_pearson_r": 0.9169
+    },
+    {
+      "feature_a": "charge_duration_s",
+      "feature_b": "cc_duration_s",
+      "abs_pearson_r": 0.9112
+    },
+    {
+      "feature_a": "current_std",
+      "feature_b": "current_min",
+      "abs_pearson_r": 0.9101
+    },
+    {
+      "feature_a": "current_max",
+      "feature_b": "temperature_available",
+      "abs_pearson_r": 0.9022
+    },
+    {
+      "feature_a": "current_max",
+      "feature_b": "temperature_mean_available",
+      "abs_pearson_r": 0.9022
+    },
+    {
+      "feature_a": "charge_samples",
+      "feature_b": "cc_samples",
+      "abs_pearson_r": 0.9001
+    }
+  ],
+  "source_separability_logreg_test_acc": {
+    "with_masks_40": 0.9999,
+    "without_masks_37": 1.0
+  },
+  "phase4_vs_phase1_formula_mismatch": {
+    "voltage_mean": {
+      "n": 200,
+      "p1_median": 3.117532034313734,
+      "p4_median": 3.11073136376217,
+      "mae": 0.05272929734506583,
+      "ratio_p4_over_p1_median": 0.997818572358933
+    },
+    "voltage_std": {
+      "n": 200,
+      "p1_median": 0.5106030653182313,
+      "p4_median": 0.5157345311960011,
+      "mae": 0.029884966421718992,
+      "ratio_p4_over_p1_median": 1.0100498140851772
+    },
+    "voltage_skew": {
+      "n": 200,
+      "p1_median": -0.9993306811760352,
+      "p4_median": -0.9541380218420952,
+      "mae": 0.2336135929737083,
+      "ratio_p4_over_p1_median": 0.9547770721091479
+    },
+    "voltage_kurtosis": {
+      "n": 200,
+      "p1_median": -0.255806208750871,
+      "p4_median": -0.2163685646862219,
+      "mae": 0.6533177632916123,
+      "ratio_p4_over_p1_median": 0.8458299966321093
+    },
+    "voltage_entropy": {
+      "n": 200,
+      "p1_median": 4.083902548798981,
+      "p4_median": 2.2505272084323256,
+      "mae": 1.6876648261397036,
+      "ratio_p4_over_p1_median": 0.551072701059964
+    },
+    "dqdv_peak_height": {
+      "n": 200,
+      "p1_median": 22174.480406996285,
+      "p4_median": 99999.99999999999,
+      "mae": 43442.60549410155,
+      "ratio_p4_over_p1_median": 4.50968853224849
+    },
+    "dqdv_peak_voltage": {
+      "n": 200,
+      "p1_median": 3.5999696500000002,
+      "p4_median": 3.600023865699768,
+      "mae": 0.18634660072189335,
+      "ratio_p4_over_p1_median": 1.0000150600435667
+    },
+    "qdlin_min": {
+      "n": 200,
+      "p1_median": -0.00018047521105915847,
+      "p4_median": -0.08936554193496704,
+      "mae": 4.292936443177896,
+      "ratio_p4_over_p1_median": 495.1679591369125
+    },
+    "qdlin_variance": {
+      "n": 200,
+      "p1_median": 0.15790356671553962,
+      "p4_median": 0.0022092182133886507,
+      "mae": 0.15877392930539863,
+      "ratio_p4_over_p1_median": 0.01399093294306972
+    },
+    "qdlin_log_abs_min": {
+      "n": 200,
+      "p1_median": -3.543686712837699,
+      "p4_median": -13.457478503090742,
+      "mae": 10.359346412135846,
+      "ratio_p4_over_p1_median": 3.7975926185400053
+    }
+  },
+  "short_cells_dropped_by_lookback32_count": 16,
+  "phase5_csv_comparison": {
+    "p5_rows": 189569,
+    "matched_rows": 189569,
+    "soh_max_abs_diff": 6.661338147750939e-16,
+    "vm_mae_vs_robust10_90_all": 0.6113959456235564,
+    "vm_mae_vs_robust10_90_train": 0.6007561235191717,
+    "vm_mae_vs_iqr25_75_all": 0.5597644961884126,
+    "vm_mae_vs_zscore_all": 0.06561799350013625
+  }
+}

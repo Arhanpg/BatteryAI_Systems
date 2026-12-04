@@ -1,0 +1,14 @@
+missing_id,category,title,current_status,blocking_or_impact,related_script_or_table
+ME-01,Ablation,CurveCycleEncoder vs tabular-only CrossDomainRNN in Phase 3 research,NOT_TESTED,Cannot isolate whether 128-pt voltage CNN improves over tabular LSTM/GRU on clean split,phase3/models.py
+ME-02,Ablation,DANN domain_weight=0.0 vs 0.03 ablation in Phase 3 LODO,NOT_TESTED,Cannot claim domain-adversarial reversal helps cross-lab transfer,phase3/train.py
+ME-03,Baselines,Non-linear tabular & modern sequence baselines (LightGBM/XGBoost/MLP/Transformer/TCN),NOT_TESTED,Only linear Ridge/PCR tested against LSTM/GRU,research/run_feature_baselines.py
+ME-04,Uncertainty,Selective prediction risk-coverage evaluation,NOT_MEASURED,table_09 and table_15 both contain placeholder NOT_MEASURED rows,research/evaluation/run_selective_prediction.py
+ME-05,Uncertainty,Multi-seed grouped conformal & within-source OOD (seeds 22-55),MISSING_EVIDENCE,Only single seed evaluated in reliability JSONs,research/evaluation/evaluate_grouped_conformal.py
+ME-06,SplitDesign,Within-lab leave-one-batch-out / leave-one-protocol-out cross-validation,NOT_TESTED,Mixed split leaks identical batch recipes across train/val/test,phase1/pipeline.py
+ME-07,StatisticalTesting,Paired cell-level hypothesis tests between compared models/ablations,NOT_TESTED,Differences often smaller than seed std without formal significance tests,research/statistics.py
+ME-08,Deployment,Multi-seed Phase 5 benchmark on uncorrupted model_ready_all_sources.parquet,MISSING_EVIDENCE,phase5_research has only seed 11 evaluated on double-scaled Document CSV,phase5/run.py
+ME-09,Deployment,ONNX Runtime numerical parity verification (FP32 exported ONNX vs PyTorch),NOT_TESTED,Export scripts never validate outputs against onnxruntime,research/deployment/export_selected_model.py
+ME-10,Deployment,Static INT8 quantization & real MCU/NPU profiling (flash/RAM/latency/power),NOT_ATTEMPTED,quantization.json explicitly marks static_int8 NOT_ATTEMPTED,research/deployment/evaluate_quantization.py
+ME-11,DataProvenance,Full raw-to-Phase-1 MIT reconstruction from verified archive.zip,BLOCKED,MIT Standford/archive.zip absent from disk; only truncated 1.37GB 2018-02-20 in work/,phase1/pipeline.py:mit
+ME-12,DataProvenance,MIT & XJTU raw-event reconstruction & Gate 1.2 physical cell identity resolution,NOT_TESTED,Gate 1.1 & 1.2 stopped for human review; only CALCE reconstructed,research/measurement_semantics/
+ME-13,ServiceIntegration,Phase 6 FastAPI end-to-end live request/DB test & pack-to-Phase1 CAN adapter,NOT_TESTED,battery_intelligence.db has 0 rows; pilot contract has no adapter to 40 features,phase6/app.py & phase7/run.py

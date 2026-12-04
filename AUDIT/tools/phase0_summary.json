@@ -1,0 +1,3118 @@
+{
+  "generated_utc": "2026-12-03T18:43:30.678310+00:00",
+  "python_version": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "corpus_root": "D:\\Battery datasett",
+  "repo_root": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT",
+  "git": {
+    "head": "7e6025993365f3c5f42cac1b1323cc5c2996d815",
+    "branch": "research/measurement-semantics-v2",
+    "tracked_count": 1463,
+    "untracked_count": 12,
+    "modified_count": 1,
+    "ignored_count": 126,
+    "untracked_sample": [
+      "AUDIT/tools/phase0_inventory.py",
+      "FULL_FORENSIC_AUDIT/FORENSIC_EXPORT_RUNBOOK.md",
+      "FULL_FORENSIC_AUDIT/README.md",
+      "outputs/research/measurement_semantics_v2/audit/gate1_2_decision_report.md",
+      "outputs/research/measurement_semantics_v2/manifests/identity_review_decisions.csv",
+      "outputs/research/measurement_semantics_v2/manifests/identity_review_template.csv",
+      "outputs/research/measurement_semantics_v2/validation/gate1_2_validation.json",
+      "research/measurement_semantics/identity_review.py",
+      "research/measurement_semantics/raw_events.py",
+      "research/measurement_semantics/reconstruct_raw_events.py",
+      "scripts/create_forensic_markdown.py",
+      "tests/test_measurement_semantics_gate12_raw.py"
+    ],
+    "modified_files": [
+      "research/measurement_semantics/README.md"
+    ],
+    "lfs_files": {
+      "outputs/lodo_partial_telemetry/MIT/seed11/predictions.csv": {
+        "oid_prefix": "a9c58164ee",
+        "pointer_present": true
+      },
+      "outputs/lodo_partial_telemetry/MIT/seed22/predictions.csv": {
+        "oid_prefix": "3383322075",
+        "pointer_present": true
+      },
+      "outputs/lodo_partial_telemetry/MIT/seed33/predictions.csv": {
+        "oid_prefix": "cddee59587",
+        "pointer_present": true
+      },
+      "outputs/lodo_partial_telemetry/MIT/seed44/predictions.csv": {
+        "oid_prefix": "b1bec043b0",
+        "pointer_present": true
+      },
+      "outputs/lodo_partial_telemetry/MIT/seed55/predictions.csv": {
+        "oid_prefix": "2842e6713d",
+        "pointer_present": true
+      },
+      "outputs/phase1/model_ready_all_sources.csv": {
+        "oid_prefix": "2dc608de12",
+        "pointer_present": true
+      },
+      "outputs/phase1/model_ready_all_sources.parquet": {
+        "oid_prefix": "46a596820a",
+        "pointer_present": true
+      },
+      "phase5/Document from Arhan Ghosarwade.csv": {
+        "oid_prefix": "7471185fc6",
+        "pointer_present": true
+      }
+    }
+  },
+  "counts": {
+    "total_dirs_including_venv_git": 7723,
+    "total_files_including_venv_git": 46473,
+    "total_bytes_including_venv_git": 35962021245,
+    "venv_files": 44140,
+    "venv_bytes": 4938855149,
+    "git_internal_files": 551,
+    "git_internal_bytes": 6270353136,
+    "pycache_files": 87,
+    "pycache_bytes": 754389,
+    "indexed_project_and_data_files": 1694,
+    "indexed_bytes": 24752036626,
+    "dataset_manifest_rows": 1063,
+    "code_matrix_rows": 97
+  },
+  "ext_counts_all": {
+    ".py": 12095,
+    ".h": 9969,
+    ".pyc": 9954,
+    ".pb": 6356,
+    ".onnx": 1922,
+    "<no_ext>": 1569,
+    ".pyi": 488,
+    ".csv": 437,
+    ".json": 395,
+    ".pyd": 318,
+    ".pt": 292,
+    ".parquet": 247,
+    ".txt": 162,
+    ".lib": 162,
+    ".zip": 115,
+    ".mat": 113,
+    ".a": 106,
+    ".gz": 104,
+    ".hpp": 101,
+    ".cc": 99,
+    ".md": 97,
+    ".pyx": 86,
+    ".pxd": 72,
+    ".dll": 68,
+    ".f90": 62,
+    ".cuh": 62,
+    ".afm": 61,
+    ".typed": 57,
+    ".pkl": 52,
+    ".png": 50,
+    ".sav": 48,
+    ".cpp": 43,
+    ".ttf": 40,
+    ".exe": 36,
+    ".npy": 32,
+    ".mplstyle": 31,
+    ".cmake": 29,
+    ".sample": 28,
+    ".dat": 28,
+    ".rst": 26,
+    ".build": 26,
+    ".f": 25,
+    ".tp": 24,
+    ".npz": 23,
+    ".wav": 22,
+    ".jinja": 20,
+    ".svg": 19,
+    ".pxi": 19,
+    ".pdf": 17,
+    ".arff": 16,
+    ".al": 16,
+    ".c": 15,
+    ".log": 13,
+    ".idx": 10,
+    ".pack": 10,
+    ".rev": 10,
+    ".promisor": 9,
+    ".bz2": 9,
+    ".css": 8,
+    ".pyf": 8,
+    ".proto": 8,
+    ".tpl": 8,
+    ".yaml": 7,
+    ".js": 6,
+    ".data": 5,
+    ".gzip": 5,
+    ".lzma": 5,
+    ".xz": 5,
+    ".apache": 5,
+    ".bsd": 5,
+    ".h5": 4,
+    ".html": 4,
+    ".orc": 4,
+    ".tab": 4,
+    ".z": 3,
+    ".jpg": 3,
+    ".in": 3,
+    ".nc": 3,
+    ".xsl": 3,
+    ".bat": 3,
+    ".ps1": 2,
+    ".cfg": 2,
+    ".pth": 2,
+    ".a99": 2,
+    ".b99": 2,
+    ".ini": 2,
+    ".tmpl": 2,
+    ".g4": 2,
+    ".lark": 2,
+    ".mjs": 2,
+    ".1": 2,
+    ".db": 1,
+    ".tmp": 1,
+    ".tag": 1,
+    ".whl": 1,
+    ".python": 1,
+    ".external": 1,
+    ".lua": 1,
+    ".xrc": 1,
+    ".eigen": 1,
+    ".inc": 1,
+    ".f95": 1,
+    ".template": 1,
+    ".pc": 1,
+    ".fits": 1,
+    ".toml": 1,
+    ".pem": 1,
+    ".feather": 1,
+    ".ani": 1,
+    ".r": 1,
+    ".xml": 1,
+    ".thrift": 1,
+    ".ld": 1,
+    ".cu": 1,
+    ".zi": 1,
+    ".csh": 1,
+    ".fish": 1,
+    ".nu": 1
+  },
+  "ext_counts_indexed": {
+    ".csv": 398,
+    ".json": 375,
+    ".pt": 292,
+    ".parquet": 243,
+    ".zip": 115,
+    ".py": 96,
+    ".md": 65,
+    ".pkl": 41,
+    ".png": 16,
+    ".txt": 13,
+    ".log": 13,
+    ".pdf": 6,
+    ".onnx": 5,
+    ".data": 5,
+    "<no_ext>": 4,
+    ".yaml": 2,
+    ".mat": 2,
+    ".db": 1,
+    ".tmp": 1,
+    ".ps1": 1
+  },
+  "top_dirs_all": {
+    "EV_ACCELERATOR_PROJECT": {
+      "files": 2086,
+      "bytes": 15133980801
+    },
+    "MIT Standford": {
+      "files": 7,
+      "bytes": 6282050981
+    },
+    "EV_Battery_Feature_Pipeline_Package": {
+      "files": 44143,
+      "bytes": 4938917914
+    },
+    "University of maryland": {
+      "files": 91,
+      "bytes": 3997500240
+    },
+    "XJTU Dataset": {
+      "files": 5,
+      "bytes": 2897006918
+    },
+    "EV_BATTERY_PIPELINE_OUTPUT": {
+      "files": 10,
+      "bytes": 1021512073
+    },
+    "Battery dataset opensource code": {
+      "files": 11,
+      "bytes": 898395185
+    },
+    ".": {
+      "files": 6,
+      "bytes": 765531279
+    },
+    "FULL_FORENSIC_AUDIT_EXPORT_SMOKE": {
+      "files": 6,
+      "bytes": 25678554
+    },
+    "private_reports": {
+      "files": 5,
+      "bytes": 774960
+    },
+    "EV_BATTERY_PIPELINE_OUTPUT_REBUILT": {
+      "files": 4,
+      "bytes": 213302
+    },
+    "BatteryAI_Systems_remote_inspect": {
+      "files": 67,
+      "bytes": 146440
+    },
+    "EV_Battery_Feature_Pipeline_Package (1)": {
+      "files": 4,
+      "bytes": 141534
+    },
+    "EV_BATTERY_PIPELINE_REBUILD_V2": {
+      "files": 25,
+      "bytes": 98474
+    },
+    "EV_Battery_Dataset_Auditor_Package": {
+      "files": 3,
+      "bytes": 72590
+    }
+  },
+  "repo_subdirs_indexed": {
+    ".": {
+      "files": 31,
+      "bytes": 4123304075
+    },
+    "outputs": {
+      "files": 1366,
+      "bytes": 3022756482
+    },
+    "work": {
+      "files": 2,
+      "bytes": 1413590961
+    },
+    "phase5": {
+      "files": 4,
+      "bytes": 296577988
+    },
+    "phase1_smoke2": {
+      "files": 11,
+      "bytes": 4103912
+    },
+    "tmp": {
+      "files": 12,
+      "bytes": 2404569
+    },
+    "research": {
+      "files": 46,
+      "bytes": 149088
+    },
+    "logs": {
+      "files": 13,
+      "bytes": 41166
+    },
+    "phase3": {
+      "files": 6,
+      "bytes": 30134
+    },
+    "phase1": {
+      "files": 3,
+      "bytes": 29214
+    },
+    "phase2": {
+      "files": 5,
+      "bytes": 25706
+    },
+    "scripts": {
+      "files": 2,
+      "bytes": 23151
+    },
+    "output": {
+      "files": 1,
+      "bytes": 23099
+    },
+    "phase4": {
+      "files": 4,
+      "bytes": 21411
+    },
+    "phase6": {
+      "files": 4,
+      "bytes": 13845
+    },
+    "FULL_FORENSIC_AUDIT": {
+      "files": 2,
+      "bytes": 9274
+    },
+    "phase7": {
+      "files": 3,
+      "bytes": 3645
+    },
+    "tests": {
+      "files": 3,
+      "bytes": 3421
+    },
+    "reports": {
+      "files": 4,
+      "bytes": 2729
+    },
+    "probes": {
+      "files": 1,
+      "bytes": 47
+    },
+    "phase1_smoke2_work": {
+      "files": 1,
+      "bytes": 0
+    }
+  },
+  "category_counts": {
+    "experimental_output": 778,
+    "model_checkpoint": 297,
+    "derived_dataset_or_manifest": 243,
+    "raw_dataset_archive": 100,
+    "project_source_code": 78,
+    "experimental_output_other": 48,
+    "scratch_or_smoke_artifact": 27,
+    "project_documentation_or_config": 18,
+    "legacy_source_code": 17,
+    "historical_pipeline_output": 15,
+    "execution_log": 13,
+    "reference_opensource_archive": 11,
+    "project_documentation": 10,
+    "legacy_package_asset": 8,
+    "project_report": 7,
+    "historical_audit_export": 6,
+    "private_report": 5,
+    "root_documentation_or_asset": 4,
+    "project_archive": 3,
+    "raw_dataset_documentation": 3,
+    "remote_inspect_snapshot": 1,
+    "project_data_asset": 1,
+    "project_script": 1
+  },
+  "largest_files": [
+    {
+      "path": "MIT Standford/ML_SOC_Estimation_ACS_Energy_Letters-main.zip",
+      "bytes": 2419725355,
+      "category": "raw_dataset_archive",
+      "sha256": "d406467e01f43c3f69e009bc0dd1a9ef6ab9d4bf64ee4c7238a36d2085b3804c"
+    },
+    {
+      "path": "MIT Standford/8jnr5-osfstorage-archive.zip",
+      "bytes": 2153883308,
+      "category": "raw_dataset_archive",
+      "sha256": "5bee4a891990eda07d76be023997042f6f8b31d678477cb9babc5542ddbd2099"
+    },
+    {
+      "path": "EV_ACCELERATOR_PROJECT/MASTER_RESEARCH_DUMP.md",
+      "bytes": 2111978219,
+      "category": "project_documentation_or_config",
+      "sha256": "e6376766a0ed3037c6647a22ffd93e23525f08236c70337d56b121ff97cf37c9"
+    },
+    {
+      "path": "XJTU Dataset/drive-download-20260902T190928Z-1-001.zip",
+      "bytes": 1768122031,
+      "category": "raw_dataset_archive",
+      "sha256": "209903b298153e0f6a18734fd8394d0fa9f81300a3b3fc0099058f4028050dfb"
+    },
+    {
+      "path": "MIT Standford/ju325-osfstorage-archive.zip",
+      "bytes": 1698119378,
+      "category": "raw_dataset_archive",
+      "sha256": "b8932eb1430d0df677583cdb0f17bd94f58c62c4e558e75e637e5a5b3bcfae35"
+    },
+    {
+      "path": "EV_ACCELERATOR_PROJECT/MASTER_RESEARCH_DUMP.zip",
+      "bytes": 1469439592,
+      "category": "project_archive",
+      "sha256": "b4a9ed9944097b93597c342d14e2b5f489d61ec566d8761a98442ae83f5a78a9"
+    },
+    {
+      "path": "EV_ACCELERATOR_PROJECT/work/080e9bc874f10386_2018-02-20_batchdata_updated_struct_errorcorrect.mat",
+      "bytes": 1367343104,
+      "category": "scratch_or_smoke_artifact",
+      "sha256": "ea417c6344f17c2bcb8644225590e56590215aa04a33d717c035e73a1579a7fe"
+    },
+    {
+      "path": "EV_BATTERY_PIPELINE_OUTPUT/preprocessing/calce_cycling_raw_curves.parquet",
+      "bytes": 917910443,
+      "category": "historical_pipeline_output",
+      "sha256": "fd7000389fdfc7684005dd2b77b6814b5adcee3f72cec388b7c693267b4454bc"
+    },
+    {
+      "path": "EV_BATTERY_PIPELINE_OUTPUT.zip",
+      "bytes": 751888016,
+      "category": "historical_pipeline_output",
+      "sha256": "dd0971e2ec51ef551776d4faee421704f582244855efaaaa6f9446d9e6da4419"
+    },
+    {
+      "path": "XJTU Dataset/drive-download-20260902T190928Z-1-002.zip",
+      "bytes": 668663143,
+      "category": "raw_dataset_archive",
+      "sha256": "5cd03d469aa968fa56cf25431f3f951f64ef6adabe3f594ab5a886742f6dacc1"
+    },
+    {
+      "path": "EV_ACCELERATOR_PROJECT/outputs.zip",
+      "bytes": 490808576,
+      "category": "project_archive",
+      "sha256": "d4bc68c3689d11a551d7c61dd8b11e248c267f347b6631cd22d8c5f0d4a25c6c"
+    },
+    {
+      "path": "EV_ACCELERATOR_PROJECT/outputs/phase1/model_ready_all_sources.csv",
+      "bytes": 466684923,
+      "category": "derived_dataset_or_manifest",
+      "sha256": "2dc608de125f8406cc096cc0c70eafbf145fc3027fb135cb5725bee1ad52243e"
+    },
+    {
+      "path": "Battery dataset opensource code/SOHbenchmark-main.zip",
+      "bytes": 437513033,
+      "category": "reference_opensource_archive",
+      "sha256": "bd1a077ec4c65f9a79e6eddd1616a35f7e2db4b2e15d2466fcdbb9064de0f7e4"
+    },
+    {
+      "path": "XJTU Dataset/SOHbenchmark-main.zip",
+      "bytes": 437513033,
+      "category": "raw_dataset_archive",
+      "sha256": "bd1a077ec4c65f9a79e6eddd1616a35f7e2db4b2e15d2466fcdbb9064de0f7e4"
+    },
+    {
+      "path": "University of maryland/CX2_3.zip",
+      "bytes": 425523304,
+      "category": "raw_dataset_archive",
+      "sha256": "1a1d8c2aecba147c398ae9d6e1305a677dadba98b89accb65753ddbdfb51c330"
+    },
+    {
+      "path": "EV_ACCELERATOR_PROJECT/phase5/Document from Arhan Ghosarwade.csv",
+      "bytes": 296558871,
+      "category": "project_data_asset",
+      "sha256": "7471185fc61d9bef2b4fa2974b04a72be0f0287462bf82aeb2c92863ea46ecbe"
+    },
+    {
+      "path": "University of maryland/CS2_3.zip",
+      "bytes": 235649043,
+      "category": "raw_dataset_archive",
+      "sha256": "375f6bb8e6bb8415fb01ea2fb54430f932d13b05fce89721dee77f34999109cd"
+    },
+    {
+      "path": "Battery dataset opensource code/Nasa-Battery-main.zip",
+      "bytes": 215439432,
+      "category": "reference_opensource_archive",
+      "sha256": "712b1adaa170dc7d2749d5ade32b90e2275cb0515d110500609dc26a7997e368"
+    },
+    {
+      "path": "University of maryland/CX2_32.zip",
+      "bytes": 215273515,
+      "category": "raw_dataset_archive",
+      "sha256": "735bd95b914c16705d30575cb4d9458719b5c42c0b0bb96a82e6b0b32ddb5a72"
+    },
+    {
+      "path": "EV_ACCELERATOR_PROJECT/outputs/phase1/model_ready_all_sources.parquet",
+      "bytes": 190457694,
+      "category": "derived_dataset_or_manifest",
+      "sha256": "46a596820a4f1188a72bf3e5a44d6a5af3de31b605c84b47505fb2f502094f75"
+    },
+    {
+      "path": "University of maryland/CS2_5.zip",
+      "bytes": 189240574,
+      "category": "raw_dataset_archive",
+      "sha256": "717a0c76e308dbb8cbffd217be087437d0484b88845b741bd175204cbc70c7f8"
+    },
+    {
+      "path": "University of maryland/CS2_25.zip",
+      "bytes": 180497342,
+      "category": "raw_dataset_archive",
+      "sha256": "6c345636f84b019c9054c85a169187ee81de8eeee00fae19b37ff00f17474965"
+    },
+    {
+      "path": "University of maryland/CS2_9.zip",
+      "bytes": 163176454,
+      "category": "raw_dataset_archive",
+      "sha256": "68367cf84f8486f94d6d2a638b3f421dcce1be7eaaae25464662ad04c49e7914"
+    },
+    {
+      "path": "University of maryland/CS2_6.zip",
+      "bytes": 154484386,
+      "category": "raw_dataset_archive",
+      "sha256": "41e8b0c5dc0509ea9c05a80f51b9949ed9b3bca4bcbeca1cae69d5f9b08760ed"
+    },
+    {
+      "path": "EV_ACCELERATOR_PROJECT/outputs/research/measurement_semantics_v2/events/measurement_events_exploratory.csv",
+      "bytes": 137893555,
+      "category": "experimental_output",
+      "sha256": "b3f84d0481839b987ca0020df40d8518abb4b60630bc52d5a1e0b7107bc1d2dd"
+    },
+    {
+      "path": "EV_ACCELERATOR_PROJECT/outputs/research/measurement_semantics_v2/manifests/cycle_semantics_exploratory.csv",
+      "bytes": 137893555,
+      "category": "experimental_output",
+      "sha256": "b3f84d0481839b987ca0020df40d8518abb4b60630bc52d5a1e0b7107bc1d2dd"
+    },
+    {
+      "path": "University of maryland/SOC_20-80_HalfC.zip",
+      "bytes": 132710443,
+      "category": "raw_dataset_archive",
+      "sha256": "5950b2fa9a037f5b272258e7b51b2848716edf342e5b67f55981e6f325b8363a"
+    },
+    {
+      "path": "University of maryland/CS2_24.zip",
+      "bytes": 127488412,
+      "category": "raw_dataset_archive",
+      "sha256": "8bb7832b52c627247d8a21cc8b9833328eff5897414645a1f5699b1cec50fd9a"
+    },
+    {
+      "path": "EV_ACCELERATOR_PROJECT/outputs/research/measurement_semantics_v2/manifests/unknown_manual_review.csv",
+      "bytes": 122640381,
+      "category": "experimental_output",
+      "sha256": "c3636675a6121d5d8e922236061355555409d059b76a523658059c0dc0375143"
+    },
+    {
+      "path": "EV_ACCELERATOR_PROJECT/outputs/lodo_partial_telemetry/MIT/seed11/predictions.csv",
+      "bytes": 122173430,
+      "category": "experimental_output",
+      "sha256": "a9c58164eee9593ac6c00e9ac49da85171fd5be9cefba80c9d46bce0c9e1637b"
+    }
+  ],
+  "duplicates_count": 38,
+  "duplicates": [
+    {
+      "sha256": "bd1a077ec4c65f9a79e6eddd1616a35f7e2db4b2e15d2466fcdbb9064de0f7e4",
+      "size_bytes": 437513033,
+      "count": 2,
+      "paths": [
+        "Battery dataset opensource code/SOHbenchmark-main.zip",
+        "XJTU Dataset/SOHbenchmark-main.zip"
+      ]
+    },
+    {
+      "sha256": "b3f84d0481839b987ca0020df40d8518abb4b60630bc52d5a1e0b7107bc1d2dd",
+      "size_bytes": 137893555,
+      "count": 2,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/research/measurement_semantics_v2/events/measurement_events_exploratory.csv",
+        "EV_ACCELERATOR_PROJECT/outputs/research/measurement_semantics_v2/manifests/cycle_semantics_exploratory.csv"
+      ]
+    },
+    {
+      "sha256": "6d17c6c1adc3332b1e8ed93ca4dab62027f6c8ed230ab3af656ce83d708205e6",
+      "size_bytes": 31451640,
+      "count": 2,
+      "paths": [
+        "EV_BATTERY_PIPELINE_OUTPUT/features/calce_cycling_features_track_a.csv",
+        "EV_BATTERY_PIPELINE_OUTPUT/features/calce_cycling_model_ready_master.csv"
+      ]
+    },
+    {
+      "sha256": "6d6f47e85ae48ff99b8cac9c7e40080ad4ab3010b567d1342f7db8e8f14d9464",
+      "size_bytes": 20826196,
+      "count": 2,
+      "paths": [
+        "Battery dataset opensource code/XJTU-Battery-Dataset-Papers-Summary-main.zip",
+        "XJTU Dataset/XJTU-Battery-Dataset-Papers-Summary-main.zip"
+      ]
+    },
+    {
+      "sha256": "627b12ef0037a67c9dc69b2d31e990a4ac976472ff0d3a1e5c24860f7ed5c413",
+      "size_bytes": 20595340,
+      "count": 2,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/research/label_audit/per_cycle_label_comparison.csv",
+        "EV_ACCELERATOR_PROJECT/outputs/research/label_audit_smoke/per_cycle_label_comparison.csv"
+      ]
+    },
+    {
+      "sha256": "c4c91987442af5cd4058cf8d637e40e34ce214b8c843aa6ca33e9d6ee98f2778",
+      "size_bytes": 13350610,
+      "count": 2,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/research/measurement_semantics_v2/events/measurement_events_exploratory.parquet",
+        "EV_ACCELERATOR_PROJECT/outputs/research/measurement_semantics_v2/manifests/cycle_semantics_exploratory.parquet"
+      ]
+    },
+    {
+      "sha256": "b1e3e8988970df9a80453e170770732518cabb73b4d6bef6689472574e4ccd9d",
+      "size_bytes": 3604342,
+      "count": 2,
+      "paths": [
+        "University of maryland/SP3_Initial capacity_10_16_2015 (1).zip",
+        "University of maryland/SP3_Initial capacity_10_16_2015.zip"
+      ]
+    },
+    {
+      "sha256": "f8ba5d743d5a5c2e4da73664490b76744b6a89e4a2e7332fc1a6dd7cd06e311b",
+      "size_bytes": 3370015,
+      "count": 2,
+      "paths": [
+        "University of maryland/SP1_Initial capacity_10_16_2015 (1).zip",
+        "University of maryland/SP1_Initial capacity_10_16_2015.zip"
+      ]
+    },
+    {
+      "sha256": "bf2713666a1d6477235b241b21434c7732d1e0fb9d0b87e31c24764b287633c2",
+      "size_bytes": 1882515,
+      "count": 2,
+      "paths": [
+        "Battery dataset opensource code/Battery-dataset-preprocessing-code-library-main.zip",
+        "XJTU Dataset/Battery-dataset-preprocessing-code-library-main.zip"
+      ]
+    },
+    {
+      "sha256": "1fa0074f2b6ac52cfca32b175b6beccc0a04f7f8c7cde23f5b220c85f5d8133b",
+      "size_bytes": 1509786,
+      "count": 2,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/research/feature_baselines/lodo_CALCE_native_masks/ridge_test_predictions.csv",
+        "EV_ACCELERATOR_PROJECT/outputs/research/feature_baselines_smoke/lodo_CALCE_native_masks/ridge_test_predictions.csv"
+      ]
+    },
+    {
+      "sha256": "850fd21f999c136a7acc1344b6fdf1eec27eda2227773ee97448ba3c5c1966a5",
+      "size_bytes": 1499132,
+      "count": 2,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/research/feature_baselines/lodo_CALCE_native_masks/pcr_test_predictions.csv",
+        "EV_ACCELERATOR_PROJECT/outputs/research/feature_baselines_smoke/lodo_CALCE_native_masks/pcr_test_predictions.csv"
+      ]
+    },
+    {
+      "sha256": "f82cd78a6803c863e86c0b24a5c15c1b232c5e37978a8830fbc9566bf4b5d7f4",
+      "size_bytes": 319929,
+      "count": 2,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/phase1/inventory.csv",
+        "EV_ACCELERATOR_PROJECT/phase1_smoke2/inventory.csv"
+      ]
+    },
+    {
+      "sha256": "a053528c630209a660fc2c1fd892446b960383aa95c694390e024d53d1296e74",
+      "size_bytes": 137945,
+      "count": 2,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/research/measurement_semantics_v2/manifests/identity_review_decisions.csv",
+        "EV_ACCELERATOR_PROJECT/outputs/research/measurement_semantics_v2/manifests/identity_review_template.csv"
+      ]
+    },
+    {
+      "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "size_bytes": 11558,
+      "count": 2,
+      "paths": [
+        "BatteryAI_Systems_remote_inspect/LICENSE",
+        "EV_ACCELERATOR_PROJECT/LICENSE"
+      ]
+    },
+    {
+      "sha256": "e3ff1bd369149c44480f035563479ad42acc3c08c008e65c7c3876298e2c4b56",
+      "size_bytes": 1877,
+      "count": 5,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_CALCE/domain_mtl/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_CALCE/gru/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_CALCE/hierarchical/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_CALCE/pcr/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_CALCE/ridge/preprocessor.pkl"
+      ]
+    },
+    {
+      "sha256": "f5db0bc2a950a2af2ad7667d19c74ea28e97ee0d233bb6aacf8e284348555d0b",
+      "size_bytes": 1877,
+      "count": 5,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_MIT/domain_mtl/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_MIT/gru/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_MIT/hierarchical/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_MIT/pcr/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_MIT/ridge/preprocessor.pkl"
+      ]
+    },
+    {
+      "sha256": "5baea5e8cbe9b53e72797f8dae576a0ff8eff3ca962541fea0c25ec6fc2f2a6a",
+      "size_bytes": 1877,
+      "count": 5,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/mixed/domain_mtl/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/mixed/gru/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/mixed/hierarchical/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/mixed/pcr/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/mixed/ridge/preprocessor.pkl"
+      ]
+    },
+    {
+      "sha256": "aab9452d68e3fc6472305678344da0ad147aae6dde4eaaa33952a3c3831742f3",
+      "size_bytes": 1247,
+      "count": 6,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/phase3/foundation_mixed_lstm/feature_contract.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase3_research/foundation_mixed_lstm_native_seed11_masks/feature_contract.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase3_research/foundation_mixed_lstm_native_seed22_masks/feature_contract.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase3_research/foundation_mixed_lstm_native_seed33_masks/feature_contract.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase3_research/foundation_mixed_lstm_native_seed44_masks/feature_contract.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase3_research/foundation_mixed_lstm_native_seed55_masks/feature_contract.json"
+      ]
+    },
+    {
+      "sha256": "570c6aa7a9353d0207e59c86ed903fbf821800ad289439e7cd1631bcf3f70401",
+      "size_bytes": 1181,
+      "count": 6,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/phase3/foundation_mixed_lstm/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase3_research/foundation_mixed_lstm_native_seed11_masks/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase3_research/foundation_mixed_lstm_native_seed22_masks/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase3_research/foundation_mixed_lstm_native_seed33_masks/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase3_research/foundation_mixed_lstm_native_seed44_masks/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase3_research/foundation_mixed_lstm_native_seed55_masks/preprocessor.pkl"
+      ]
+    },
+    {
+      "sha256": "e1ff0016da4b850781849c3b9006afca39bbb670824a5edbd089cf279a1f86e8",
+      "size_bytes": 5784,
+      "count": 2,
+      "paths": [
+        "EV_Battery_Feature_Pipeline_Package/README.md",
+        "EV_Battery_Feature_Pipeline_Package (1)/README.md"
+      ]
+    },
+    {
+      "sha256": "2ab887be99e86eca248dd08efc3903978b680fe63bf4fa78e45aaf99c993240a",
+      "size_bytes": 1877,
+      "count": 4,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_XJTU/gru/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_XJTU/hierarchical/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_XJTU/pcr/preprocessor.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_XJTU/ridge/preprocessor.pkl"
+      ]
+    },
+    {
+      "sha256": "20ddbeef9ef67934ebcf08495f2c7767ea2bfc55949d9c3ca9700e3cd7d33406",
+      "size_bytes": 1064,
+      "count": 5,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_CALCE/domain_mtl/preprocessor.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_CALCE/gru/preprocessor.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_CALCE/hierarchical/preprocessor.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_CALCE/pcr/preprocessor.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_CALCE/ridge/preprocessor.json"
+      ]
+    },
+    {
+      "sha256": "ffba3adc3fb0564fa841c99da782162f5464f374f2ef6326829a7e5801d93492",
+      "size_bytes": 1063,
+      "count": 5,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_XJTU/domain_mtl/preprocessor.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_XJTU/gru/preprocessor.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_XJTU/hierarchical/preprocessor.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_XJTU/pcr/preprocessor.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_XJTU/ridge/preprocessor.json"
+      ]
+    },
+    {
+      "sha256": "bd09cdba5c7e65ed66a4deae00f8eb6a644b4becd56e417e6931581c87ecde27",
+      "size_bytes": 1062,
+      "count": 5,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_MIT/domain_mtl/preprocessor.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_MIT/gru/preprocessor.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_MIT/hierarchical/preprocessor.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_MIT/pcr/preprocessor.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/lodo_MIT/ridge/preprocessor.json"
+      ]
+    },
+    {
+      "sha256": "700616ab760ee741ae916211f3874fc5681dfa9c802437e96603915347d6d5f4",
+      "size_bytes": 1046,
+      "count": 5,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/mixed/domain_mtl/preprocessor.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/mixed/gru/preprocessor.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/mixed/hierarchical/preprocessor.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/mixed/pcr/preprocessor.json",
+        "EV_ACCELERATOR_PROJECT/outputs/phase2/mixed/ridge/preprocessor.json"
+      ]
+    },
+    {
+      "sha256": "90b7a610846ec25afd5146c958aa26a6fe422965782cfeceedc9780d0d41c01a",
+      "size_bytes": 3093,
+      "count": 2,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/phase5_research/seed11/benchmark.csv",
+        "EV_ACCELERATOR_PROJECT/outputs/phase5_research/seed11/comparison.csv"
+      ]
+    },
+    {
+      "sha256": "56199fbca211a248ec609d99f1298c6f40e23e7f8cb6ea8aede6767cee9771f8",
+      "size_bytes": 3017,
+      "count": 2,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/phase5/benchmark.csv",
+        "EV_ACCELERATOR_PROJECT/outputs/phase5/comparison.csv"
+      ]
+    },
+    {
+      "sha256": "7c3456e7c27dd464ec8f00e90fd432075a6dc91efbf09f9f92c873352d83d67b",
+      "size_bytes": 514,
+      "count": 6,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/phase4_research/seed11/ood_reference.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase4_research/seed22/ood_reference.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase4_research/seed33/ood_reference.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase4_research/seed44/ood_reference.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/phase4_research/seed55/ood_reference.pkl",
+        "EV_ACCELERATOR_PROJECT/outputs/research/phase4_smoke/seed11/ood_reference.pkl"
+      ]
+    },
+    {
+      "sha256": "24e033b935fe3c640e4eda0f8cc9a252f6fef3414f4db5c19b673c4a9994bccc",
+      "size_bytes": 434,
+      "count": 6,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/phase4_research/seed11/PHASE4_MODEL_CARD.md",
+        "EV_ACCELERATOR_PROJECT/outputs/phase4_research/seed22/PHASE4_MODEL_CARD.md",
+        "EV_ACCELERATOR_PROJECT/outputs/phase4_research/seed33/PHASE4_MODEL_CARD.md",
+        "EV_ACCELERATOR_PROJECT/outputs/phase4_research/seed44/PHASE4_MODEL_CARD.md",
+        "EV_ACCELERATOR_PROJECT/outputs/phase4_research/seed55/PHASE4_MODEL_CARD.md",
+        "EV_ACCELERATOR_PROJECT/outputs/research/phase4_smoke/seed11/PHASE4_MODEL_CARD.md"
+      ]
+    },
+    {
+      "sha256": "efadd3f0b5caa746beec25af245abeb484ab89d448399563e7ba48f726ad0dcb",
+      "size_bytes": 356,
+      "count": 6,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/phase3/foundation_mixed_lstm/MODEL_CARD.md",
+        "EV_ACCELERATOR_PROJECT/outputs/phase3_research/foundation_mixed_lstm_native_seed11_masks/MODEL_CARD.md",
+        "EV_ACCELERATOR_PROJECT/outputs/phase3_research/foundation_mixed_lstm_native_seed22_masks/MODEL_CARD.md",
+        "EV_ACCELERATOR_PROJECT/outputs/phase3_research/foundation_mixed_lstm_native_seed33_masks/MODEL_CARD.md",
+        "EV_ACCELERATOR_PROJECT/outputs/phase3_research/foundation_mixed_lstm_native_seed44_masks/MODEL_CARD.md",
+        "EV_ACCELERATOR_PROJECT/outputs/phase3_research/foundation_mixed_lstm_native_seed55_masks/MODEL_CARD.md"
+      ]
+    },
+    {
+      "sha256": "3f88d2e8266ad7891982ac1645625e7d20db0333410f3a123fab3e97d70861c9",
+      "size_bytes": 1609,
+      "count": 2,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/research/label_audit/label_audit.json",
+        "EV_ACCELERATOR_PROJECT/outputs/research/label_audit_smoke/label_audit.json"
+      ]
+    },
+    {
+      "sha256": "0970dfcdbf5680dd441db998d883f0d28d827472d20af7a0516c0c362a37d742",
+      "size_bytes": 872,
+      "count": 2,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/research/feature_baselines/lodo_CALCE_native_masks/validation_grid.csv",
+        "EV_ACCELERATOR_PROJECT/outputs/research/feature_baselines_smoke/lodo_CALCE_native_masks/validation_grid.csv"
+      ]
+    },
+    {
+      "sha256": "061d6b5bff0c5ccbc471911c1c359e54a8ebbd90b994938924227d1f0f698f1a",
+      "size_bytes": 535,
+      "count": 2,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/research/label_audit/source_label_summary.csv",
+        "EV_ACCELERATOR_PROJECT/outputs/research/label_audit_smoke/source_label_summary.csv"
+      ]
+    },
+    {
+      "sha256": "39096892c143b63b2ee2b80e6ce341cba492a7928b34edc8ba2206e2a5f45685",
+      "size_bytes": 241,
+      "count": 2,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/research/label_audit/README.md",
+        "EV_ACCELERATOR_PROJECT/outputs/research/label_audit_smoke/README.md"
+      ]
+    },
+    {
+      "sha256": "e6715a05275e1b88dc3bc2779bbbb1becdf032e85b8e732be277be416a35db55",
+      "size_bytes": 147,
+      "count": 2,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/research/label_audit/label_basis_counts.csv",
+        "EV_ACCELERATOR_PROJECT/outputs/research/label_audit_smoke/label_basis_counts.csv"
+      ]
+    },
+    {
+      "sha256": "b01b0d94baaad0dad52c573590a6074b63bc6e633145e306137285472c3f3312",
+      "size_bytes": 69,
+      "count": 3,
+      "paths": [
+        "EV_BATTERY_PIPELINE_OUTPUT_REBUILT/20260909_003556/RUN_INFO.txt",
+        "EV_BATTERY_PIPELINE_OUTPUT_REBUILT/20260909_005414/RUN_INFO.txt",
+        "EV_BATTERY_PIPELINE_OUTPUT_REBUILT/20260909_181738/RUN_INFO.txt"
+      ]
+    },
+    {
+      "sha256": "72b30c78b85c73cf601a7a4746d498ded8a9805084ccc6e3b6b288acc84a29aa",
+      "size_bytes": 85,
+      "count": 2,
+      "paths": [
+        "EV_Battery_Feature_Pipeline_Package/requirements.txt",
+        "EV_Battery_Feature_Pipeline_Package (1)/requirements.txt"
+      ]
+    },
+    {
+      "sha256": "e56f469eaea670558207a817e73d1075b95bec6c7c7b6515e2926a9d3b86cc81",
+      "size_bytes": 68,
+      "count": 2,
+      "paths": [
+        "EV_ACCELERATOR_PROJECT/outputs/research/publication/final/table_09_selective_prediction.csv",
+        "EV_ACCELERATOR_PROJECT/outputs/research/publication/final/table_15_selective_prediction.csv"
+      ]
+    }
+  ],
+  "empty_files": [
+    "EV_ACCELERATOR_PROJECT/phase1_smoke2_work/powershell_can_write.tmp"
+  ],
+  "broken_symlinks": [],
+  "lfs_pointers_only": [],
+  "lfs_materialized": [
+    "EV_ACCELERATOR_PROJECT/outputs/lodo_partial_telemetry/MIT/seed11/predictions.csv",
+    "EV_ACCELERATOR_PROJECT/outputs/lodo_partial_telemetry/MIT/seed22/predictions.csv",
+    "EV_ACCELERATOR_PROJECT/outputs/lodo_partial_telemetry/MIT/seed33/predictions.csv",
+    "EV_ACCELERATOR_PROJECT/outputs/lodo_partial_telemetry/MIT/seed44/predictions.csv",
+    "EV_ACCELERATOR_PROJECT/outputs/lodo_partial_telemetry/MIT/seed55/predictions.csv",
+    "EV_ACCELERATOR_PROJECT/outputs/phase1/model_ready_all_sources.csv",
+    "EV_ACCELERATOR_PROJECT/outputs/phase1/model_ready_all_sources.parquet",
+    "EV_ACCELERATOR_PROJECT/phase5/Document from Arhan Ghosarwade.csv"
+  ],
+  "archive_summaries": {
+    "EV_BATTERY_PIPELINE_OUTPUT.zip": {
+      "readable": true,
+      "member_count": 10,
+      "total_uncompressed_bytes": 1021512073,
+      "top_extensions": {
+        ".csv": 8,
+        ".json": 1,
+        ".parquet": 1
+      },
+      "sample_members": [
+        "EV_BATTERY_PIPELINE_OUTPUT/audit/pipeline_run.json",
+        "EV_BATTERY_PIPELINE_OUTPUT/features/calce_cycling_features_track_a.csv",
+        "EV_BATTERY_PIPELINE_OUTPUT/features/calce_cycling_labels.csv",
+        "EV_BATTERY_PIPELINE_OUTPUT/features/calce_cycling_model_ready_master.csv",
+        "EV_BATTERY_PIPELINE_OUTPUT/features/calce_cycling_split_assignment.csv",
+        "EV_BATTERY_PIPELINE_OUTPUT/features/unified_all_sources.csv",
+        "EV_BATTERY_PIPELINE_OUTPUT/preprocessing/calce_cycling_cell_metadata.csv",
+        "EV_BATTERY_PIPELINE_OUTPUT/preprocessing/calce_cycling_cycle_summary.csv",
+        "EV_BATTERY_PIPELINE_OUTPUT/preprocessing/calce_cycling_probe_log.csv",
+        "EV_BATTERY_PIPELINE_OUTPUT/preprocessing/calce_cycling_raw_curves.parquet"
+      ]
+    },
+    "Battery dataset opensource code/Battery-Data-Analysis-main.zip": {
+      "readable": true,
+      "member_count": 11,
+      "total_uncompressed_bytes": 11254980,
+      "top_extensions": {
+        ".png": 5,
+        "<no_ext>": 2,
+        ".md": 1,
+        ".csv": 1,
+        ".jpg": 1,
+        ".ipynb": 1
+      },
+      "sample_members": [
+        "Battery-Data-Analysis-main/.gitignore",
+        "Battery-Data-Analysis-main/LICENSE",
+        "Battery-Data-Analysis-main/README.md",
+        "Battery-Data-Analysis-main/data/EIL-MJ1-015.csv",
+        "Battery-Data-Analysis-main/images/Capacity_Fade_Summary.png",
+        "Battery-Data-Analysis-main/images/Cell potential_vs_dQdV for selected discharge cycles.png",
+        "Battery-Data-Analysis-main/images/Cell potential_vs_discharge capacity.png",
+        "Battery-Data-Analysis-main/images/SOC_Discharge.png",
+        "Battery-Data-Analysis-main/images/SOC_Formula_1.JPG",
+        "Battery-Data-Analysis-main/images/Temperature_vs_Cycle.png"
+      ]
+    },
+    "Battery dataset opensource code/Battery-dataset-preprocessing-code-library-main.zip": {
+      "readable": true,
+      "member_count": 11,
+      "total_uncompressed_bytes": 2511860,
+      "top_extensions": {
+        ".py": 6,
+        ".ipynb": 3,
+        ".md": 1,
+        ".png": 1
+      },
+      "sample_members": [
+        "Battery-dataset-preprocessing-code-library-main/CALCEBatteryClass.py",
+        "Battery-dataset-preprocessing-code-library-main/CALCE_CS2.ipynb",
+        "Battery-dataset-preprocessing-code-library-main/HUSTBatteryClass.py",
+        "Battery-dataset-preprocessing-code-library-main/MITBatteryClass.py",
+        "Battery-dataset-preprocessing-code-library-main/OxfordBatteryClass.ipynb",
+        "Battery-dataset-preprocessing-code-library-main/README.md",
+        "Battery-dataset-preprocessing-code-library-main/RWTHBatteryClass.py",
+        "Battery-dataset-preprocessing-code-library-main/TongJiBatteryClass.py",
+        "Battery-dataset-preprocessing-code-library-main/XJTUBatteryClass.py",
+        "Battery-dataset-preprocessing-code-library-main/XJTU\u6570\u636e\u96c6\u5206\u6790.ipynb"
+      ]
+    },
+    "Battery dataset opensource code/battery-degradation-trajectory-prediction-master.zip": {
+      "readable": true,
+      "member_count": 11989,
+      "total_uncompressed_bytes": 70469942,
+      "top_extensions": {
+        ".mat": 11935,
+        ".m": 37,
+        ".md": 6,
+        ".p": 6,
+        ".py": 4,
+        "<no_ext>": 1
+      },
+      "sample_members": [
+        "battery-degradation-trajectory-prediction-master/Modeling Codes/.gitkeep",
+        "battery-degradation-trajectory-prediction-master/Modeling Codes/MTL.py",
+        "battery-degradation-trajectory-prediction-master/Modeling Codes/README.md",
+        "battery-degradation-trajectory-prediction-master/Modeling Codes/STL_Cap.py",
+        "battery-degradation-trajectory-prediction-master/Modeling Codes/STL_IR.py",
+        "battery-degradation-trajectory-prediction-master/Modeling Codes/teCap.p",
+        "battery-degradation-trajectory-prediction-master/Modeling Codes/teIR.p",
+        "battery-degradation-trajectory-prediction-master/Modeling Codes/trCap.p",
+        "battery-degradation-trajectory-prediction-master/Modeling Codes/trIR.p",
+        "battery-degradation-trajectory-prediction-master/Modeling Codes/vaCap.p"
+      ]
+    },
+    "Battery dataset opensource code/batteryarchive-main.zip": {
+      "readable": true,
+      "member_count": 5,
+      "total_uncompressed_bytes": 57403,
+      "top_extensions": {
+        "<no_ext>": 2,
+        ".md": 1,
+        ".py": 1,
+        ".csv": 1
+      },
+      "sample_members": [
+        "batteryarchive-main/.gitignore",
+        "batteryarchive-main/LICENSE",
+        "batteryarchive-main/README.md",
+        "batteryarchive-main/data_transfer.py",
+        "batteryarchive-main/metadata.csv"
+      ]
+    },
+    "Battery dataset opensource code/BatteryLife-main.zip": {
+      "readable": true,
+      "member_count": 164,
+      "total_uncompressed_bytes": 53685172,
+      "top_extensions": {
+        ".py": 86,
+        ".sh": 16,
+        ".md": 15,
+        ".ipynb": 12,
+        ".json": 11,
+        ".jpg": 9,
+        ".pdf": 6,
+        ".txt": 4,
+        "<no_ext>": 2,
+        ".png": 2
+      },
+      "sample_members": [
+        "BatteryLife-main/.gitignore",
+        "BatteryLife-main/LICENSE",
+        "BatteryLife-main/README.md",
+        "BatteryLife-main/aging_conditions.py",
+        "BatteryLife-main/assets/Data_download.md",
+        "BatteryLife-main/assets/Data_structure_description.md",
+        "BatteryLife-main/assets/Further_details_of_data_statistics.md",
+        "BatteryLife-main/assets/Further_details_of_processed_charge_and_discharge_capacity_data.md",
+        "BatteryLife-main/assets/Model_training.md",
+        "BatteryLife-main/assets/Preprocess.md"
+      ]
+    },
+    "Battery dataset opensource code/BatteryML-main.zip": {
+      "readable": true,
+      "member_count": 205,
+      "total_uncompressed_bytes": 1905398,
+      "top_extensions": {
+        ".yaml": 117,
+        ".py": 73,
+        ".md": 4,
+        "<no_ext>": 3,
+        ".ipynb": 3,
+        ".png": 3,
+        ".txt": 1,
+        ".sh": 1
+      },
+      "sample_members": [
+        "BatteryML-main/.flake8",
+        "BatteryML-main/.gitignore",
+        "BatteryML-main/CODE_OF_CONDUCT.md",
+        "BatteryML-main/LICENSE",
+        "BatteryML-main/README.md",
+        "BatteryML-main/SECURITY.md",
+        "BatteryML-main/baseline.ipynb",
+        "BatteryML-main/batteryml/__init__.py",
+        "BatteryML-main/batteryml/builders.py",
+        "BatteryML-main/batteryml/data/__init__.py"
+      ]
+    },
+    "Battery dataset opensource code/Nasa-Battery-main.zip": {
+      "readable": true,
+      "member_count": 93,
+      "total_uncompressed_bytes": 217875028,
+      "top_extensions": {
+        ".mat": 34,
+        ".png": 22,
+        ".csv": 11,
+        ".h5": 10,
+        ".py": 6,
+        ".ipynb": 5,
+        "<no_ext>": 2,
+        ".md": 1,
+        ".pkl": 1,
+        ".yml": 1
+      },
+      "sample_members": [
+        "Nasa-Battery-main/.gitignore",
+        "Nasa-Battery-main/Data/B0005.mat",
+        "Nasa-Battery-main/Data/B0006.mat",
+        "Nasa-Battery-main/Data/B0007.mat",
+        "Nasa-Battery-main/Data/B0018.mat",
+        "Nasa-Battery-main/Data/B0025.mat",
+        "Nasa-Battery-main/Data/B0026.mat",
+        "Nasa-Battery-main/Data/B0027.mat",
+        "Nasa-Battery-main/Data/B0028.mat",
+        "Nasa-Battery-main/Data/B0029.mat"
+      ]
+    },
+    "Battery dataset opensource code/Oxford-Lithium-Ion-Battery-SOC-prediction-AI-main.zip": {
+      "readable": true,
+      "member_count": 6,
+      "total_uncompressed_bytes": 1139415,
+      "top_extensions": {
+        ".png": 4,
+        ".ipynb": 1,
+        ".md": 1
+      },
+      "sample_members": [
+        "Oxford-Lithium-Ion-Battery-SOC-prediction-AI-main/Oxford_battery_analysis.ipynb",
+        "Oxford-Lithium-Ion-Battery-SOC-prediction-AI-main/README.md",
+        "Oxford-Lithium-Ion-Battery-SOC-prediction-AI-main/images/image1.png",
+        "Oxford-Lithium-Ion-Battery-SOC-prediction-AI-main/images/image2.png",
+        "Oxford-Lithium-Ion-Battery-SOC-prediction-AI-main/images/image3.png",
+        "Oxford-Lithium-Ion-Battery-SOC-prediction-AI-main/images/predictionimage.png"
+      ]
+    },
+    "Battery dataset opensource code/PINN4SOH-main.zip": {
+      "readable": true,
+      "member_count": 498,
+      "total_uncompressed_bytes": 168045377,
+      "top_extensions": {
+        ".csv": 387,
+        ".xlsx": 48,
+        ".py": 28,
+        ".pth": 11,
+        ".npz": 8,
+        ".pyc": 7,
+        ".zip": 6,
+        ".png": 2,
+        ".md": 1
+      },
+      "sample_members": [
+        "PINN4SOH-main/6 batches.png",
+        "PINN4SOH-main/Model/Compare_Models.py",
+        "PINN4SOH-main/Model/Model.py",
+        "PINN4SOH-main/Model/__init__.py",
+        "PINN4SOH-main/Model/__pycache__/Compare_Models.cpython-37.pyc",
+        "PINN4SOH-main/Model/__pycache__/Model.cpython-37.pyc",
+        "PINN4SOH-main/Model/__pycache__/__init__.cpython-37.pyc",
+        "PINN4SOH-main/README.md",
+        "PINN4SOH-main/count parameters.py",
+        "PINN4SOH-main/data analysis/__init__.py"
+      ]
+    },
+    "Battery dataset opensource code/SOHbenchmark-main.zip": {
+      "readable": true,
+      "member_count": 77,
+      "total_uncompressed_bytes": 437580999,
+      "top_extensions": {
+        ".mat": 30,
+        ".xlsx": 15,
+        ".pyc": 15,
+        ".py": 14,
+        ".md": 1,
+        ".pdf": 1,
+        ".png": 1
+      },
+      "sample_members": [
+        "SOHbenchmark-main/README.md",
+        "SOHbenchmark-main/SOHbenchmark - Appendix.pdf",
+        "SOHbenchmark-main/data/MIT/charge/min_batch-3.6-6-5.6-4.755.mat",
+        "SOHbenchmark-main/data/MIT/charge/min_batch-4.4-5.6-5.2-4.252.mat",
+        "SOHbenchmark-main/data/MIT/charge/min_batch-4.8-5.2-5.2-4.16.mat",
+        "SOHbenchmark-main/data/MIT/charge/min_batch-5.2-5.2-4.8-4.16.mat",
+        "SOHbenchmark-main/data/MIT/charge/min_batch-6-5.6-4.4-3.834.mat",
+        "SOHbenchmark-main/data/MIT/charge/min_batch-7-4.8-4.8-3.652.mat",
+        "SOHbenchmark-main/data/MIT/charge/min_batch-8-4.4-4.4-3.94.mat",
+        "SOHbenchmark-main/data/MIT/charge/min_batch-8-6-4.8-3.mat"
+      ]
+    },
+    "Battery dataset opensource code/XJTU-Battery-Dataset-Papers-Summary-main.zip": {
+      "readable": true,
+      "member_count": 82,
+      "total_uncompressed_bytes": 22078580,
+      "top_extensions": {
+        ".png": 69,
+        ".xml": 6,
+        ".jpg": 3,
+        ".md": 2,
+        "<no_ext>": 1,
+        ".iml": 1
+      },
+      "sample_members": [
+        "XJTU-Battery-Dataset-Papers-Summary-main/.idea/.gitignore",
+        "XJTU-Battery-Dataset-Papers-Summary-main/.idea/XJTU-Battery-Dataset-Papers-Summary.iml",
+        "XJTU-Battery-Dataset-Papers-Summary-main/.idea/deployment.xml",
+        "XJTU-Battery-Dataset-Papers-Summary-main/.idea/inspectionProfiles/Project_Default.xml",
+        "XJTU-Battery-Dataset-Papers-Summary-main/.idea/inspectionProfiles/profiles_settings.xml",
+        "XJTU-Battery-Dataset-Papers-Summary-main/.idea/misc.xml",
+        "XJTU-Battery-Dataset-Papers-Summary-main/.idea/modules.xml",
+        "XJTU-Battery-Dataset-Papers-Summary-main/.idea/vcs.xml",
+        "XJTU-Battery-Dataset-Papers-Summary-main/Figures/Bi2026a-1.png",
+        "XJTU-Battery-Dataset-Papers-Summary-main/Figures/Bi2026a-2.png"
+      ]
+    },
+    "EV_ACCELERATOR_PROJECT/code.zip": {
+      "readable": true,
+      "member_count": 70,
+      "total_uncompressed_bytes": 301041069,
+      "top_extensions": {
+        ".py": 31,
+        ".pyc": 18,
+        ".md": 8,
+        ".csv": 6,
+        ".parquet": 4,
+        ".json": 2,
+        ".tmp": 1
+      },
+      "sample_members": [
+        "code/create_phase5_7_report.py",
+        "code/phase1/pipeline.py",
+        "code/phase1/README.md",
+        "code/phase1/__init__.py",
+        "code/phase1/__pycache__/pipeline.cpython-314.pyc",
+        "code/phase1/__pycache__/__init__.cpython-314.pyc",
+        "code/phase1_smoke2/cell_metadata.csv",
+        "code/phase1_smoke2/feature_dictionary.csv",
+        "code/phase1_smoke2/inventory.csv",
+        "code/phase1_smoke2/model_ready_all_sources.csv"
+      ]
+    },
+    "EV_ACCELERATOR_PROJECT/MASTER_RESEARCH_DUMP.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 2111978219,
+      "top_extensions": {
+        ".md": 1
+      },
+      "sample_members": [
+        "MASTER_RESEARCH_DUMP.md"
+      ]
+    },
+    "EV_ACCELERATOR_PROJECT/outputs.zip": {
+      "readable": true,
+      "member_count": 243,
+      "total_uncompressed_bytes": 879265478,
+      "top_extensions": {
+        ".parquet": 236,
+        ".csv": 5,
+        ".json": 2
+      },
+      "sample_members": [
+        "outputs/phase1/cell_metadata.csv",
+        "outputs/phase1/feature_dictionary.csv",
+        "outputs/phase1/inventory.csv",
+        "outputs/phase1/model_ready_all_sources.csv",
+        "outputs/phase1/model_ready_all_sources.parquet",
+        "outputs/phase1/parts/CALCE/A123_DST-US06-FUDS-0.parquet",
+        "outputs/phase1/parts/CALCE/A123_DST-US06-FUDS-10.parquet",
+        "outputs/phase1/parts/CALCE/A123_DST-US06-FUDS-20.parquet",
+        "outputs/phase1/parts/CALCE/A123_DST-US06-FUDS-25.parquet",
+        "outputs/phase1/parts/CALCE/A123_DST-US06-FUDS-30.parquet"
+      ]
+    },
+    "MIT Standford/8jnr5-osfstorage-archive.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 2153883052,
+      "top_extensions": {
+        ".zip": 1
+      },
+      "sample_members": [
+        "SL_Dataset_SECL_INR21700-M50T.zip"
+      ]
+    },
+    "MIT Standford/COBRAPRO-main.zip": {
+      "readable": true,
+      "member_count": 96,
+      "total_uncompressed_bytes": 7020505,
+      "top_extensions": {
+        ".m": 54,
+        ".mat": 13,
+        "<no_ext>": 6,
+        ".png": 6,
+        ".yml": 2,
+        ".md": 2,
+        ".rst": 2,
+        ".py": 2,
+        ".pdf": 2,
+        ".yaml": 1
+      },
+      "sample_members": [
+        "COBRAPRO-main/.DS_Store",
+        "COBRAPRO-main/.all-contributorsrc",
+        "COBRAPRO-main/.github/workflows/documentation.yml",
+        "COBRAPRO-main/.github/workflows/draft_pdf.yml",
+        "COBRAPRO-main/.gitignore",
+        "COBRAPRO-main/.readthedocs.yaml",
+        "COBRAPRO-main/DFN_model/DAE/alg_res.m",
+        "COBRAPRO-main/DFN_model/DAE/defineVariableIndex.m",
+        "COBRAPRO-main/DFN_model/DAE/diff_res.m",
+        "COBRAPRO-main/DFN_model/DAE/getCurrentDensity.m"
+      ]
+    },
+    "MIT Standford/ju325-osfstorage-archive.zip": {
+      "readable": true,
+      "member_count": 493,
+      "total_uncompressed_bytes": 4946077356,
+      "top_extensions": {
+        ".json": 491,
+        ".zip": 2
+      },
+      "sample_members": [
+        "joule_declass_sum.zip",
+        "joule_declass_raw.zip",
+        "joule_declass_sum/C00003_sum.json",
+        "joule_declass_sum/C00001_sum.json",
+        "joule_declass_sum/C00004_sum.json",
+        "joule_declass_sum/C00002_sum.json",
+        "joule_declass_sum/C00009_sum.json",
+        "joule_declass_sum/C00007_sum.json",
+        "joule_declass_sum/C00008_sum.json",
+        "joule_declass_sum/C00005_sum.json"
+      ]
+    },
+    "MIT Standford/ML_SOC_Estimation_ACS_Energy_Letters-main.zip": {
+      "readable": true,
+      "member_count": 119,
+      "total_uncompressed_bytes": 2451995709,
+      "top_extensions": {
+        ".xlsx": 116,
+        "<no_ext>": 1,
+        ".md": 1,
+        ".tif": 1
+      },
+      "sample_members": [
+        "ML_SOC_Estimation_ACS_Energy_Letters-main/LICENSE",
+        "ML_SOC_Estimation_ACS_Energy_Letters-main/README.md",
+        "ML_SOC_Estimation_ACS_Energy_Letters-main/Raw_data/1_Capacity_test/20231012_YX01_Captest_25Deg_Channel_1.xlsx",
+        "ML_SOC_Estimation_ACS_Energy_Letters-main/Raw_data/1_Capacity_test/20231012_YX02_Captest_25Deg_Channel_2.xlsx",
+        "ML_SOC_Estimation_ACS_Energy_Letters-main/Raw_data/1_Capacity_test/20231012_YX03_Captest_25Deg_Channel_3.xlsx",
+        "ML_SOC_Estimation_ACS_Energy_Letters-main/Raw_data/1_Capacity_test/20231012_YX04_Captest_25Deg_Channel_4.xlsx",
+        "ML_SOC_Estimation_ACS_Energy_Letters-main/Raw_data/1_Capacity_test/20231012_YX05_Captest_25Deg_Channel_5.xlsx",
+        "ML_SOC_Estimation_ACS_Energy_Letters-main/Raw_data/1_Capacity_test/20231012_YX06_Captest_25Deg_Channel_6.xlsx",
+        "ML_SOC_Estimation_ACS_Energy_Letters-main/Raw_data/1_Capacity_test/20231012_YX07_Captest_25Deg_Channel_1.xlsx",
+        "ML_SOC_Estimation_ACS_Energy_Letters-main/Raw_data/1_Capacity_test/20231012_YX08_Captest_25Deg_Channel_2.xlsx"
+      ]
+    },
+    "University of maryland/A123_DST-US06-FUDS-0.zip": {
+      "readable": true,
+      "member_count": 3,
+      "total_uncompressed_bytes": 13819650,
+      "top_extensions": {
+        ".xlsx": 3
+      },
+      "sample_members": [
+        "DST-US06-FUDS-0/A1-007-DST-US06-FUDS-0-20120813.xlsx",
+        "DST-US06-FUDS-0/A1-008-DST-US06-FUDS-0-20120813.xlsx",
+        "DST-US06-FUDS-0/~$A1-007-DST-US06-FUDS-0-20120813.xlsx"
+      ]
+    },
+    "University of maryland/A123_DST-US06-FUDS-10.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 14215569,
+      "top_extensions": {
+        ".xlsx": 2
+      },
+      "sample_members": [
+        "DST-US06-FUDS-10/A1-007-DST-US06-FUDS-10-20120815.xlsx",
+        "DST-US06-FUDS-10/A1-008-DST-US06-FUDS-10-20120815.xlsx"
+      ]
+    },
+    "University of maryland/A123_DST-US06-FUDS-20.zip": {
+      "readable": true,
+      "member_count": 6,
+      "total_uncompressed_bytes": 44838581,
+      "top_extensions": {
+        ".xlsx": 4,
+        ".xls": 2
+      },
+      "sample_members": [
+        "DST-US06-FUDS-20/A1-007-DST-US06-FUDS-20-20120809.xls",
+        "DST-US06-FUDS-20/A1-007-DST-US06-FUDS-20-20120817-newprofile.xlsx",
+        "DST-US06-FUDS-20/A1-007-DST-US06-FUDS-20-20120817.xlsx",
+        "DST-US06-FUDS-20/A1-008-DST-US06-FUDS-20-20120809.xls",
+        "DST-US06-FUDS-20/A1-008-DST-US06-FUDS-20-20120817-newprofile.xlsx",
+        "DST-US06-FUDS-20/A1-008-DST-US06-FUDS-20-20120817.xlsx"
+      ]
+    },
+    "University of maryland/A123_DST-US06-FUDS-25.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 14592192,
+      "top_extensions": {
+        ".xlsx": 2
+      },
+      "sample_members": [
+        "DST-US06-FUDS-25/A1-007-DST-US06-FUDS-25-20120827.xlsx",
+        "DST-US06-FUDS-25/A1-008-DST-US06-FUDS-25-20120827.xlsx"
+      ]
+    },
+    "University of maryland/A123_DST-US06-FUDS-30.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 14630404,
+      "top_extensions": {
+        ".xlsx": 2
+      },
+      "sample_members": [
+        "DST-US06-FUDS-30/A1-007-DST-US06-FUDS-30-20120820.xlsx",
+        "DST-US06-FUDS-30/A1-008-DST-US06-FUDS-30-20120820.xlsx"
+      ]
+    },
+    "University of maryland/A123_DST-US06-FUDS-40.zip": {
+      "readable": true,
+      "member_count": 3,
+      "total_uncompressed_bytes": 14755640,
+      "top_extensions": {
+        ".xlsx": 3
+      },
+      "sample_members": [
+        "DST-US06-FUDS-40/A1-007-DST-US06-FUDS-40-20120822.xlsx",
+        "DST-US06-FUDS-40/A1-008-DST-US06-FUDS-40-20120822.xlsx",
+        "DST-US06-FUDS-40/~$A1-008-DST-US06-FUDS-40-20120822.xlsx"
+      ]
+    },
+    "University of maryland/A123_DST-US06-FUDS-50.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 14810925,
+      "top_extensions": {
+        ".xlsx": 2
+      },
+      "sample_members": [
+        "DST-US06-FUDS-50/A1-007-DST-US06-FUDS-50-20120824.xlsx",
+        "DST-US06-FUDS-50/A1-008-DST-US06-FUDS-50-20120824.xlsx"
+      ]
+    },
+    "University of maryland/A123_DST-US06-FUDS-N10.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 9760568,
+      "top_extensions": {
+        ".xlsx": 2
+      },
+      "sample_members": [
+        "DST-US06-FUDS-N10/A1-007-DST-US06-FUDS-N10-20120829.xlsx",
+        "DST-US06-FUDS-N10/A1-008-DST-US06-FUDS-N10-20120829.xlsx"
+      ]
+    },
+    "University of maryland/A123_OCV-10-20120629.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 15001668,
+      "top_extensions": {
+        ".xlsx": 2
+      },
+      "sample_members": [
+        "OCV-10-20120629/A1-007-OCV-10-20120629.xlsx",
+        "OCV-10-20120629/A1-008-OCV-10-20120629.xlsx"
+      ]
+    },
+    "University of maryland/A123_OCV0-20120618.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 15272773,
+      "top_extensions": {
+        ".xlsx": 2
+      },
+      "sample_members": [
+        "OCV0-20120618/A1-007-OCV0-20120618.xlsx",
+        "OCV0-20120618/A1-008-OCV0-20120618.xlsx"
+      ]
+    },
+    "University of maryland/A123_OCV10-20120611.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 16796508,
+      "top_extensions": {
+        ".xlsx": 2
+      },
+      "sample_members": [
+        "OCV10-20120611/A1-007-OCV10-20120611.xlsx",
+        "OCV10-20120611/A1-008-OCV10-20120611.xlsx"
+      ]
+    },
+    "University of maryland/A123_OCV20-20120614.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 17352240,
+      "top_extensions": {
+        ".xlsx": 2
+      },
+      "sample_members": [
+        "OCV20-20120614/A1-007-OCV20-20120614.xlsx",
+        "OCV20-20120614/A1-008-OCV20-20120614.xlsx"
+      ]
+    },
+    "University of maryland/A123_OCV25-20120905.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 14416238,
+      "top_extensions": {
+        ".xlsx": 2
+      },
+      "sample_members": [
+        "OCV25-20120905/A1-007-OCV-25-20120905.xlsx",
+        "OCV25-20120905/A1-008-OCV-25-20120905.xlsx"
+      ]
+    },
+    "University of maryland/A123_OCV30-20120625.zip": {
+      "readable": true,
+      "member_count": 3,
+      "total_uncompressed_bytes": 15915179,
+      "top_extensions": {
+        ".xlsx": 3
+      },
+      "sample_members": [
+        "OCV30-20120625/A1-007-OCV30-20120625.xlsx",
+        "OCV30-20120625/A1-008-OCV30-20120625.xlsx",
+        "OCV30-20120625/~$A1-007-OCV30-20120625.xlsx"
+      ]
+    },
+    "University of maryland/A123_OCV40-20120627.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 15766380,
+      "top_extensions": {
+        ".xlsx": 2
+      },
+      "sample_members": [
+        "OCV40-20120627/A1-007-OCV40-20120627.xlsx",
+        "OCV40-20120627/A1-008-OCV40-20120627.xlsx"
+      ]
+    },
+    "University of maryland/A123_OCV50-20120702.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 16738885,
+      "top_extensions": {
+        ".xlsx": 2
+      },
+      "sample_members": [
+        "OCV50-20120702/A1-007-OCV50-20120702.xlsx",
+        "OCV50-20120702/A1-008-OCV50-20120702.xlsx"
+      ]
+    },
+    "University of maryland/Capacity Characterization_Initialization.zip": {
+      "readable": true,
+      "member_count": 17,
+      "total_uncompressed_bytes": 63683964,
+      "top_extensions": {
+        ".xls": 17
+      },
+      "sample_members": [
+        "Capacity Characterization_Initialization/10_21_2014_PLN_1to6.xls",
+        "Capacity Characterization_Initialization/10_22_2014_PLN_7to12.xls",
+        "Capacity Characterization_Initialization/10_23_2014_PLN_13to18.xls",
+        "Capacity Characterization_Initialization/10_23_2014_PLN_19to23.xls",
+        "Capacity Characterization_Initialization/10_23_2014_PLN_24to29.xls",
+        "Capacity Characterization_Initialization/10_23_2014_PLN_32to37.xls",
+        "Capacity Characterization_Initialization/10_26_2014_PLN_32to37.xls",
+        "Capacity Characterization_Initialization/10_27_2014_PLN_38to47.xls",
+        "Capacity Characterization_Initialization/10_28_2014_PLN_48_57.xls",
+        "Capacity Characterization_Initialization/10_29_2014_PLN_58-67.xls"
+      ]
+    },
+    "University of maryland/Capacity_-40C.zip": {
+      "readable": true,
+      "member_count": 10,
+      "total_uncompressed_bytes": 48525746,
+      "top_extensions": {
+        ".xls": 8,
+        ".xlsx": 2
+      },
+      "sample_members": [
+        "Capacity_-40C/3M/06_10_2015_-40C_3M_Final.xls",
+        "Capacity_-40C/3M/3_05_15_PLN_IC_-40C_3M_1.xls",
+        "Capacity_-40C/3W/05_12_2015_-40C_3W.xlsx",
+        "Capacity_-40C/3W/06_16_2015_-40C_3W_Final.xls",
+        "Capacity_-40C/3W/1_20_2015_PLN_IC_-40C_2.xls",
+        "Capacity_-40C/3W/12_29_2014_PLN_IC_-40C_1.xls",
+        "Capacity_-40C/3W/2_11_2015_PLN_IC_-40C_3.xls",
+        "Capacity_-40C/3W/3_07_15_PLN_IC_-40C_4.xls",
+        "Capacity_-40C/3W/3_27_2015_PLN_IC_-40C_5.xlsx",
+        "Capacity_-40C/6M/06_08_2015_-40C_6M_Final.xls"
+      ]
+    },
+    "University of maryland/Capacity_-5C.zip": {
+      "readable": true,
+      "member_count": 11,
+      "total_uncompressed_bytes": 49575374,
+      "top_extensions": {
+        ".xls": 8,
+        ".xlsx": 3
+      },
+      "sample_members": [
+        "Capacity_-5C/3M/06_12_2015_-5C_3M_Final.xls",
+        "Capacity_-5C/3M/2_19_2015_PLN_IC_-5C_3M.xls",
+        "Capacity_-5C/3W/04_05_2015_PLN_IC_-5C_5.xlsx",
+        "Capacity_-5C/3W/04_05_2015_PLN_IC_-5C_5_97.xlsx",
+        "Capacity_-5C/3W/05_21_2015_-5C_3W.xlsx",
+        "Capacity_-5C/3W/06_17_2015_-5C_3W_Final.xls",
+        "Capacity_-5C/3W/1_06_2015_PLN_IC_-5C_2.xls",
+        "Capacity_-5C/3W/1_28_2015_PLN_IC_-5C_3.xls",
+        "Capacity_-5C/3W/12_15_2014_PLN_IC_-5C_1.xls",
+        "Capacity_-5C/3W/2_20_2015_PLN_IC_-5C_4.xls"
+      ]
+    },
+    "University of maryland/Capacity_25C.zip": {
+      "readable": true,
+      "member_count": 13,
+      "total_uncompressed_bytes": 64953907,
+      "top_extensions": {
+        ".xls": 13
+      },
+      "sample_members": [
+        "Capacity_25C/3M/06_02_2015_25C_3M_Final.xls",
+        "Capacity_25C/3M/2_24_2015_PLN_IC_25C_3M_1.xls",
+        "Capacity_25C/3W/04_08_2015_PLN_IC_25C_6.xls",
+        "Capacity_25C/3W/05_01_2015_25C_3W_IC.xls",
+        "Capacity_25C/3W/06_01_2015_25C_3W_Final.xls",
+        "Capacity_25C/3W/07_09_2015_25C_3W_IC.xls",
+        "Capacity_25C/3W/1_09_2015_PLN_IC_25C_3.xls",
+        "Capacity_25C/3W/12_03_2014_PLN_IC_25C_1.xls",
+        "Capacity_25C/3W/12_18_2014_PLN_IC_25C_2.xls",
+        "Capacity_25C/3W/2_1_2015_PLN_IC_25C_4.xls"
+      ]
+    },
+    "University of maryland/Capacity_50C.zip": {
+      "readable": true,
+      "member_count": 16,
+      "total_uncompressed_bytes": 64163080,
+      "top_extensions": {
+        ".xls": 13,
+        ".xlsx": 3
+      },
+      "sample_members": [
+        "Capacity_50C/3M/06_29_2015_50C_3W_IC.xls",
+        "Capacity_50C/3M/2_22_2015_PLN_IC_50C_3M.xls",
+        "Capacity_50C/3M/Buldged Samples/04_07_2015_PLN20_22.xlsx",
+        "Capacity_50C/3M/Buldged Samples/2_4_2015_PLN19_21_CAPTEST.xls",
+        "Capacity_50C/3W/04_06_2015_PLN_IC_50C_6.xlsx",
+        "Capacity_50C/3W/04_07_2015_PLN_IC_SOC_100_50C_6.xlsx",
+        "Capacity_50C/3W/04_29_2015_50C_3W.xls",
+        "Capacity_50C/3W/05_28_2015_50C_3W_Final.xls",
+        "Capacity_50C/3W/06_29_2015_50C_3W_IC.xls",
+        "Capacity_50C/3W/1_08_2015_PLN_IC_50C_3.xls"
+      ]
+    },
+    "University of maryland/CS2_21.zip": {
+      "readable": true,
+      "member_count": 22,
+      "total_uncompressed_bytes": 18729781,
+      "top_extensions": {
+        ".txt": 22
+      },
+      "sample_members": [
+        "CS2_21/CS2_21_1_19_10.txt",
+        "CS2_21/CS2_21_1_26_10.txt",
+        "CS2_21/CS2_21_1_27_10.txt",
+        "CS2_21/CS2_21_1_28_10.txt",
+        "CS2_21/CS2_21_1_29_10.txt",
+        "CS2_21/CS2_21_2_02_10.txt",
+        "CS2_21/CS2_21_2_04_10.txt",
+        "CS2_21/CS2_21_2_19_10.txt",
+        "CS2_21/CS2_21_2_22_10.txt",
+        "CS2_21/CS2_21_2_24_10.txt"
+      ]
+    },
+    "University of maryland/CS2_24.zip": {
+      "readable": true,
+      "member_count": 53,
+      "total_uncompressed_bytes": 139647661,
+      "top_extensions": {
+        ".xlsx": 52,
+        ".xls": 1
+      },
+      "sample_members": [
+        "CS2_24/CS2_24_10_02_12.xlsx",
+        "CS2_24/CS2_24_10_19_12.xlsx",
+        "CS2_24/CS2_24_10_26_12.xlsx",
+        "CS2_24/CS2_24_11_02_12.xlsx",
+        "CS2_24/CS2_24_11_09_12.xlsx",
+        "CS2_24/CS2_24_11_16_12.xlsx",
+        "CS2_24/CS2_24_11_28_12.xlsx",
+        "CS2_24/CS2_24_12_18_12.xlsx",
+        "CS2_24/CS2_24_12_28_12.xlsx",
+        "CS2_24/CS2_24_1_12_13.xlsx"
+      ]
+    },
+    "University of maryland/CS2_25.zip": {
+      "readable": true,
+      "member_count": 72,
+      "total_uncompressed_bytes": 196673922,
+      "top_extensions": {
+        ".xlsx": 71,
+        ".xls": 1
+      },
+      "sample_members": [
+        "CS2_25/CS2_25_02_01_13.xlsx",
+        "CS2_25/CS2_25_02_11_13.xlsx",
+        "CS2_25/CS2_25_02_18_13.xlsx",
+        "CS2_25/CS2_25_02_26_13.xlsx",
+        "CS2_25/CS2_25_03_04_13.xlsx",
+        "CS2_25/CS2_25_03_11_13.xlsx",
+        "CS2_25/CS2_25_03_22_13.xlsx",
+        "CS2_25/CS2_25_03_27_13.xlsx",
+        "CS2_25/CS2_25_04_11_13.xlsx",
+        "CS2_25/CS2_25_04_26_13.xlsx"
+      ]
+    },
+    "University of maryland/CS2_3.zip": {
+      "readable": true,
+      "member_count": 39,
+      "total_uncompressed_bytes": 269581194,
+      "top_extensions": {
+        ".xlsx": 39
+      },
+      "sample_members": [
+        "CS2_3/CS2_3_10_04_12.xlsx",
+        "CS2_3/CS2_3_10_12_12.xlsx",
+        "CS2_3/CS2_3_10_14_11.xlsx",
+        "CS2_3/CS2_3_10_18_11.xlsx",
+        "CS2_3/CS2_3_10_19_12.xlsx",
+        "CS2_3/CS2_3_10_25_12.xlsx",
+        "CS2_3/CS2_3_10_28_11.xlsx",
+        "CS2_3/CS2_3_10_4_11.xlsx",
+        "CS2_3/CS2_3_10_7_11.xlsx",
+        "CS2_3/CS2_3_11_01_11.xlsx"
+      ]
+    },
+    "University of maryland/CS2_33.zip": {
+      "readable": true,
+      "member_count": 23,
+      "total_uncompressed_bytes": 50952489,
+      "top_extensions": {
+        ".xlsx": 23
+      },
+      "sample_members": [
+        "CS2_33/CS2_33_10_04_10.xlsx",
+        "CS2_33/CS2_33_10_05_10.xlsx",
+        "CS2_33/CS2_33_10_15_10.xlsx",
+        "CS2_33/CS2_33_10_26_10.xlsx",
+        "CS2_33/CS2_33_11_01_10.xlsx",
+        "CS2_33/CS2_33_11_10_10.xlsx",
+        "CS2_33/CS2_33_11_19_10.xlsx",
+        "CS2_33/CS2_33_11_24_10.xlsx",
+        "CS2_33/CS2_33_12_08_10.xlsx",
+        "CS2_33/CS2_33_12_16_10.xlsx"
+      ]
+    },
+    "University of maryland/CS2_34.zip": {
+      "readable": true,
+      "member_count": 23,
+      "total_uncompressed_bytes": 48674182,
+      "top_extensions": {
+        ".xlsx": 23
+      },
+      "sample_members": [
+        "CS2_34/CS2_34_10_04_10.xlsx",
+        "CS2_34/CS2_34_10_18_10.xlsx",
+        "CS2_34/CS2_34_10_28_10.xlsx",
+        "CS2_34/CS2_34_11_01_10.xlsx",
+        "CS2_34/CS2_34_11_11_10.xlsx",
+        "CS2_34/CS2_34_11_22_10.xlsx",
+        "CS2_34/CS2_34_11_24_10.xlsx",
+        "CS2_34/CS2_34_12_08_10.xlsx",
+        "CS2_34/CS2_34_12_23_10.xlsx",
+        "CS2_34/CS2_34_1_12_11.xlsx"
+      ]
+    },
+    "University of maryland/CS2_35.zip": {
+      "readable": true,
+      "member_count": 25,
+      "total_uncompressed_bytes": 41978617,
+      "top_extensions": {
+        ".xlsx": 25
+      },
+      "sample_members": [
+        "CS2_35/CS2_35_10_15_10.xlsx",
+        "CS2_35/CS2_35_10_22_10.xlsx",
+        "CS2_35/CS2_35_10_29_10.xlsx",
+        "CS2_35/CS2_35_11_01_10.xlsx",
+        "CS2_35/CS2_35_11_08_10.xlsx",
+        "CS2_35/CS2_35_11_23_10.xlsx",
+        "CS2_35/CS2_35_11_24_10.xlsx",
+        "CS2_35/CS2_35_12_06_10.xlsx",
+        "CS2_35/CS2_35_12_13_10.xlsx",
+        "CS2_35/CS2_35_12_20_10.xlsx"
+      ]
+    },
+    "University of maryland/CS2_36.zip": {
+      "readable": true,
+      "member_count": 26,
+      "total_uncompressed_bytes": 42621919,
+      "top_extensions": {
+        ".xlsx": 26
+      },
+      "sample_members": [
+        "CS2_36/CS2_36_10_04_10.xlsx",
+        "CS2_36/CS2_36_10_05_10.xlsx",
+        "CS2_36/CS2_36_10_14_10.xlsx",
+        "CS2_36/CS2_36_10_21_10.xlsx",
+        "CS2_36/CS2_36_10_28_10.xlsx",
+        "CS2_36/CS2_36_11_01_10.xlsx",
+        "CS2_36/CS2_36_11_15_10.xlsx",
+        "CS2_36/CS2_36_11_22_10.xlsx",
+        "CS2_36/CS2_36_11_24_10.xlsx",
+        "CS2_36/CS2_36_12_06_10.xlsx"
+      ]
+    },
+    "University of maryland/CS2_37.zip": {
+      "readable": true,
+      "member_count": 27,
+      "total_uncompressed_bytes": 45962775,
+      "top_extensions": {
+        ".xlsx": 27
+      },
+      "sample_members": [
+        "CS2_37/CS2_37_10_04_10.xlsx",
+        "CS2_37/CS2_37_10_05_10.xlsx",
+        "CS2_37/CS2_37_10_14_10.xlsx",
+        "CS2_37/CS2_37_10_21_10.xlsx",
+        "CS2_37/CS2_37_10_28_10.xlsx",
+        "CS2_37/CS2_37_11_01_10.xlsx",
+        "CS2_37/CS2_37_11_08_10.xlsx",
+        "CS2_37/CS2_37_11_15_10.xlsx",
+        "CS2_37/CS2_37_11_22_10.xlsx",
+        "CS2_37/CS2_37_11_24_10.xlsx"
+      ]
+    },
+    "University of maryland/CS2_38.zip": {
+      "readable": true,
+      "member_count": 28,
+      "total_uncompressed_bytes": 47889036,
+      "top_extensions": {
+        ".xlsx": 28
+      },
+      "sample_members": [
+        "CS2_38/CS2_38_10_04_10.xlsx",
+        "CS2_38/CS2_38_10_05_10.xlsx",
+        "CS2_38/CS2_38_10_14_10.xlsx",
+        "CS2_38/CS2_38_10_21_10.xlsx",
+        "CS2_38/CS2_38_10_28_10.xlsx",
+        "CS2_38/CS2_38_11_01_10.xlsx",
+        "CS2_38/CS2_38_11_08_10.xlsx",
+        "CS2_38/CS2_38_11_15_10.xlsx",
+        "CS2_38/CS2_38_11_22_10.xlsx",
+        "CS2_38/CS2_38_11_24_10.xlsx"
+      ]
+    },
+    "University of maryland/CS2_5.zip": {
+      "readable": true,
+      "member_count": 77,
+      "total_uncompressed_bytes": 206389895,
+      "top_extensions": {
+        ".xlsx": 76,
+        ".xls": 1
+      },
+      "sample_members": [
+        "CS2_5/CS2_5_10_01_12.xlsx",
+        "CS2_5/CS2_5_10_12_12.xlsx",
+        "CS2_5/CS2_5_10_14_13.xlsx",
+        "CS2_5/CS2_5_10_21_13.xlsx",
+        "CS2_5/CS2_5_10_25_12.xlsx",
+        "CS2_5/CS2_5_10_25_13.xlsx",
+        "CS2_5/CS2_5_10_4_13.xlsx",
+        "CS2_5/CS2_5_11_02_12.xlsx",
+        "CS2_5/CS2_5_11_09_12.xlsx",
+        "CS2_5/CS2_5_11_11_13.xlsx"
+      ]
+    },
+    "University of maryland/CS2_6.zip": {
+      "readable": true,
+      "member_count": 66,
+      "total_uncompressed_bytes": 168339578,
+      "top_extensions": {
+        ".xlsx": 65,
+        ".xls": 1
+      },
+      "sample_members": [
+        "CS2_6/CS2_6_02_01_13.xlsx",
+        "CS2_6/CS2_6_02_07_13.xlsx",
+        "CS2_6/CS2_6_02_18_13.xlsx",
+        "CS2_6/CS2_6_02_20_13.xlsx",
+        "CS2_6/CS2_6_02_26_13.xlsx",
+        "CS2_6/CS2_6_03_04_13.xlsx",
+        "CS2_6/CS2_6_03_11_13.xlsx",
+        "CS2_6/CS2_6_03_22_13.xlsx",
+        "CS2_6/CS2_6_03_27_13.xlsx",
+        "CS2_6/CS2_6_04_11_13.xlsx"
+      ]
+    },
+    "University of maryland/CS2_7.zip": {
+      "readable": true,
+      "member_count": 50,
+      "total_uncompressed_bytes": 23619022,
+      "top_extensions": {
+        ".xlsx": 49,
+        ".db": 1
+      },
+      "sample_members": [
+        "CS2_7/cs2_7_10_29_10.xlsx",
+        "CS2_7/cs2_7_11_01_10.xlsx",
+        "CS2_7/cs2_7_11_05_10.xlsx",
+        "CS2_7/cs2_7_11_09_10.xlsx",
+        "CS2_7/cs2_7_11_10_10.xlsx",
+        "CS2_7/cs2_7_11_11_10.xlsx",
+        "CS2_7/cs2_7_11_15_10.xlsx",
+        "CS2_7/cs2_7_11_19_10.xlsx",
+        "CS2_7/cs2_7_11_22_10.xlsx",
+        "CS2_7/cs2_7_11_24_10.xlsx"
+      ]
+    },
+    "University of maryland/CS2_8.zip": {
+      "readable": true,
+      "member_count": 35,
+      "total_uncompressed_bytes": 30409303,
+      "top_extensions": {
+        ".txt": 35
+      },
+      "sample_members": [
+        "CS2_8/CS2_8_1_19_10.txt",
+        "CS2_8/CS2_8_1_20_10.txt",
+        "CS2_8/CS2_8_1_26_10.txt",
+        "CS2_8/CS2_8_1_27_10.txt",
+        "CS2_8/CS2_8_1_28_10.txt",
+        "CS2_8/CS2_8_1_29_10.txt",
+        "CS2_8/CS2_8_2_02_10.txt",
+        "CS2_8/CS2_8_2_04_10.txt",
+        "CS2_8/CS2_8_2_22_10.txt",
+        "CS2_8/CS2_8_2_24_10.txt"
+      ]
+    },
+    "University of maryland/CS2_9.zip": {
+      "readable": true,
+      "member_count": 41,
+      "total_uncompressed_bytes": 186290699,
+      "top_extensions": {
+        ".xlsx": 41
+      },
+      "sample_members": [
+        "CS2_9/CS2_9_10_14_11.xlsx",
+        "CS2_9/CS2_9_10_18_11.xlsx",
+        "CS2_9/CS2_9_10_28_11.xlsx",
+        "CS2_9/CS2_9_10_4_11.xlsx",
+        "CS2_9/CS2_9_10_7_11.xlsx",
+        "CS2_9/CS2_9_11_01_11.xlsx",
+        "CS2_9/CS2_9_11_03_11.xlsx",
+        "CS2_9/CS2_9_11_08_11.xlsx",
+        "CS2_9/CS2_9_11_11_11.xlsx",
+        "CS2_9/CS2_9_11_21_11.xlsx"
+      ]
+    },
+    "University of maryland/CX2_16.zip": {
+      "readable": true,
+      "member_count": 65,
+      "total_uncompressed_bytes": 139520099,
+      "top_extensions": {
+        ".xlsx": 52,
+        ".txt": 13
+      },
+      "sample_members": [
+        "CX2_16/CX2_16_10_14_11.xlsx",
+        "CX2_16/CX2_16_10_18_11.xlsx",
+        "CX2_16/CX2_16_10_28_11.xlsx",
+        "CX2_16/CX2_16_10_4_11.xlsx",
+        "CX2_16/CX2_16_12_16_11.xlsx",
+        "CX2_16/CX2_16_1_30_12.xlsx",
+        "CX2_16/CX2_16_2_13_12_self discharge test.xlsx",
+        "CX2_16/CX2_16_2_15_11.xlsx",
+        "CX2_16/CX2_16_2_25_11.xlsx",
+        "CX2_16/CX2_16_2_6_12.xlsx"
+      ]
+    },
+    "University of maryland/CX2_3.zip": {
+      "readable": true,
+      "member_count": 65,
+      "total_uncompressed_bytes": 471606705,
+      "top_extensions": {
+        ".xlsx": 63,
+        ".txt": 2
+      },
+      "sample_members": [
+        "CX2_3/cx2_3_02_18_13.xlsx",
+        "CX2_3/cx2_3_02_26_13.xlsx",
+        "CX2_3/cx2_3_10_01_10.txt",
+        "CX2_3/cx2_3_10_04_10.txt",
+        "CX2_3/cx2_3_10_05_10.xlsx",
+        "CX2_3/cx2_3_10_12_12.xlsx",
+        "CX2_3/cx2_3_10_15_10.xlsx",
+        "CX2_3/cx2_3_10_18_11.xlsx",
+        "CX2_3/cx2_3_10_26_10.xlsx",
+        "CX2_3/cx2_3_10_28_10.xlsx"
+      ]
+    },
+    "University of maryland/CX2_31.zip": {
+      "readable": true,
+      "member_count": 80,
+      "total_uncompressed_bytes": 83160342,
+      "top_extensions": {
+        ".txt": 80
+      },
+      "sample_members": [
+        "CX2_31/CX2_31_10_05_10.txt",
+        "CX2_31/CX2_31_10_11_11.txt",
+        "CX2_31/CX2_31_10_12_10.txt",
+        "CX2_31/CX2_31_10_14_10.txt",
+        "CX2_31/CX2_31_10_15_10.txt",
+        "CX2_31/CX2_31_10_24_11.txt",
+        "CX2_31/CX2_31_10_7_11.txt",
+        "CX2_31/CX2_31_11_03_10.txt",
+        "CX2_31/CX2_31_11_24_10.txt",
+        "CX2_31/CX2_31_11_8_11.txt"
+      ]
+    },
+    "University of maryland/CX2_32.zip": {
+      "readable": true,
+      "member_count": 10,
+      "total_uncompressed_bytes": 254264923,
+      "top_extensions": {
+        ".xlsx": 10
+      },
+      "sample_members": [
+        "CX2_32/2_10_14_CX2_32_50cycle.xlsx",
+        "CX2_32/2_18_14_CX2_32_50cycle.xlsx",
+        "CX2_32/2_20_14_CX2_32.xlsx",
+        "CX2_32/3_10_14_CX2_32.xlsx",
+        "CX2_32/3_25_14_CX2_32.xlsx",
+        "CX2_32/4_07_14_CX2_32.xlsx",
+        "CX2_32/4_23_14_CX2_32.xlsx",
+        "CX2_32/5_01_14_CX2_32.xlsx",
+        "CX2_32/5_19_14_CX2_32.xlsx",
+        "CX2_32/6_13_14_CX2_32.xlsx"
+      ]
+    },
+    "University of maryland/CX2_33.zip": {
+      "readable": true,
+      "member_count": 48,
+      "total_uncompressed_bytes": 100547398,
+      "top_extensions": {
+        ".xlsx": 45,
+        ".txt": 3
+      },
+      "sample_members": [
+        "CX2_33/CX2_33_10_04_10.xlsx",
+        "CX2_33/CX2_33_10_05_10.xlsx",
+        "CX2_33/CX2_33_10_14_11.xlsx",
+        "CX2_33/CX2_33_10_18_11.xlsx",
+        "CX2_33/CX2_33_10_28_11.xlsx",
+        "CX2_33/CX2_33_10_4_11.xlsx",
+        "CX2_33/CX2_33_11_11_10.xlsx",
+        "CX2_33/CX2_33_11_22_10.xlsx",
+        "CX2_33/CX2_33_11_24_10.xlsx",
+        "CX2_33/CX2_33_11_28_11.xlsx"
+      ]
+    },
+    "University of maryland/CX2_34.zip": {
+      "readable": true,
+      "member_count": 43,
+      "total_uncompressed_bytes": 73851938,
+      "top_extensions": {
+        ".xlsx": 43
+      },
+      "sample_members": [
+        "CX2_34/CX2_34_10_15_10.xlsx",
+        "CX2_34/CX2_34_10_26_10.xlsx",
+        "CX2_34/CX2_34_11_22_10.xlsx",
+        "CX2_34/CX2_34_11_24_10.xlsx",
+        "CX2_34/CX2_34_12_06_10.xlsx",
+        "CX2_34/CX2_34_12_13_10.xlsx",
+        "CX2_34/CX2_34_12_20_10.xlsx",
+        "CX2_34/CX2_34_12_23_10.xlsx",
+        "CX2_34/CX2_34_1_10_11.xlsx",
+        "CX2_34/CX2_34_1_18_11.xlsx"
+      ]
+    },
+    "University of maryland/CX2_35.zip": {
+      "readable": true,
+      "member_count": 48,
+      "total_uncompressed_bytes": 107326085,
+      "top_extensions": {
+        ".xlsx": 48
+      },
+      "sample_members": [
+        "CX2_35/CX2_35_10_04_10.xlsx",
+        "CX2_35/CX2_35_10_14_11.xlsx",
+        "CX2_35/CX2_35_10_18_10.xlsx",
+        "CX2_35/CX2_35_10_28_10.xlsx",
+        "CX2_35/CX2_35_10_28_11.xlsx",
+        "CX2_35/CX2_35_10_4_11.xlsx",
+        "CX2_35/CX2_35_11_01_10.xlsx",
+        "CX2_35/CX2_35_11_10_10.xlsx",
+        "CX2_35/CX2_35_11_22_10.xlsx",
+        "CX2_35/CX2_35_11_24_10.xlsx"
+      ]
+    },
+    "University of maryland/CX2_36.zip": {
+      "readable": true,
+      "member_count": 48,
+      "total_uncompressed_bytes": 82408185,
+      "top_extensions": {
+        ".xlsx": 48
+      },
+      "sample_members": [
+        "CX2_36/CX2_36_10_01_10.xlsx",
+        "CX2_36/CX2_36_10_04_10.xlsx",
+        "CX2_36/CX2_36_10_05_10.xlsx",
+        "CX2_36/CX2_36_10_14_10.xlsx",
+        "CX2_36/CX2_36_10_21_10.xlsx",
+        "CX2_36/CX2_36_10_28_10.xlsx",
+        "CX2_36/CX2_36_11_01_10.xlsx",
+        "CX2_36/CX2_36_11_08_10.xlsx",
+        "CX2_36/CX2_36_11_15_10.xlsx",
+        "CX2_36/CX2_36_11_22_10.xlsx"
+      ]
+    },
+    "University of maryland/CX2_37.zip": {
+      "readable": true,
+      "member_count": 31,
+      "total_uncompressed_bytes": 59664439,
+      "top_extensions": {
+        ".xlsx": 31
+      },
+      "sample_members": [
+        "CX2_37/CX2_37_10_01_10.xlsx",
+        "CX2_37/CX2_37_10_04_10.xlsx",
+        "CX2_37/CX2_37_10_05_10.xlsx",
+        "CX2_37/CX2_37_10_14_10.xlsx",
+        "CX2_37/CX2_37_10_21_10.xlsx",
+        "CX2_37/CX2_37_10_28_10.xlsx",
+        "CX2_37/CX2_37_11_01_10.xlsx",
+        "CX2_37/CX2_37_11_08_10.xlsx",
+        "CX2_37/CX2_37_11_15_10.xlsx",
+        "CX2_37/CX2_37_11_22_10.xlsx"
+      ]
+    },
+    "University of maryland/CX2_38.zip": {
+      "readable": true,
+      "member_count": 47,
+      "total_uncompressed_bytes": 77667316,
+      "top_extensions": {
+        ".xlsx": 47
+      },
+      "sample_members": [
+        "CX2_38/CX2_38_10_01_10.xlsx",
+        "CX2_38/CX2_38_10_04_10.xlsx",
+        "CX2_38/CX2_38_10_05_10.xlsx",
+        "CX2_38/CX2_38_10_14_10.xlsx",
+        "CX2_38/CX2_38_10_22_10.xlsx",
+        "CX2_38/CX2_38_11_01_10.xlsx",
+        "CX2_38/CX2_38_11_09_10.xlsx",
+        "CX2_38/CX2_38_11_16_10.xlsx",
+        "CX2_38/CX2_38_11_23_10.xlsx",
+        "CX2_38/CX2_38_11_24_10.xlsx"
+      ]
+    },
+    "University of maryland/CX2_4.zip": {
+      "readable": true,
+      "member_count": 228,
+      "total_uncompressed_bytes": 112905572,
+      "top_extensions": {
+        ".txt": 121,
+        ".csv": 107
+      },
+      "sample_members": [
+        "CX2_4/source data/25degC_10times_CX2_4_01_02_13.txt",
+        "CX2_4/source data/25degC_10times_CX2_4_01_13_12.txt",
+        "CX2_4/source data/25degC_10times_CX2_4_03_12_12.txt",
+        "CX2_4/source data/25degC_10times_CX2_4_10_12_12.txt",
+        "CX2_4/source data/25degC_10times_CX2_4_10_22_12.txt",
+        "CX2_4/source data/25degC_10times_CX2_4_10_26_11.txt",
+        "CX2_4/source data/25degC_10times_CX2_4_11_02_12.txt",
+        "CX2_4/source data/25degC_10times_CX2_4_11_07_11.txt",
+        "CX2_4/source data/25degC_10times_CX2_4_11_18_11.txt",
+        "CX2_4/source data/25degC_10times_CX2_4_12_05_11.txt"
+      ]
+    },
+    "University of maryland/CX2_8.zip": {
+      "readable": true,
+      "member_count": 32,
+      "total_uncompressed_bytes": 87566227,
+      "top_extensions": {
+        ".xlsx": 32
+      },
+      "sample_members": [
+        "cx2_8/CX2_8_10_14_11.xlsx",
+        "cx2_8/CX2_8_10_28_11.xlsx",
+        "cx2_8/CX2_8_10_4_11.xlsx",
+        "cx2_8/CX2_8_11_11_11.xlsx",
+        "cx2_8/CX2_8_11_21_11.xlsx",
+        "cx2_8/CX2_8_11_8_11.xlsx",
+        "cx2_8/CX2_8_12_23_11.xlsx",
+        "cx2_8/CX2_8_12_7_11.xlsx",
+        "cx2_8/CX2_8_4_18_11.xlsx",
+        "cx2_8/CX2_8_4_26_11.xlsx"
+      ]
+    },
+    "University of maryland/Impedance Characterization_Initialization.zip": {
+      "readable": true,
+      "member_count": 151,
+      "total_uncompressed_bytes": 381697,
+      "top_extensions": {
+        ".csv": 150,
+        ".ini": 1
+      },
+      "sample_members": [
+        "Impedance Characterization_Initialization/11_19_14_PLN_100_Impedance.csv",
+        "Impedance Characterization_Initialization/11_19_14_PLN_101_Impedance.csv",
+        "Impedance Characterization_Initialization/11_19_14_PLN_102_Impedance.csv",
+        "Impedance Characterization_Initialization/11_19_14_PLN_103_Impedance.csv",
+        "Impedance Characterization_Initialization/11_19_14_PLN_104_Impedance.csv",
+        "Impedance Characterization_Initialization/11_19_14_PLN_105_Impedance.csv",
+        "Impedance Characterization_Initialization/11_19_14_PLN_106_Impedance.csv",
+        "Impedance Characterization_Initialization/11_19_14_PLN_107_Impedance.csv",
+        "Impedance Characterization_Initialization/11_19_14_PLN_108_Impedance.csv",
+        "Impedance Characterization_Initialization/11_19_14_PLN_109_Impedance.csv"
+      ]
+    },
+    "University of maryland/Impedance_-40C.zip": {
+      "readable": true,
+      "member_count": 104,
+      "total_uncompressed_bytes": 345364,
+      "top_extensions": {
+        ".csv": 104
+      },
+      "sample_members": [
+        "Impedance_-40C/3M/-40C_3M_1/03_07_2015_-40C_0SOC_PLN147.csv",
+        "Impedance_-40C/3M/-40C_3M_1/03_07_2015_-40C_0SOC_PLN148.csv",
+        "Impedance_-40C/3M/-40C_3M_1/03_07_2015_-40C_0SOC_PLN149.csv",
+        "Impedance_-40C/3M/-40C_3M_1/03_07_2015_-40C_0SOC_PLN150.csv",
+        "Impedance_-40C/3M/-40C_3M_1/03_07_2015_-40C_100SOC_PLN131.csv",
+        "Impedance_-40C/3M/-40C_3M_1/03_07_2015_-40C_100SOC_PLN132.csv",
+        "Impedance_-40C/3M/-40C_3M_1/03_07_2015_-40C_100SOC_PLN133.csv",
+        "Impedance_-40C/3M/-40C_3M_1/03_07_2015_-40C_100SOC_PLN134.csv",
+        "Impedance_-40C/3M/-40C_3M_1/03_07_2015_-40C_50SOC_PLN123.csv",
+        "Impedance_-40C/3M/-40C_3M_1/03_07_2015_-40C_50SOC_PLN124.csv"
+      ]
+    },
+    "University of maryland/Impedance_-5C.zip": {
+      "readable": true,
+      "member_count": 120,
+      "total_uncompressed_bytes": 396991,
+      "top_extensions": {
+        ".csv": 120
+      },
+      "sample_members": [
+        "Impedance_-5C/3M/-5C_3M_1/02_20_2015_-5C_0SOC_PLN111.csv",
+        "Impedance_-5C/3M/-5C_3M_1/02_20_2015_-5C_0SOC_PLN112.csv",
+        "Impedance_-5C/3M/-5C_3M_1/02_20_2015_-5C_0SOC_PLN113.csv",
+        "Impedance_-5C/3M/-5C_3M_1/02_20_2015_-5C_0SOC_PLN114.csv",
+        "Impedance_-5C/3M/-5C_3M_1/02_20_2015_-5C_100SOC_PLN100.csv",
+        "Impedance_-5C/3M/-5C_3M_1/02_20_2015_-5C_100SOC_PLN101.csv",
+        "Impedance_-5C/3M/-5C_3M_1/02_20_2015_-5C_100SOC_PLN102.csv",
+        "Impedance_-5C/3M/-5C_3M_1/02_20_2015_-5C_100SOC_PLN99.csv",
+        "Impedance_-5C/3M/-5C_3M_1/02_20_2015_-5C_50SOC_PLN87.csv",
+        "Impedance_-5C/3M/-5C_3M_1/02_20_2015_-5C_50SOC_PLN88.csv"
+      ]
+    },
+    "University of maryland/Impedance_25C.zip": {
+      "readable": true,
+      "member_count": 132,
+      "total_uncompressed_bytes": 438084,
+      "top_extensions": {
+        ".csv": 132
+      },
+      "sample_members": [
+        "Impedance_25C/3M/25C_3M_1/2_25_2015_25C_0SOC_PLN59.csv",
+        "Impedance_25C/3M/25C_3M_1/2_25_2015_25C_0SOC_PLN63.csv",
+        "Impedance_25C/3M/25C_3M_1/2_25_2015_25C_0SOC_PLN64.csv",
+        "Impedance_25C/3M/25C_3M_1/2_25_2015_25C_0SOC_PLN65.csv",
+        "Impedance_25C/3M/25C_3M_1/2_25_2015_25C_100SOC_PLN75.csv",
+        "Impedance_25C/3M/25C_3M_1/2_25_2015_25C_100SOC_PLN76.csv",
+        "Impedance_25C/3M/25C_3M_1/2_25_2015_25C_100SOC_PLN77.csv",
+        "Impedance_25C/3M/25C_3M_1/2_25_2015_25C_100SOC_PLN78.csv",
+        "Impedance_25C/3M/25C_3M_1/2_25_2015_25C_50SOC_PLN45.csv",
+        "Impedance_25C/3M/25C_3M_1/2_25_2015_25C_50SOC_PLN46.csv"
+      ]
+    },
+    "University of maryland/Impedance_50C.zip": {
+      "readable": true,
+      "member_count": 122,
+      "total_uncompressed_bytes": 400608,
+      "top_extensions": {
+        ".csv": 122
+      },
+      "sample_members": [
+        "Impedance_50C/3M/50C_3M_1/2_23_2015_50C_0SOC_PLN11.csv",
+        "Impedance_50C/3M/50C_3M_1/2_23_2015_50C_0SOC_PLN12.csv",
+        "Impedance_50C/3M/50C_3M_1/2_23_2015_50C_0SOC_PLN13.csv",
+        "Impedance_50C/3M/50C_3M_1/2_23_2015_50C_0SOC_PLN14.csv",
+        "Impedance_50C/3M/50C_3M_1/2_23_2015_50C_100SOC_PLN20.csv",
+        "Impedance_50C/3M/50C_3M_1/2_23_2015_50C_100SOC_PLN22.csv",
+        "Impedance_50C/3M/50C_3M_1/2_23_2015_50C_50SOC_PLN31.csv",
+        "Impedance_50C/3M/50C_3M_1/2_23_2015_50C_50SOC_PLN32.csv",
+        "Impedance_50C/3M/50C_3M_1/2_23_2015_50C_50SOC_PLN33.csv",
+        "Impedance_50C/3M/50C_3M_1/2_23_2015_50C_50SOC_PLN34.csv"
+      ]
+    },
+    "University of maryland/PLN_Number_SOC_Temp_StoragePeriod.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 17793,
+      "top_extensions": {
+        ".xlsx": 1
+      },
+      "sample_members": [
+        "PLN_Number_SOC_Temp_StoragePeriod/PLN_Number_SOC_Temp_StoragePeriod.xlsx"
+      ]
+    },
+    "University of maryland/SOC_0-100_2C.zip": {
+      "readable": true,
+      "member_count": 3,
+      "total_uncompressed_bytes": 60276081,
+      "top_extensions": {
+        ".mat": 2,
+        ".txt": 1
+      },
+      "sample_members": [
+        "SOC_0%-100%_2C/PL12.mat",
+        "SOC_0%-100%_2C/PL14.mat",
+        "SOC_0%-100%_2C/Readme.txt"
+      ]
+    },
+    "University of maryland/SOC_0-100_HalfC.zip": {
+      "readable": true,
+      "member_count": 3,
+      "total_uncompressed_bytes": 70486521,
+      "top_extensions": {
+        ".mat": 2,
+        ".txt": 1
+      },
+      "sample_members": [
+        "SOC_0%-100%_HalfC/PL11.mat",
+        "SOC_0%-100%_HalfC/PL13.mat",
+        "SOC_0%-100%_HalfC/Readme.txt"
+      ]
+    },
+    "University of maryland/SOC_0-60_HalfC.zip": {
+      "readable": true,
+      "member_count": 3,
+      "total_uncompressed_bytes": 93404330,
+      "top_extensions": {
+        ".mat": 2,
+        ".txt": 1
+      },
+      "sample_members": [
+        "SOC_0%-60%_HalfC/PL03.mat",
+        "SOC_0%-60%_HalfC/PL10.mat",
+        "SOC_0%-60%_HalfC/Readme.txt"
+      ]
+    },
+    "University of maryland/SOC_20-80_2C.zip": {
+      "readable": true,
+      "member_count": 3,
+      "total_uncompressed_bytes": 77956129,
+      "top_extensions": {
+        ".mat": 2,
+        ".txt": 1
+      },
+      "sample_members": [
+        "SOC_20%-80%_2C/PL17.mat",
+        "SOC_20%-80%_2C/PL18.mat",
+        "SOC_20%-80%_2C/Readme.txt"
+      ]
+    },
+    "University of maryland/SOC_20-80_HalfC.zip": {
+      "readable": true,
+      "member_count": 3,
+      "total_uncompressed_bytes": 137693683,
+      "top_extensions": {
+        ".mat": 2,
+        ".txt": 1
+      },
+      "sample_members": [
+        "SOC_20%-80%_HalfC/PL21.mat",
+        "SOC_20%-80%_HalfC/PL23.mat",
+        "SOC_20%-80%_HalfC/Readme.txt"
+      ]
+    },
+    "University of maryland/SOC_40-100_HalfC.zip": {
+      "readable": true,
+      "member_count": 3,
+      "total_uncompressed_bytes": 111293767,
+      "top_extensions": {
+        ".mat": 2,
+        ".txt": 1
+      },
+      "sample_members": [
+        "SOC_40%-100%_HalfC/PL19.mat",
+        "SOC_40%-100%_HalfC/PL24.mat",
+        "SOC_40%-100%_HalfC/Readme.txt"
+      ]
+    },
+    "University of maryland/SOC_40-60_2C.zip": {
+      "readable": true,
+      "member_count": 3,
+      "total_uncompressed_bytes": 60767525,
+      "top_extensions": {
+        ".mat": 2,
+        ".txt": 1
+      },
+      "sample_members": [
+        "SOC_40%-60%_2C/PL09.mat",
+        "SOC_40%-60%_2C/PL25.mat",
+        "SOC_40%-60%_2C/Readme.txt"
+      ]
+    },
+    "University of maryland/SOC_40-60_HalfC.zip": {
+      "readable": true,
+      "member_count": 3,
+      "total_uncompressed_bytes": 76346545,
+      "top_extensions": {
+        ".mat": 2,
+        ".txt": 1
+      },
+      "sample_members": [
+        "SOC_40%-60%_HalfC/PL04.mat",
+        "SOC_40%-60%_HalfC/PL05.mat",
+        "SOC_40%-60%_HalfC/Readme.txt"
+      ]
+    },
+    "University of maryland/SP1_0C_IC_OCV_02_26_2016.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 19249261,
+      "top_extensions": {
+        ".xls": 1
+      },
+      "sample_members": [
+        "02_26_2016_SP20-1_0C_incrementalOCV.xls"
+      ]
+    },
+    "University of maryland/SP1_0C_LC_OCV_02_24_2016.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 12067062,
+      "top_extensions": {
+        ".xls": 1
+      },
+      "sample_members": [
+        "02_24_2016_SP20-1_0C_lowcurrentOCV.xls"
+      ]
+    },
+    "University of maryland/SP1_25C_IC_OCV_12_2_2015.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 17339012,
+      "top_extensions": {
+        ".xlsx": 1
+      },
+      "sample_members": [
+        "12_2_2015_Incremental OCV test_SP20-1.xlsx"
+      ]
+    },
+    "University of maryland/SP1_25C_LC_OCV_11_5_2015.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 3597110,
+      "top_extensions": {
+        ".xlsx": 1
+      },
+      "sample_members": [
+        "11_5_2015_low current OCV test_SP20-1.xlsx"
+      ]
+    },
+    "University of maryland/SP1_45C_IC_OCV_12_09_2015.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 19938726,
+      "top_extensions": {
+        ".xlsx": 1
+      },
+      "sample_members": [
+        "12_09_2015_Incremental OCV test_SP20-1.xlsx"
+      ]
+    },
+    "University of maryland/SP1_45C_LC_OCV_11_21_2015.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 2847599,
+      "top_extensions": {
+        ".xlsx": 1
+      },
+      "sample_members": [
+        "11_21_2015_low current OCV test_SP20-1.xlsx"
+      ]
+    },
+    "University of maryland/SP1_Initial capacity_10_16_2015 (1).zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 3927323,
+      "top_extensions": {
+        ".xlsx": 1
+      },
+      "sample_members": [
+        "10_16_2015_Initial capacity_SP20-1.xlsx"
+      ]
+    },
+    "University of maryland/SP1_Initial capacity_10_16_2015.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 3927323,
+      "top_extensions": {
+        ".xlsx": 1
+      },
+      "sample_members": [
+        "10_16_2015_Initial capacity_SP20-1.xlsx"
+      ]
+    },
+    "University of maryland/SP2_0C_BJDST.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 4720429,
+      "top_extensions": {
+        ".xls": 2
+      },
+      "sample_members": [
+        "02_27_2016_SP20-2_0C_BJDST_80SOC.xls",
+        "02_29_2016_SP20-2_0C_BJDST_50SOC.xls"
+      ]
+    },
+    "University of maryland/SP2_0C_DST.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 3287876,
+      "top_extensions": {
+        ".xls": 2
+      },
+      "sample_members": [
+        "02_24_2016_SP20-2_0C_DST_50SOC.xls",
+        "02_24_2016_SP20-2_0C_DST_80SOC.xls"
+      ]
+    },
+    "University of maryland/SP2_0C_FUDS.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 3523458,
+      "top_extensions": {
+        ".xls": 2
+      },
+      "sample_members": [
+        "02_25_2016_SP20-2_0C_FUDS_50SOC.xls",
+        "02_25_2016_SP20-2_0C_FUDS_80SOC.xls"
+      ]
+    },
+    "University of maryland/SP2_0C_US06.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 3330643,
+      "top_extensions": {
+        ".xls": 2
+      },
+      "sample_members": [
+        "02_26_2016_SP20-2_0C_US06_50SOC.xls",
+        "02_26_2016_SP20-2_0C_US06_80SOC.xls"
+      ]
+    },
+    "University of maryland/SP2_25C_BJDST.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 3306313,
+      "top_extensions": {
+        ".xls": 2
+      },
+      "sample_members": [
+        "11_12_2015_SP20-2_BJDST_80SOC.xls",
+        "11_13_2015_SP20-2_BJDST_50SOC.xls"
+      ]
+    },
+    "University of maryland/SP2_25C_DST.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 3501744,
+      "top_extensions": {
+        ".xls": 2
+      },
+      "sample_members": [
+        "11_05_2015_SP20-2_DST_50SOC.xls",
+        "11_05_2015_SP20-2_DST_80SOC.xls"
+      ]
+    },
+    "University of maryland/SP2_25C_FUDS.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 3759046,
+      "top_extensions": {
+        ".xls": 2
+      },
+      "sample_members": [
+        "11_06_2015_SP20-2_FUDS_80SOC.xls",
+        "11_09_2015_SP20-2_FUDS_50SOC.xls"
+      ]
+    },
+    "University of maryland/SP2_25C_US06.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 3659748,
+      "top_extensions": {
+        ".xls": 2
+      },
+      "sample_members": [
+        "11_11_2015_SP20-2_US06_50SOC.xls",
+        "11_11_2015_SP20-2_US06_80SOC.xls"
+      ]
+    },
+    "University of maryland/SP2_45C_BJDST.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 5498058,
+      "top_extensions": {
+        ".xls": 2
+      },
+      "sample_members": [
+        "12_17_2015_SP20-2_45C_BJDST_50SOC.xls",
+        "12_17_2015_SP20-2_45C_BJDST_80SOC.xls"
+      ]
+    },
+    "University of maryland/SP2_45C_DST.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 3835407,
+      "top_extensions": {
+        ".xls": 2
+      },
+      "sample_members": [
+        "12_11_2015_SP20-2_45C_DST_50SOC.xls",
+        "12_11_2015_SP20-2_45C_DST_80SOC.xls"
+      ]
+    },
+    "University of maryland/SP2_45C_FUDS.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 4384533,
+      "top_extensions": {
+        ".xls": 2
+      },
+      "sample_members": [
+        "12_15_2015_SP20-2_45C_FUDS_50SOC.xls",
+        "12_15_2015_SP20-2_45C_FUDS_80SOC.xls"
+      ]
+    },
+    "University of maryland/SP2_45C_US06.zip": {
+      "readable": true,
+      "member_count": 2,
+      "total_uncompressed_bytes": 4271581,
+      "top_extensions": {
+        ".xls": 2
+      },
+      "sample_members": [
+        "12_16_2015_SP20-2_45C_US06_50SOC.xls",
+        "12_16_2015_SP20-2_45C_US06_80SOC.xls"
+      ]
+    },
+    "University of maryland/SP2_Initial_capacity_10_16_2015.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 3738806,
+      "top_extensions": {
+        ".xls": 1
+      },
+      "sample_members": [
+        "10_16_2015_Initial capacity_SP20-2.xls"
+      ]
+    },
+    "University of maryland/SP3_0C_IC_OCV_03_09_2016.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 19920186,
+      "top_extensions": {
+        ".xls": 1
+      },
+      "sample_members": [
+        "03_09_2016_SP20-3_0C_incrementalOCV.xls"
+      ]
+    },
+    "University of maryland/SP3_0C_LC_OCV_03_03_2016.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 21491430,
+      "top_extensions": {
+        ".xls": 1
+      },
+      "sample_members": [
+        "03_03_2016_SP20-3_0C_lowcurrentOCV.xls"
+      ]
+    },
+    "University of maryland/SP3_25C_IC_OCV_12_2_2015.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 20155824,
+      "top_extensions": {
+        ".xlsx": 1
+      },
+      "sample_members": [
+        "12_2_2015_Incremental OCV test_SP20-3.xlsx"
+      ]
+    },
+    "University of maryland/SP3_25C_LC_OCV_11_16_2015.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 12983711,
+      "top_extensions": {
+        ".xls": 1
+      },
+      "sample_members": [
+        "11_16_2015_low current OCV test_SP20-3.xls"
+      ]
+    },
+    "University of maryland/SP3_45C_IC_OCV_12_09_2015.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 19458537,
+      "top_extensions": {
+        ".xlsx": 1
+      },
+      "sample_members": [
+        "12_09_2015_Incremental OCV test_SP20-3.xlsx"
+      ]
+    },
+    "University of maryland/SP3_45C_LC_OCV_11_21_2015.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 2906964,
+      "top_extensions": {
+        ".xlsx": 1
+      },
+      "sample_members": [
+        "11_21_2015_low current OCV test_SP20-3_samallcurrent.xlsx"
+      ]
+    },
+    "University of maryland/SP3_Initial capacity_10_16_2015 (1).zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 4142560,
+      "top_extensions": {
+        ".xls": 1
+      },
+      "sample_members": [
+        "10_16_2015_Initial capacity_SP20-3.xls"
+      ]
+    },
+    "University of maryland/SP3_Initial capacity_10_16_2015.zip": {
+      "readable": true,
+      "member_count": 1,
+      "total_uncompressed_bytes": 4142560,
+      "top_extensions": {
+        ".xls": 1
+      },
+      "sample_members": [
+        "10_16_2015_Initial capacity_SP20-3.xls"
+      ]
+    },
+    "XJTU Dataset/Battery-dataset-preprocessing-code-library-main.zip": {
+      "readable": true,
+      "member_count": 11,
+      "total_uncompressed_bytes": 2511860,
+      "top_extensions": {
+        ".py": 6,
+        ".ipynb": 3,
+        ".md": 1,
+        ".png": 1
+      },
+      "sample_members": [
+        "Battery-dataset-preprocessing-code-library-main/CALCEBatteryClass.py",
+        "Battery-dataset-preprocessing-code-library-main/CALCE_CS2.ipynb",
+        "Battery-dataset-preprocessing-code-library-main/HUSTBatteryClass.py",
+        "Battery-dataset-preprocessing-code-library-main/MITBatteryClass.py",
+        "Battery-dataset-preprocessing-code-library-main/OxfordBatteryClass.ipynb",
+        "Battery-dataset-preprocessing-code-library-main/README.md",
+        "Battery-dataset-preprocessing-code-library-main/RWTHBatteryClass.py",
+        "Battery-dataset-preprocessing-code-library-main/TongJiBatteryClass.py",
+        "Battery-dataset-preprocessing-code-library-main/XJTUBatteryClass.py",
+        "Battery-dataset-preprocessing-code-library-main/XJTU\u6570\u636e\u96c6\u5206\u6790.ipynb"
+      ]
+    },
+    "XJTU Dataset/drive-download-20260902T190928Z-1-001.zip": {
+      "readable": true,
+      "member_count": 68,
+      "total_uncompressed_bytes": 2099771153,
+      "top_extensions": {
+        ".mat": 49,
+        ".m": 17,
+        ".pdf": 1,
+        ".md": 1
+      },
+      "sample_members": [
+        "Codes/data_resample_5.m",
+        "Codes/data_resample_4.m",
+        "Codes/data_resample_1.m",
+        "Codes/Extract_features/get_partial_data.m",
+        "Codes/Extract_features/get_CC_data.m",
+        "Codes/Extract_features/calculate_other_features.m",
+        "Codes/Extract_features/get_features_from_CC_data.m",
+        "Data Introduction-English.pdf",
+        "Codes/readme.md",
+        "Codes/Extract_features/main_4.m"
+      ]
+    },
+    "XJTU Dataset/drive-download-20260902T190928Z-1-002.zip": {
+      "readable": true,
+      "member_count": 7,
+      "total_uncompressed_bytes": 802987806,
+      "top_extensions": {
+        ".mat": 7
+      },
+      "sample_members": [
+        "Batch-6/Sim_satellite_battery-2.mat",
+        "Batch-6/Sim_satellite_battery-8.mat",
+        "Batch-6/Sim_satellite_battery-6.mat",
+        "Batch-6/Sim_satellite_battery-3.mat",
+        "Batch-6/Sim_satellite_battery-1.mat",
+        "Batch-6/Sim_satellite_battery-5.mat",
+        "Batch-6/Sim_satellite_battery-7.mat"
+      ]
+    },
+    "XJTU Dataset/SOHbenchmark-main.zip": {
+      "readable": true,
+      "member_count": 77,
+      "total_uncompressed_bytes": 437580999,
+      "top_extensions": {
+        ".mat": 30,
+        ".xlsx": 15,
+        ".pyc": 15,
+        ".py": 14,
+        ".md": 1,
+        ".pdf": 1,
+        ".png": 1
+      },
+      "sample_members": [
+        "SOHbenchmark-main/README.md",
+        "SOHbenchmark-main/SOHbenchmark - Appendix.pdf",
+        "SOHbenchmark-main/data/MIT/charge/min_batch-3.6-6-5.6-4.755.mat",
+        "SOHbenchmark-main/data/MIT/charge/min_batch-4.4-5.6-5.2-4.252.mat",
+        "SOHbenchmark-main/data/MIT/charge/min_batch-4.8-5.2-5.2-4.16.mat",
+        "SOHbenchmark-main/data/MIT/charge/min_batch-5.2-5.2-4.8-4.16.mat",
+        "SOHbenchmark-main/data/MIT/charge/min_batch-6-5.6-4.4-3.834.mat",
+        "SOHbenchmark-main/data/MIT/charge/min_batch-7-4.8-4.8-3.652.mat",
+        "SOHbenchmark-main/data/MIT/charge/min_batch-8-4.4-4.4-3.94.mat",
+        "SOHbenchmark-main/data/MIT/charge/min_batch-8-6-4.8-3.mat"
+      ]
+    },
+    "XJTU Dataset/XJTU-Battery-Dataset-Papers-Summary-main.zip": {
+      "readable": true,
+      "member_count": 82,
+      "total_uncompressed_bytes": 22078580,
+      "top_extensions": {
+        ".png": 69,
+        ".xml": 6,
+        ".jpg": 3,
+        ".md": 2,
+        "<no_ext>": 1,
+        ".iml": 1
+      },
+      "sample_members": [
+        "XJTU-Battery-Dataset-Papers-Summary-main/.idea/.gitignore",
+        "XJTU-Battery-Dataset-Papers-Summary-main/.idea/XJTU-Battery-Dataset-Papers-Summary.iml",
+        "XJTU-Battery-Dataset-Papers-Summary-main/.idea/deployment.xml",
+        "XJTU-Battery-Dataset-Papers-Summary-main/.idea/inspectionProfiles/Project_Default.xml",
+        "XJTU-Battery-Dataset-Papers-Summary-main/.idea/inspectionProfiles/profiles_settings.xml",
+        "XJTU-Battery-Dataset-Papers-Summary-main/.idea/misc.xml",
+        "XJTU-Battery-Dataset-Papers-Summary-main/.idea/modules.xml",
+        "XJTU-Battery-Dataset-Papers-Summary-main/.idea/vcs.xml",
+        "XJTU-Battery-Dataset-Papers-Summary-main/Figures/Bi2026a-1.png",
+        "XJTU-Battery-Dataset-Papers-Summary-main/Figures/Bi2026a-2.png"
+      ]
+    }
+  },
+  "doc_references": [
+    {
+      "doc": "README.md",
+      "reference": "archive.zip",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": false
+    },
+    {
+      "doc": "README.md",
+      "reference": "work/",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "PROJECT_OVERVIEW.md",
+      "reference": "outputs/phase3_summary/phase3_outcome.md",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "PROJECT_OVERVIEW.md",
+      "reference": "outputs/phase5/comparison.md",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "PROJECT_OVERVIEW.md",
+      "reference": "outputs/phase7/shadow_pilot_report.json",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "RESEARCH_PROTOCOL.md",
+      "reference": "outputs/research/label_audit/",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "RESEARCH_PROTOCOL.md",
+      "reference": "outputs/phase3_research/",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "RESEARCH_PROTOCOL.md",
+      "reference": "outputs/research/phase3_summary/",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "RESEARCH_PROTOCOL.md",
+      "reference": "outputs/phase4_research/",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "RESEARCH_PROTOCOL.md",
+      "reference": "outputs/phase5_research/",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "RESEARCH_PROTOCOL.md",
+      "reference": "outputs/phase3",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "RESEARCH_PROTOCOL.md",
+      "reference": "outputs/phase4",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "RESEARCH_PROTOCOL.md",
+      "reference": "outputs/phase5",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "RESEARCH_RUNBOOK.md",
+      "reference": "outputs\\research\\data_integrity\\validation_gate.json",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "RESEARCH_RUNBOOK.md",
+      "reference": "outputs\\research\\label_audit\\label_audit.json",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "RESEARCH_RUNBOOK.md",
+      "reference": "outputs\\phase5_research\\seed11\\comparison.csv",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "RESEARCH_RUNBOOK.md",
+      "reference": "outputs\\research\\publication\\final\\",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "FULL_FORENSIC_AUDIT/README.md",
+      "reference": "EV_BATTERY_PIPELINE_OUTPUT.zip",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "FULL_FORENSIC_AUDIT/README.md",
+      "reference": "BATTERY_DATA_AUDIT.yaml",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "FULL_FORENSIC_AUDIT/README.md",
+      "reference": "BATTERY_DATA_AUDIT.yaml.md",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "FULL_FORENSIC_AUDIT/README.md",
+      "reference": "../BATTERY_DATA_AUDIT.yaml.md",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "FULL_FORENSIC_AUDIT/README.md",
+      "reference": "../outputs/research/measurement_semantics_v2/manifests/source_archive_manifest.csv",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "FULL_FORENSIC_AUDIT/README.md",
+      "reference": "../outputs/research/measurement_semantics_v2/manifests/source_member_manifest.csv",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "FULL_FORENSIC_AUDIT/README.md",
+      "reference": "../outputs/research/measurement_semantics_v2/manifests/identity_evidence_manifest.csv",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "FULL_FORENSIC_AUDIT/README.md",
+      "reference": "../outputs/research/measurement_semantics_v2/manifests/duplicate_content_audit.csv",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "FULL_FORENSIC_AUDIT/README.md",
+      "reference": "../outputs/research/measurement_semantics_v2/audit/gate1_1_identity_evidence_report.md",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": false
+    },
+    {
+      "doc": "FULL_FORENSIC_AUDIT/README.md",
+      "reference": "../outputs/research/data_integrity/raw_source_audit/raw_source_audit.json",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "FULL_FORENSIC_AUDIT/README.md",
+      "reference": "../outputs/research/reproducibility/repository_inventory.json",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    },
+    {
+      "doc": "FULL_FORENSIC_AUDIT/README.md",
+      "reference": "../reports/initial_repository_audit.md",
+      "is_pattern_or_placeholder": false,
+      "exists_on_disk": true
+    }
+  ]
+}

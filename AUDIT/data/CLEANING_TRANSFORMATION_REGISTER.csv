@@ -1,0 +1,10 @@
+location,step,rule,observed_effect,audit_status
+phase1/pipeline.py:load_calce_cell,CALCE manual holdout exclusion,"4 cells (CS2_3, CS2_9, CX2_3, CX2_8) skipped unconditionally via CALCE_MANUAL_HOLDOUT",Excluded before parsing,"4 cells (~4,071 part rows not in model_ready)"
+phase1/pipeline.py:load_calce_cell,CALCE min cycles threshold,Cells with <= 1 valid cycle skipped,"4 archives yield 0 cycles (CS2_21, CS2_8, CX2_31, CX2_4)",0 rows kept
+phase1/pipeline.py:load_calce_cell,CALCE implausible capacity filter,Cycles with Q < 0.02 Ah or Q > 1.50 * nominal_ah dropped,"37 rows dropped relative to Phase 1 parts (CS2_5:35, CS2_7:1, CX2_16:1)",VERIFIED_FACT
+phase1/pipeline.py:build_all,Zero/non-finite discharge capacity drop,Cycles with non-finite or <=0 capacity dropped,Handled during raw parsing,VERIFIED_FACT
+phase2/data.py:load_frame,"SOH plausibility clip [0.0, 1.30]","df[df['soh'].between(0.0, 1.30)] applied at Phase 2-7 load time, NOT in Phase 1 output","Drops 4,880 rows across all batches (XJTU Batch-6: 4,838; CALCE: 29; MIT: 13)",VERIFIED_DEFECT / SILENT_FILTER
+phase2/data.py:prepare,NaN imputation,Replaces NaN features with train-split column medians (or 0.0 if whole col NaN in train),"Temperature/IR missingness imputed by train median; MIT IR imputed to ~0.017 ohm, XJTU IR to ~0.017 ohm",VERIFIED_FACT
+phase2/data.py:RobustScalerNumpy,Robust feature scaling,"fit on train split: center=median, scale=IQR (q75-q25), clamped at 1e-6; curve scaled by center=median, scale=std>=1e-3",Applied to train/val/test without leakage except where A123/short cells enter train scaler,VERIFIED_FACT
+phase2/data.py:SequenceStore,Sliding window length & short-cell drop,lookback=32 requires len(cell_cycles) > 32 -> drops ALL 16 CALCE A123 cells cleanly from sequences,"16 A123 cells present in Ridge/PCR tabular & scaler, absent from all RNN/Transformer/LSTM/GRU models",VERIFIED_FACT / SILENT_EXCLUSION
+phase5/run.py,Pre-scaled CSV double scaling,Loads phase5/Document from Arhan Ghosarwade.csv (already z-scored/rounded) and applies RobustScalerNumpy again in prepare_mixed,Degrades Phase 5 MAE from ~0.0115 to ~0.0142,VERIFIED_DEFECT

@@ -1,0 +1,2527 @@
+{
+  "model_macs_check": {
+    "n_feat_ckpt": 40,
+    "param_count": 147655,
+    "analyze_embedded_model_reported_macs": 4510496,
+    "corrected_macs_with_lookback32_on_curve": 25588512,
+    "ratio_corrected_over_reported": 5.6731
+  },
+  "xjtu_001_code_and_docs": {
+    "Codes/data_resample_5.m": "% \u4e3b\u8981\u7528\u4e8e\u3010Batch-5\u3011\u7684\u6570\u636e\u91cd\u91c7\u6837\r\n% Author: Fujin Wang\r\n% Affiliation: XJTU\r\n\r\nclear all\r\nclc\r\nroot = '..\\Batch-5\\';\r\nfiles = dir(root);\r\n\r\nid = 0;\r\nfor i=3:length(files)\r\n    tic\r\n    file = files(i).name\r\n    split = strsplit(file,'-');\r\n    id_ = strsplit(split{2},'.');\r\n    id = str2num(id_{1})\r\n    path = [root,file];\r\n    %%\r\n    Re_data = Resample(path,'charge',3.7,4.1);\r\n    % \u90e8\u5206\u6570\u636e\u53d63.7-4.1V\r\n    % \u5168\u90e8\u6570\u636e\u53d63.5-4.3V\r\n    %%\r\n    battery(id).cycles = Re_data;\r\n    toc\r\nend\r\n\r\n%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\r\n\r\n\r\nfunction [Re_data] = Resample(path,operator,v_min,v_max,num_of_points)\r\nif(~exist('operator','var'))\r\n    operator = 'charge';  % charge or discharge\r\nend\r\nif(~exist('num_of_points','var'))\r\n    num_of_points = 128;\r\nend\r\nif(~exist('v_min','var'))\r\n    v_min = 3.7;\r\nend\r\nif(~exist('v_max','var'))\r\n    v_max = 4.1;\r\nend\r\nbattery = load(path);\r\nstart_cycle = 2; %\u4e0d\u8981\u7b2c\u4e00\u4e2a\u5468\u671f\u7684\u6570\u636e\r\ncycle_life = battery.summary.cycle_life; % \r\ncycle_num = 0;\r\ninterp_capacity = capacity_interp(battery.summary,true);\r\nfor cycle=start_cycle:cycle_life %\u904d\u5386\u6240\u6709cycle\r\n    fprintf('cycle=%d \\n',cycle);\r\n    cycle_num = cycle_num + 1;\r\n    cycle_i_data = battery.data(cycle);\r\n    segment_point = find(cycle_i_data.relative_time_min==0);\r\n    % \u83b7\u53d6\u5145\u7535\u6216\u653e\u7535\u9636\u6bb5\u6570\u636e\r\n    if strcmp(operator,'charge')\r\n        partial_data = get_partial_data(cycle_i_data,segment_point(1),segment_point(2)-1);\r\n    elseif strcmp(operator,'discharge')\r\n        partial_data = get_partial_data(cycle_i_",
+    "Codes/data_resample_4.m": "% \u4e3b\u8981\u7528\u4e8e\u3010Batch-4\u3011\u7684\u6570\u636e\u91cd\u91c7\u6837\r\n% Author: Fujin Wang\r\n% Affiliation: XJTU\r\n\r\nclear all\r\nclc\r\nroot = '..\\Batch-4\\';\r\nfiles = dir(root);\r\n\r\nid = 0;\r\nfor i=3:length(files)\r\n    tic\r\n    file = files(i).name\r\n    split = strsplit(file,'-');\r\n    id_ = strsplit(split{2},'.');\r\n    id = str2num(id_{1})\r\n    path = [root,file];\r\n    %%\r\n    Re_data = Resample(path,'charge',3.5,4.5);\r\n    % \u90e8\u5206\u6570\u636e\u53d63.7-4.1V\r\n    % \u5168\u90e8\u6570\u636e\u53d63.5-4.3V\r\n    %%\r\n    battery(id).cycles = Re_data;\r\n    toc\r\nend\r\n\r\n%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\r\n\r\n\r\nfunction [Re_data] = Resample(path,operator,v_min,v_max,num_of_points)\r\nif(~exist('operator','var'))\r\n    operator = 'charge';  % charge or discharge\r\nend\r\nif(~exist('num_of_points','var'))\r\n    num_of_points = 128;\r\nend\r\nif(~exist('v_min','var'))\r\n    v_min = 3.7;\r\nend\r\nif(~exist('v_max','var'))\r\n    v_max = 4.1;\r\nend\r\nbattery = load(path);\r\nstart_cycle = 2; %\u4e0d\u8981\u7b2c\u4e00\u4e2a\u5468\u671f\u7684\u6570\u636e\r\ncycle_life = battery.summary.cycle_life; % \r\ncycle_num = 0;\r\ninterp_capacity = capacity_interp(battery.summary,1,6,true);\r\nfor cycle=start_cycle:cycle_life %\u904d\u5386\u6240\u6709cycle\r\n    fprintf('cycle=%d \\n',cycle);\r\n    cycle_num = cycle_num + 1;\r\n    cycle_i_data = battery.data(cycle);\r\n    segment_point = find(cycle_i_data.relative_time_min==0);\r\n    % \u83b7\u53d6\u5145\u7535\u6216\u653e\u7535\u9636\u6bb5\u6570\u636e\r\n    if strcmp(operator,'charge')\r\n        partial_data = get_partial_data(cycle_i_data,segment_point(1),segment_point(2)-1);\r\n    elseif strcmp(operator,'discharge')\r\n        partial_data = get_partial_data(cycl",
+    "Codes/data_resample_1.m": "% \u4e3b\u8981\u7528\u4e8e\u3010Batch-1\u3011\u548c\u3010Batch-2\u3011\u7684\u6570\u636e\u91cd\u91c7\u6837\r\n% \u53ef\u6307\u5b9a\u91cd\u91c7\u6837\u3010\u7535\u538b\u533a\u95f4\u3011\r\n% Author: Fujin Wang\r\n% Affiliation: XJTU\r\n\r\n%%\r\nclear all;\r\nclc\r\n%% \r\nroot = '..\\Batch-1\\';\r\nfiles = dir(root);\r\n\r\nid = 0;\r\nfor i=3:length(files)\r\n    tic\r\n    file = files(i).name\r\n    split = strsplit(file,'-');\r\n    id_ = strsplit(split{2},'.');\r\n    id = str2num(id_{1})\r\n    path = [root,file];\r\n    %%\r\n    Re_data = Resample(path);\r\n    %%\r\n    battery(id).cycles = Re_data;\r\n    toc\r\nend\r\n\r\n%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\r\nfunction [Re_data] = Resample(path,operator,num_of_points,v_min,v_max)\r\nif(~exist('operator','var'))\r\n    operator = 'charge';  % charge or discharge\r\nend\r\nif(~exist('num_of_points','var'))\r\n    num_of_points = 128;\r\nend\r\nif(~exist('v_min','var'))\r\n    v_min = 3.7;\r\nend\r\nif(~exist('v_max','var'))\r\n    v_max = 4.1;\r\nend\r\nbattery = load(path);\r\n\r\nstart_cycle = 2; %\u4e0d\u8981\u7b2c\u4e00\u4e2a\u5468\u671f\u7684\u6570\u636e\r\ncycle_life = battery.summary.cycle_life; % \r\ncycle_num = 0;\r\nfor cycle=start_cycle:cycle_life %\u904d\u5386\u6240\u6709cycle\r\n    cycle_num = cycle_num + 1;\r\n    cycle_i_data = battery.data(cycle);\r\n    segment_point = find(cycle_i_data.relative_time_min==0);\r\n    % \u83b7\u53d6\u5145\u7535\u6216\u653e\u7535\u9636\u6bb5\u6570\u636e\r\n    if strcmp(operator,'charge')\r\n        partial_data = get_partial_data(cycle_i_data,segment_point(1),segment_point(2)-1);\r\n    elseif strcmp(operator,'discharge')\r\n        partial_data = get_partial_data(cycle_i_data,segment_point(3),segment_point(4)-1);\r\n    end\r\n    \r\n    % \u83b7\u53d6\u6307\u5b9a\u7535\u538b\u8303\u56f4\u7684\u6570\u636e\r\n    segment_point_2 = find(partial_data.voltage_V",
+    "Codes/Extract_features/get_partial_data.m": "\r\nfunction partial_data = get_partial_data(cycle_i_data,min_v,max_v,operator)\r\n%% \u4ece\u4e00\u4e2a\u5b8c\u6574\u7684\u5145\u653e\u7535\u5468\u671f\u4e2d\u622a\u53d6\u7535\u538b\u5904\u4e8e[min_V,max_V]\u4e2d\u7684\u6570\u636e\r\n% Author: Fujin Wang\r\n% Affiliation: XJTU\r\n\r\n% data: \u7ed3\u6784\u4f53\r\n    segment_point = find(cycle_i_data.relative_time_min==0);\r\n    % \u83b7\u53d6\u5145\u7535\u6216\u653e\u7535\u9636\u6bb5\u6570\u636e\r\n    if strcmp(operator,'charge')\r\n        s = segment_point(1);\r\n        e = segment_point(2)-1;\r\n    elseif strcmp(operator,'discharge')\r\n        s = segment_point(3);\r\n        e = segment_point(4)-1;\r\n    end\r\n    partial_data.relative_time_min = cycle_i_data.relative_time_min(s:e);\r\n    partial_data.voltage_V = cycle_i_data.voltage_V(s:e);\r\n    partial_data.current_A = cycle_i_data.current_A(s:e);\r\n    partial_data.temperature_C = cycle_i_data.temperature_C(s:e);\r\n    \r\n    % \u83b7\u53d6\u6307\u5b9a\u7535\u538b\u8303\u56f4\u7684\u6570\u636e\r\n    segment_point_2 = find(partial_data.voltage_V > min_v & partial_data.voltage_V < max_v);\r\n    s = segment_point_2(1);\r\n    e = segment_point_2(end);\r\n    partial_data.relative_time_min = cycle_i_data.relative_time_min(s:e);\r\n    partial_data.voltage_V = cycle_i_data.voltage_V(s:e);\r\n    partial_data.current_A = cycle_i_data.current_A(s:e);\r\n    partial_data.temperature_C = cycle_i_data.temperature_C(s:e);\r\n    partial_data.relative_time_min = partial_data.relative_time_min - partial_data.relative_time_min(1);\r\nend",
+    "Codes/Extract_features/get_CC_data.m": "function [charge_data,CC_data,CV_data] = get_CC_data(cycle_i_data)\r\n%% \u5206\u79bb\u51fa\u3010\u6052\u6d41\u3011\u5145\u7535\u9636\u6bb5\u548c\u3010\u6052\u538b\u3011\u5145\u7535\u9636\u6bb5\u7684\u6570\u636e\r\n% Author: Fujin Wang\r\n% Affiliation: XJTU\r\n% \u627e\u51fa\u5145\u7535\u9636\u6bb5\u7684\u6570\u636e\uff0c\u7535\u6d41\u5927\u4e8e0\r\ncharge_data_index = find(cycle_i_data.current_A>0);\r\ncharge_data.relative_time_min = cycle_i_data.relative_time_min(charge_data_index);\r\ncharge_data.voltage_V = cycle_i_data.voltage_V(charge_data_index);\r\ncharge_data.current_A = cycle_i_data.current_A(charge_data_index);\r\ncharge_data.temperature_C = cycle_i_data.temperature_C(charge_data_index);\r\ncharge_data.relative_time_min = charge_data.relative_time_min - charge_data.relative_time_min(1);\r\n\r\n% \u627e\u51fa\u6052\u6d41\u548c\u6052\u538b\u5145\u7535\u7684\u5207\u6362\u70b9\uff0c\u7535\u538b\u7b2c\u4e00\u6b21\u4e0a\u5347\u52304.2V\r\nchange_indexes = find(charge_data.voltage_V>=4.199);\r\nchange_index = change_indexes(1);\r\n\r\n% \u6052\u6d41\u9636\u6bb5\u6570\u636e\r\nCC_data.relative_time_min = charge_data.relative_time_min(1:change_index-1);\r\nCC_data.voltage_V = charge_data.voltage_V(1:change_index-1);\r\nCC_data.current_A = charge_data.current_A(1:change_index-1);\r\nCC_data.temperature_C = charge_data.temperature_C(1:change_index-1);\r\n\r\n%\u6052\u538b\u9636\u6bb5\u6570\u636e\r\nCV_data.relative_time_min = charge_data.relative_time_min(change_index:end);\r\nCV_data.voltage_V = charge_data.voltage_V(change_index:end);\r\nCV_data.current_A = charge_data.current_A(change_index:end);\r\nCV_data.temperature_C = charge_data.temperature_C(change_index:end);\r\nCV_data.relative_time_min = CV_data.relative_time_min - CV_data.relative_time_min(1);\r\nend",
+    "Codes/Extract_features/calculate_other_features.m": "function [] = calculate_other_features()\r\n\r\nend",
+    "Codes/Extract_features/get_features_from_CC_data.m": "function [fea_CC,fea_delta_V] = get_features_from_CC_data(CC_data,V_start,V_end)\r\n%% \u4ece\u6052\u6d41\u5145\u7535\u9636\u6bb5\u7684\u6570\u636e\u4e2d\u63d0\u53d6\u7279\u5f81\r\n%% \u5176\u4e2d\u90e8\u5206\u7279\u5f81\u6765\u81ea\u4e8e\u7535\u538b\u5904\u4e8e\u3010V_start,V_end\u3011\u533a\u95f4\u7684\u6570\u636e\uff0c\u9ed8\u8ba4\u4e3a3.9-4.0V\u4e4b\u95f4\r\n%% CC_data \u5305\u542b\uff1arelative_time_min, voltage_V, current_A, temperature_C\r\n% Author: Fujin Wang\r\n% Affiliation: XJTU\r\nif(~exist('V_start','var'))\r\n    V_start = 3.9;  % \u5982\u679c\u672a\u51fa\u73b0\u8be5\u53d8\u91cf\uff0c\u5219\u5bf9\u5176\u8fdb\u884c\u8d4b\u503c\r\nend\r\nif(~exist('V_end','var'))\r\n    V_end = 4.0;  % \u5982\u679c\u672a\u51fa\u73b0\u8be5\u53d8\u91cf\uff0c\u5219\u5bf9\u5176\u8fdb\u884c\u8d4b\u503c\r\nend\r\nCC_data.normalized_voltage = (CC_data.voltage_V - min(CC_data.voltage_V))/(max(CC_data.voltage_V) - min(CC_data.voltage_V));\r\n% \u6574\u4e2a\u6052\u6d41\u5145\u7535\u9636\u6bb5\u7684\u7edf\u8ba1\u7279\u5f81\r\nfea_CC = get_statistical_characteristic(CC_data);\r\n%\u6052\u6d41\u5145\u7535\u65f6\u95f4\r\nfea_CC.CCCT = CC_data.relative_time_min(end) - CC_data.relative_time_min(1); \r\n% \u66f2\u7ebf\u71b5\r\nfea_CC.entropy = entropy(CC_data.normalized_voltage);\r\n\r\n\r\n%% \u627e\u5230\u7535\u538b\u5904\u4e8e3.9-4.0V\u4e4b\u95f4\u7684\u6570\u636e\r\nindexes = find(CC_data.voltage_V>=V_start & CC_data.voltage_V<=V_end);\r\ndelta_V_data.relative_time_min = CC_data.relative_time_min(indexes);\r\ndelta_V_data.voltage_V = CC_data.voltage_V(indexes);\r\ndelta_V_data.current_A = CC_data.current_A(indexes);\r\ndelta_V_data.temperature_C = CC_data.temperature_C(indexes);\r\ndelta_V_data.normalized_voltage = (delta_V_data.voltage_V - min(delta_V_data.voltage_V))/(max(delta_V_data.voltage_V) - min(delta_V_data.voltage_V));\r\n% \u7535\u538b\u5904\u4e8e3.9-4.0\u8fd9\u4e00\u6bb5\u7684\u7edf\u8ba1\u7279\u5f81\r\nfea_delta_V = get_statistical_characteristic(delta_V_data);\r\n% \u8ba1\u7b97dv/dt\uff0c\u53733.9-4.0V\u8fd9\u4e00\u6bb5\u7535\u538b\u66f2\u7ebf\u7684\u659c\u7387\r\nfea_delta_V.dV_devide_dt = (delta_V_data.voltage_V(end) - delta_V_data.voltage_V(1)) / (delta_V_data.relative_time_min(end) - delta_V_data.",
+    "Codes/readme.md": "data_resample_x.m \u7528\u4e8e\u91cd\u91c7\u6837\uff0c\u5f97\u5230\u6587\u4e2d\u7684\u3010complete charging data\u3011\u548c\u3010partial charging data\u3011\r\nExtract_features\u6587\u4ef6\u91cc\u9762\u7684\u4ee3\u7801\u7528\u4e8e\u63d0\u53d6\u7279\u5f81\r\n# \u6ce8\u610f\uff1a\r\n\u4e0d\u7ba1\u662f\u91cd\u91c7\u6837\u8fd8\u662f\u63d0\u53d6\u7279\u5f81\u90fd\u6709\u66f4\u591a\u7684\u65b9\u6cd5\uff0c\u751a\u81f3\u4e5f\u53ef\u4ee5\u63d0\u53d6\u66f4\u597d\u66f4\u5177\u6709\u4ee3\u8868\u6027\u7684\u7279\u5f81\uff0c\u8fd9\u91cc\u53ea\u662f\u4e3a\u6211\u4eec\u516c\u5f00\u7684\u6570\u636e\u96c6\u63d0\u4f9b\u4e00\u4e2a\u9884\u5904\u7406\u7684\u4ee3\u7801\u793a\u4f8b\uff0c\u7814\u7a76\u8005\u53ef\u4ee5\u5728\u6b64\u57fa\u7840\u4e0a\u8fdb\u884c\u6539\u8fdb\u548c\u521b\u65b0\u3002\r\n\r\n\r\n\r\nThe files \"data_resample_x.m\" are used for resampling to obtain the \"complete charging data\" and \"partial charging data\" mentioned in our paper. The codes in the \"Extract_features\" file are used for handcraft features.\r\n# Note:\r\nThere are various methods for both resampling and feature extraction, and even better and more representative features can be extracted. These codes serve as an example for preprocessing our publicly available dataset, and researchers can build upon them for further improvement and innovation.",
+    "Codes/Extract_features/main_4.m": "% \u4e3b\u8981\u7528\u4e8e\u63d0\u53d6\u3010Batch-4\u3011\u7684\u7279\u5f81\r\n% Author: Fujin Wang\r\n% Affiliation: XJTU\r\n\r\nclear all\r\nclc\r\nroot = '..\\..\\Batch-4\\';\r\nfiles = dir(root);\r\nid = 0;\r\nfor i = 3:length(files)\r\n    tic\r\n    file = files(i).name\r\n    split = strsplit(file,'-');\r\n    id_ = strsplit(split{2},'.');\r\n    id = str2num(id_{1});\r\n    path = [root,file];\r\n    feature_table = extract_features(path);\r\n    battery(id).features = feature_table;\r\nend\r\n%% \u4fdd\u5b58\u5230Excel\r\nfor i=1:length(battery)\r\n    tic\r\n    table_i = battery(i).features;\r\n    writetable(table_i,'batch-4_features.xlsx','Sheet',i);\r\n    toc\r\nend\r\n%%\r\n\r\n\r\n%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\r\nfunction [TABLE] = extract_features(path)\r\nbattery = load(path);\r\noperator = 'charge';  % charge or discharge\r\nstart_cycle = 2;\r\ncycle_life = battery.summary.cycle_life;\r\n%%\r\ncycle_num = 0;\r\nTotal_Features = {};\r\ninterp_capacity = capacity_interp(battery.summary,1,6,true);\r\nfor cycle=start_cycle:cycle_life %\u904d\u5386\u6240\u6709cycle\r\n    cycle_num = cycle_num + 1;\r\n    cycle_i_data = battery.data(cycle);\r\n    %partial_data = get_partial_data(cycle_i_data,v_min,v_max,operator);\r\n    [charge_data,CC_data,CV_data] = get_CC_data(cycle_i_data); %\u628a\u5145\u7535\u6570\u636e\u5206\u6210\u3010\u6052\u6d41\u3011\u5145\u7535\u548c\u3010\u6052\u538b\u3011\u5145\u7535\u4e24\u90e8\u5206\r\n    charge_features = get_statistical_characteristic(charge_data);\r\n    [fea_CC,fea_delta_V] = get_features_from_CC_data(CC_data); %\u4ece\u6052\u6d41\u5145\u7535\u6570\u636e\u4e2d\u63d0\u53d6\u7279\u5f81\r\n    [fea_CV,fea_delta_I] = get_features_from_CV_data(CV_data); %\u4ece\u6052\u538b\u5145\u7535\u6570\u636e\u4e2d\u63d0\u53d6\u7279\u5f81\r\n    Total_Features.charge_features(cycle_num) = charge_feature",
+    "Codes/Extract_features/main_6.m": "% \u4e3b\u8981\u7528\u4e8e\u63d0\u53d6\u3010Batch-6\u3011\u7684\u7279\u5f81\r\n% Author: Fujin Wang\r\n% Affiliation: XJTU\r\n\r\nclear all\r\nclc\r\nroot = '..\\..\\Batch-6\\';\r\nfiles = dir(root);\r\nid = 0;\r\nfor i = 3:length(files)\r\n    tic\r\n    file = files(i).name\r\n    split = strsplit(file,'-');\r\n    id_ = strsplit(split{2},'.');\r\n    id = str2num(id_{1});\r\n    path = [root,file];\r\n    feature_table = extract_features(path);\r\n    battery(id).features = feature_table;\r\nend\r\n%% \u4fdd\u5b58\u5230Excel\r\nfor i=1:length(battery)\r\n    tic\r\n    table_i = battery(i).features;\r\n    writetable(table_i,'batch-6_features.xlsx','Sheet',i);\r\n    toc\r\nend\r\n%%\r\n\r\n\r\n\r\n%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\r\nfunction [TABLE] = extract_features(path)\r\nbattery = load(path);\r\noperator = 'charge';  % charge or discharge\r\nstart_cycle = 2;\r\ncycle_life = battery.summary.cycle_life;\r\n%%\r\ncycle_num = 0;\r\nTotal_Features = {};\r\n% \u83b7\u53d6\u6d4b\u5bb9\u91cf\u7684\u5468\u671f\u7d22\u5f15\r\ntest_capacity_index = [];\r\nfor i=1:cycle_life\r\n    if contains(battery.data(i).description,'[test capacity]')\r\n        test_capacity_index = [test_capacity_index,i];\r\n    end\r\nend\r\n% \u5bb9\u91cf\u63d2\u503c\r\ninterp_capacity = capacity_interp(battery.summary,test_capacity_index,true);\r\n\r\nfor cycle=start_cycle:cycle_life %\u904d\u5386\u6240\u6709cycle\r\n    fprintf('cycle=%d \\n',cycle)\r\n    \r\n    raw_cycle_i_data = battery.data(cycle);\r\n    \r\n    % \u83b7\u53d6\u7535\u538b\u5927\u4e8e3.9V\u4ee5\u4e0a\u7684\u6570\u636e\r\n    segment_point = find(raw_cycle_i_data.voltage_V > 3.9);\r\n    segment_point2 = find(raw_cycle_i_data.voltage_V > 3.9 & raw_cycle_i_data.voltage_V<4.0 & raw_cycle_i_data.current_A>0);",
+    "Codes/data_resample_6.m": "% \u4e3b\u8981\u7528\u4e8e\u3010Batch-6\u3011\u7684\u6570\u636e\u91cd\u91c7\u6837\r\n% Author: Fujin Wang\r\n% Affiliation: XJTU\r\n\r\nclear all\r\nclc\r\nroot = '..\\Batch-6\\';\r\nfiles = dir(root);\r\n\r\nid = 0;\r\nfor i=3:length(files)\r\n    tic\r\n    file = files(i).name\r\n    split = strsplit(file,'-');\r\n    id_ = strsplit(split{2},'.');\r\n    id = str2num(id_{1})\r\n    path = [root,file];\r\n    %%\r\n    Re_data = Resample(path,'charge',3.9,4.3);  \r\n    %\u90e8\u5206\u6570\u636e\uff0c\u7535\u538b\u53d63.9-4.19\r\n    %\u5168\u90e8\u6570\u636e\uff0c\u7535\u538b\u53d63.9-4.30\r\n    %%\r\n    battery(id).cycles = Re_data;\r\n    toc\r\nend\r\n\r\n%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\r\n\r\n\r\nfunction [Re_data] = Resample(path,operator,v_min,v_max,num_of_points)\r\nif(~exist('operator','var'))\r\n    operator = 'charge';  % charge or discharge\r\nend\r\nif(~exist('num_of_points','var'))\r\n    num_of_points = 128;\r\nend\r\nif(~exist('v_min','var'))\r\n    v_min = 3.7;\r\nend\r\nif(~exist('v_max','var'))\r\n    v_max = 4.1;\r\nend\r\nbattery = load(path);\r\nstart_cycle = 2; %\u4e0d\u8981\u7b2c\u4e00\u4e2a\u5468\u671f\u7684\u6570\u636e\r\ncycle_life = battery.summary.cycle_life; % \r\n\r\n% \u83b7\u53d6\u6d4b\u5bb9\u91cf\u7684\u5468\u671f\u7d22\u5f15\r\ntest_capacity_index = [];\r\nfor i=1:cycle_life\r\n    if contains(battery.data(i).description,'[test capacity]')\r\n        test_capacity_index = [test_capacity_index,i];\r\n    end\r\nend\r\n% \u5bb9\u91cf\u63d2\u503c\r\ninterp_capacity = capacity_interp(battery.summary,test_capacity_index,true);\r\ncycle_num = 0;\r\nfor cycle=start_cycle:cycle_life %\u904d\u5386\u6240\u6709cycle\r\n    fprintf('cycle=%d \\n',cycle);\r\n    cycle_i_data = battery.data(cycle);\r\n    segment_point = find(cycle_i_data.relative_time_min==0);\r\n    % \u83b7\u53d6\u5145\u7535\u6216\u653e\u7535\u9636\u6bb5\u6570\u636e\r\n    if strcmp(op",
+    "Codes/data_resample_3.m": "% \u4e3b\u8981\u7528\u4e8e\u3010Batch-3\u3011\u7684\u6570\u636e\u91cd\u91c7\u6837\r\n% Author: Fujin Wang\r\n% Affiliation: XJTU\r\n\r\nclear all\r\nclc\r\nroot = '..\\Batch-3\\';\r\nfiles = dir(root);\r\n\r\nid = 0;\r\nfor i=3:length(files)\r\n    tic\r\n    file = files(i).name\r\n    split = strsplit(file,'-');\r\n    id_ = strsplit(split{2},'.');\r\n    id = str2num(id_{1});\r\n    path = [root,file];\r\n    %%\r\n    Re_data = Resample(path,'charge',3.7,4.1);\r\n    \r\n    %%\r\n    battery(id).cycles = Re_data;\r\n\r\n    toc\r\nend\r\n\r\n%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\r\n\r\n\r\nfunction [Re_data] = Resample(path,operator,v_min,v_max,num_of_points)\r\nif(~exist('operator','var'))\r\n    operator = 'charge';  % charge or discharge\r\nend\r\nif(~exist('num_of_points','var'))\r\n    num_of_points = 128;\r\nend\r\nif(~exist('v_min','var'))\r\n    v_min = 3.7;\r\nend\r\nif(~exist('v_max','var'))\r\n    v_max = 4.1;\r\nend\r\nbattery = load(path);\r\nstart_cycle = 2; %\u4e0d\u8981\u7b2c\u4e00\u4e2a\u5468\u671f\u7684\u6570\u636e\r\ncycle_life = battery.summary.cycle_life; % \r\ncycle_num = 0;\r\ninterp_capacity = capacity_interp(battery.summary,start_cycle,true);\r\nlength(interp_capacity);\r\nfor cycle=start_cycle:cycle_life %\u904d\u5386\u6240\u6709cycle\r\n    fprintf('cycle=%d \\n',cycle);\r\n    cycle_num = cycle_num + 1;\r\n    cycle_i_data = battery.data(cycle);\r\n    segment_point = find(cycle_i_data.relative_time_min==0);\r\n    % \u83b7\u53d6\u5145\u7535\u6216\u653e\u7535\u9636\u6bb5\u6570\u636e\r\n    if strcmp(operator,'charge')\r\n        partial_data = get_partial_data(cycle_i_data,segment_point(1),segment_point(2)-1);\r\n    elseif strcmp(operator,'discharge')\r\n        partial_data = get_partial_data(cyc",
+    "Codes/Extract_features/feature_struct_to_table.m": "function [merged_table] = feature_struct_to_table(Total_Features)\r\n% Author: Fujin Wang\r\n% Affiliation: XJTU\r\nfea_CC_table = struct2table(Total_Features.fea_CC);\r\nfea_charge_table = struct2table(Total_Features.charge_features);\r\nfea_delta_V_table = struct2table(Total_Features.fea_delta_V);\r\nfea_CV_table = struct2table(Total_Features.fea_CV);\r\nfea_delta_I_table = struct2table(Total_Features.fea_delta_I);\r\n\r\nTable.fea_CC_table = removevars(fea_CC_table,{'C_mean','C_std','C_skewness','C_kurtosis'});\r\nTable.fea_delta_V_table = removevars(fea_delta_V_table,{'C_mean','C_std','C_skewness','C_kurtosis'});\r\nTable.fea_CV_table = removevars(fea_CV_table,{'V_mean','V_std','V_skewness','V_kurtosis'});\r\nTable.fea_delta_I_table = removevars(fea_delta_I_table,{'V_mean','V_std','V_skewness','V_kurtosis'});\r\nTable.fea_charge_table = fea_charge_table;\r\n\r\ntable_names = fieldnames(Table);\r\ncell_name = {'CC_','dV_','CV_','dI_','Charge_'};\r\nfor t = 1:length(table_names)\r\n    k = table_names(t);\r\n    key = k{1};\r\n    min_table = Table.(key);\r\n    names = min_table.Properties.VariableNames;\r\n    add = cell_name{t};\r\n    for i=1:length(names)\r\n        names{i}=[add,names{i}];\r\n    end\r\n    Table.(key).Properties.VariableNames = names;\r\nend\r\nmerged_table = [Table.fea_CC_table,Table.fea_delta_V_table,Table.fea_CV_table,Table.fea_delta_I_table,Table.fea_charge_table];\r\nend",
+    "Codes/Extract_features/get_statistical_characteristic.m": "function [features] = get_statistical_characteristic(cycle_i_data)\r\n%% \u8ba1\u7b97\u67d0\u4e00\u6bb5\u6570\u636e\u7684\u7edf\u8ba1\u7279\u5f81\uff0c\u6bd4\u5982\u6574\u4e2a\u5145\u7535\u9636\u6bb5\u7684\uff0c\u6216\u8005\u7535\u538b\u4ece3.5\u4e0a\u5347\u52304.0V\u8fd9\u4e00\u9636\u6bb5\u7684\r\n% Author: Fujin Wang\r\n% Affiliation: XJTU\r\n\r\ntime = cycle_i_data.relative_time_min - cycle_i_data.relative_time_min(1);\r\nvoltage = cycle_i_data.voltage_V;\r\ncurrent = cycle_i_data.current_A;\r\ntemperature = cycle_i_data.temperature_C;\r\n% \u80fd\u91cf\r\nP = voltage .* current;\r\ndt = time/60;\r\nfeatures.energy = trapz(dt,P);\r\n\r\n% \u7535\u91cf\r\nfeatures.Q = trapz(dt,current);\r\n\r\n% \u5747\u503c\r\nfeatures.t_mean = mean(time);\r\nfeatures.V_mean = mean(voltage);\r\nfeatures.C_mean = mean(current);\r\nfeatures.T_mean = mean(temperature);\r\n\r\n% std\r\nfeatures.C_std = std(current,1);\r\nfeatures.V_std = std(voltage,1);\r\nfeatures.T_std = std(temperature,1);\r\n\r\n% skewness\r\nfeatures.C_skewness = skewness(current);\r\nfeatures.V_skewness = skewness(voltage);\r\nfeatures.T_skewness = skewness(temperature);\r\n\r\n% kurtosis\r\nfeatures.C_kurtosis = kurtosis(current);\r\nfeatures.V_kurtosis = kurtosis(voltage);\r\nfeatures.T_kurtosis = kurtosis(temperature);\r\n        \r\nend",
+    "Codes/Extract_features/main_1.m": "% \u4e3b\u8981\u7528\u4e8e\u63d0\u53d6\u3010Batch-1\u3011\u548c\u3010Batch-2\u3011\u7684\u7279\u5f81\r\n% Author: Fujin Wang\r\n% Affiliation: XJTU\r\n\r\nclear all\r\nclc\r\nroot = '..\\..\\Batch-1\\';\r\nfiles = dir(root);\r\nid = 0;\r\nfor i = 3:length(files)\r\n    tic\r\n    file = files(i).name\r\n    split = strsplit(file,'-');\r\n    id_ = strsplit(split{2},'.');\r\n    id = str2num(id_{1})\r\n    path = [root,file];\r\n    feature_table = extract_features(path);\r\n    battery(id).features = feature_table;\r\nend\r\n%% \u4fdd\u5b58\u5230Excel\r\nfor i=1:length(battery)\r\n    tic\r\n    table_i = battery(i).features;\r\n    writetable(table_i,'batch-1_features.xlsx','Sheet',i);\r\n    toc\r\nend\r\n%%\r\n\r\n\r\n%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\r\nfunction [TABLE] = extract_features(path)\r\nbattery = load(path);\r\noperator = 'charge';  % charge or discharge\r\nstart_cycle = 2;\r\ncycle_life = battery.summary.cycle_life;\r\n%%\r\ncycle_num = 0;\r\nTotal_Features = {};\r\nfor cycle=start_cycle:cycle_life %\u904d\u5386\u6240\u6709cycle\r\n    cycle_num = cycle_num + 1;\r\n    cycle_i_data = battery.data(cycle);\r\n    %partial_data = get_partial_data(cycle_i_data,v_min,v_max,operator);\r\n    [charge_data,CC_data,CV_data] = get_CC_data(cycle_i_data); %\u628a\u5145\u7535\u6570\u636e\u5206\u6210\u3010\u6052\u6d41\u3011\u5145\u7535\u548c\u3010\u6052\u538b\u3011\u5145\u7535\u4e24\u90e8\u5206\r\n    charge_features = get_statistical_characteristic(charge_data);\r\n    [fea_CC,fea_delta_V] = get_features_from_CC_data(CC_data); %\u4ece\u6052\u6d41\u5145\u7535\u6570\u636e\u4e2d\u63d0\u53d6\u7279\u5f81\r\n    [fea_CV,fea_delta_I] = get_features_from_CV_data(CV_data); %\u4ece\u6052\u538b\u5145\u7535\u6570\u636e\u4e2d\u63d0\u53d6\u7279\u5f81\r\n    Total_Features.charge_features(cycle_num) = charge_features;\r\n    Total_Features.fea_CC(cycle_num) = fea_CC;\r\n ",
+    "Codes/Extract_features/get_features_from_CV_data.m": "function [fea_CV,fea_delta_I] = get_features_from_CV_data(CV_data,I_max,I_min)\r\n%% \u4ece\u6052\u538b\u5145\u7535\u9636\u6bb5\u7684\u6570\u636e\u4e2d\u63d0\u53d6\u7279\u5f81\r\n%% CV_data \u5305\u542b\uff1arelative_time_min, voltage_V, current_A, temperature_C\r\n% Author: Fujin Wang\r\n% Affiliation: XJTU\r\nif(~exist('I_max','var'))\r\n    I_max = 1.0;  % \u5982\u679c\u672a\u51fa\u73b0\u8be5\u53d8\u91cf\uff0c\u5219\u5bf9\u5176\u8fdb\u884c\u8d4b\u503c\r\nend\r\nif(~exist('I_min','var'))\r\n    I_min = 0.9;  % \u5982\u679c\u672a\u51fa\u73b0\u8be5\u53d8\u91cf\uff0c\u5219\u5bf9\u5176\u8fdb\u884c\u8d4b\u503c\r\nend\r\nCV_data.normalized_current = (CV_data.current_A - min(CV_data.current_A))/(max(CV_data.current_A)-min(CV_data.current_A));\r\n% \u6574\u4e2a\u6052\u538b\u5145\u7535\u9636\u6bb5\u7684\u7edf\u8ba1\u7279\u5f81\r\nfea_CV = get_statistical_characteristic(CV_data);\r\n%\u6052\u538b\u5145\u7535\u65f6\u95f4\r\nfea_CV.CVCT = CV_data.relative_time_min(end) - CV_data.relative_time_min(1); \r\n% \u66f2\u7ebf\u71b5\r\nfea_CV.entropy = entropy(CV_data.normalized_current);\r\n\r\n\r\n%% \u627e\u5230\u7535\u6d41\u5904\u4e8e1.0-0.9A\u4e4b\u95f4\u7684\u6570\u636e\r\nindexes = find(CV_data.current_A>=I_min & CV_data.current_A<=I_max);\r\ndelta_I_data.relative_time_min = CV_data.relative_time_min(indexes);\r\ndelta_I_data.voltage_V = CV_data.voltage_V(indexes);\r\ndelta_I_data.current_A = CV_data.current_A(indexes);\r\ndelta_I_data.temperature_C = CV_data.temperature_C(indexes);\r\ndelta_I_data.normalized_current = (delta_I_data.current_A - min(delta_I_data.current_A))/(max(delta_I_data.current_A)-min(delta_I_data.current_A));\r\n% \u7535\u6d41\u5904\u4e8e1.0-0.9\u8fd9\u4e00\u6bb5\u7684\u7edf\u8ba1\u7279\u5f81\r\nfea_delta_I = get_statistical_characteristic(delta_I_data);\r\n% \u8ba1\u7b97dI/dt\uff0c\u53730.9-1.0A\u8fd9\u4e00\u6bb5\u7535\u6d41\u66f2\u7ebf\u7684\u659c\u7387\r\nfea_delta_I.dI_devide_dt = (delta_I_data.current_A(end) - delta_I_data.current_A(1)) / (delta_I_data.relative_time_min(end) - delta_I_data.relative_time_min(1));\r\nfea_delta_I.entropy = entropy(delta_I_da",
+    "Codes/Extract_features/main_5.m": "% \u4e3b\u8981\u7528\u4e8e\u63d0\u53d6\u3010Batch-5\u3011\u7684\u7279\u5f81\r\n% Author: Fujin Wang\r\n% Affiliation: XJTU\r\n\r\nclear all\r\nclc\r\nroot = '..\\..\\Batch-5\\';\r\nfiles = dir(root);\r\nid = 0;\r\nfor i = 3:length(files)\r\n    tic\r\n    file = files(i).name\r\n    split = strsplit(file,'-');\r\n    id_ = strsplit(split{2},'.');\r\n    id = str2num(id_{1});\r\n    path = [root,file];\r\n    feature_table = extract_features(path);\r\n    battery(id).features = feature_table;\r\nend\r\n%% \u4fdd\u5b58\u5230Excel\r\nfor i=1:length(battery)\r\n    tic\r\n    table_i = battery(i).features;\r\n    writetable(table_i,'batch-5_features.xlsx','Sheet',i);\r\n    toc\r\nend\r\n%%\r\n\r\n\r\n\r\n%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\r\nfunction [TABLE] = extract_features(path)\r\nbattery = load(path);\r\noperator = 'charge';  % charge or discharge\r\nstart_cycle = 2;\r\ncycle_life = battery.summary.cycle_life;\r\n%%\r\ncycle_num = 0;\r\nTotal_Features = {};\r\ninterp_capacity = capacity_interp(battery.summary,true);\r\nfor cycle=start_cycle:cycle_life %\u904d\u5386\u6240\u6709cycle\r\n    fprintf('cycle=%d \\n',cycle)\r\n    cycle_num = cycle_num + 1;\r\n    cycle_i_data = battery.data(cycle);\r\n    %partial_data = get_partial_data(cycle_i_data,v_min,v_max,operator);\r\n    [charge_data,CC_data,CV_data] = get_CC_data(cycle_i_data); %\u628a\u5145\u7535\u6570\u636e\u5206\u6210\u3010\u6052\u6d41\u3011\u5145\u7535\u548c\u3010\u6052\u538b\u3011\u5145\u7535\u4e24\u90e8\u5206\r\n    charge_features = get_statistical_characteristic(charge_data);\r\n    [fea_CC,fea_delta_V] = get_features_from_CC_data(CC_data); %\u4ece\u6052\u6d41\u5145\u7535\u6570\u636e\u4e2d\u63d0\u53d6\u7279\u5f81\r\n    [fea_CV,fea_delta_I] = get_features_from_CV_data(CV_data); %\u4ece\u6052\u538b\u5145\u7535\u6570\u636e\u4e2d\u63d0\u53d6\u7279\u5f81\r\n    Total_Features.charge_feat",
+    "Codes/Extract_features/main_3.m": "% \u4e3b\u8981\u7528\u4e8e\u63d0\u53d6\u3010Batch-3\u3011\u7684\u7279\u5f81\r\n% Author: Fujin Wang\r\n% Affiliation: XJTU\r\n\r\nclear all\r\nclc\r\nroot = '..\\..\\Batch-3\\';\r\nfiles = dir(root);\r\nid = 0;\r\nfor i = 3:length(files)\r\n    tic\r\n    file = files(i).name\r\n    split = strsplit(file,'-');\r\n    id_ = strsplit(split{2},'.');\r\n    id = str2num(id_{1})\r\n    path = [root,file];\r\n    feature_table = extract_features(path);\r\n    battery(id).features = feature_table;\r\n\r\nend\r\n%% \u4fdd\u5b58\u5230Excel\r\nfor i=1:length(battery)\r\n    tic\r\n    table_i = battery(i).features;\r\n    writetable(table_i,'batch-3_features.xlsx','Sheet',i);\r\n    toc\r\nend\r\n%%\r\n\r\n\r\n%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\r\nfunction [TABLE] = extract_features(path)\r\nbattery = load(path);\r\noperator = 'charge';  % charge or discharge\r\nstart_cycle = 2;\r\ncycle_life = battery.summary.cycle_life;\r\n%%\r\ncycle_num = 0;\r\nTotal_Features = {};\r\ninterp_capacity = capacity_interp(battery.summary,start_cycle,true);\r\nfor cycle=start_cycle:cycle_life %\u904d\u5386\u6240\u6709cycle\r\n    cycle_num = cycle_num + 1;\r\n    cycle_i_data = battery.data(cycle);\r\n    %partial_data = get_partial_data(cycle_i_data,v_min,v_max,operator);\r\n    [charge_data,CC_data,CV_data] = get_CC_data(cycle_i_data); %\u628a\u5145\u7535\u6570\u636e\u5206\u6210\u3010\u6052\u6d41\u3011\u5145\u7535\u548c\u3010\u6052\u538b\u3011\u5145\u7535\u4e24\u90e8\u5206\r\n    charge_features = get_statistical_characteristic(charge_data);\r\n    [fea_CC,fea_delta_V] = get_features_from_CC_data(CC_data); %\u4ece\u6052\u6d41\u5145\u7535\u6570\u636e\u4e2d\u63d0\u53d6\u7279\u5f81\r\n    [fea_CV,fea_delta_I] = get_features_from_CV_data(CV_data); %\u4ece\u6052\u538b\u5145\u7535\u6570\u636e\u4e2d\u63d0\u53d6\u7279\u5f81\r\n    Total_Features.charge_features(cycle_num) = charg"
+  },
+  "xjtu_batch6_raw_cycles": {
+    "Batch-6/Sim_satellite_battery-1.mat": {
+      "cycles": 949,
+      "q_min": 0.111,
+      "q_median": 1.512,
+      "q_max": 1.999,
+      "first_10_median": 1.0675,
+      "first_18_q": [
+        1.991,
+        0.111,
+        0.445,
+        0.756,
+        0.912,
+        1.023,
+        1.922,
+        1.112,
+        1.201,
+        1.245,
+        1.29,
+        1.334,
+        1.928,
+        1.378,
+        1.423,
+        1.512,
+        1.534,
+        1.556
+      ],
+      "gt_1_30_times_first10_median_count": 543
+    },
+    "Batch-6/Sim_satellite_battery-2.mat": {
+      "cycles": 1226,
+      "q_min": 0.111,
+      "q_median": 1.534,
+      "q_max": 2.001,
+      "first_10_median": 1.0675,
+      "first_18_q": [
+        1.99,
+        0.111,
+        0.445,
+        0.756,
+        0.911,
+        1.023,
+        1.923,
+        1.112,
+        1.2,
+        1.245,
+        1.289,
+        1.334,
+        1.927,
+        1.378,
+        1.423,
+        1.512,
+        1.534,
+        1.556
+      ],
+      "gt_1_30_times_first10_median_count": 709
+    },
+    "Batch-6/Sim_satellite_battery-3.mat": {
+      "cycles": 908,
+      "q_min": 0.111,
+      "q_median": 1.512,
+      "q_max": 1.991,
+      "first_10_median": 1.0675,
+      "first_18_q": [
+        1.986,
+        0.111,
+        0.445,
+        0.756,
+        0.912,
+        1.023,
+        1.923,
+        1.112,
+        1.201,
+        1.245,
+        1.29,
+        1.334,
+        1.93,
+        1.379,
+        1.423,
+        1.512,
+        1.534,
+        1.557
+      ],
+      "gt_1_30_times_first10_median_count": 523
+    },
+    "Batch-6/Sim_satellite_battery-5.mat": {
+      "cycles": 1301,
+      "q_min": 0.111,
+      "q_median": 1.534,
+      "q_max": 1.982,
+      "first_10_median": 1.0675,
+      "first_18_q": [
+        1.982,
+        0.111,
+        0.445,
+        0.756,
+        0.912,
+        1.023,
+        1.917,
+        1.112,
+        1.201,
+        1.245,
+        1.29,
+        1.334,
+        1.919,
+        1.379,
+        1.423,
+        1.512,
+        1.534,
+        1.557
+      ],
+      "gt_1_30_times_first10_median_count": 751
+    },
+    "Batch-6/Sim_satellite_battery-6.mat": {
+      "cycles": 1075,
+      "q_min": 0.111,
+      "q_median": 1.534,
+      "q_max": 2.035,
+      "first_10_median": 1.0675,
+      "first_18_q": [
+        2.035,
+        0.111,
+        0.445,
+        0.756,
+        0.912,
+        1.023,
+        1.942,
+        1.112,
+        1.201,
+        1.245,
+        1.29,
+        1.334,
+        1.949,
+        1.379,
+        1.423,
+        1.512,
+        1.534,
+        1.557
+      ],
+      "gt_1_30_times_first10_median_count": 624
+    },
+    "Batch-6/Sim_satellite_battery-7.mat": {
+      "cycles": 949,
+      "q_min": 0.111,
+      "q_median": 1.512,
+      "q_max": 1.984,
+      "first_10_median": 1.0675,
+      "first_18_q": [
+        1.984,
+        0.111,
+        0.445,
+        0.756,
+        0.912,
+        1.023,
+        1.917,
+        1.112,
+        1.201,
+        1.245,
+        1.29,
+        1.334,
+        1.924,
+        1.379,
+        1.423,
+        1.512,
+        1.534,
+        1.556
+      ],
+      "gt_1_30_times_first10_median_count": 543
+    },
+    "Batch-6/Sim_satellite_battery-8.mat": {
+      "cycles": 1053,
+      "q_min": 0.111,
+      "q_median": 1.512,
+      "q_max": 1.987,
+      "first_10_median": 1.0675,
+      "first_18_q": [
+        1.983,
+        0.111,
+        0.445,
+        0.756,
+        0.912,
+        1.023,
+        1.919,
+        1.112,
+        1.201,
+        1.245,
+        1.29,
+        1.334,
+        1.925,
+        1.379,
+        1.423,
+        1.512,
+        1.534,
+        1.556
+      ],
+      "gt_1_30_times_first10_median_count": 603
+    }
+  },
+  "phase6_sqlite": {
+    "telemetry_events": {
+      "rows": 0,
+      "columns": [
+        "event_id",
+        "received_at",
+        "battery_id",
+        "source_name",
+        "payload_hash",
+        "previous_hash",
+        "event_hash",
+        "payload_json"
+      ]
+    },
+    "predictions": {
+      "rows": 0,
+      "columns": [
+        "prediction_id",
+        "event_id",
+        "created_at",
+        "model_version",
+        "soh",
+        "rul_cycles",
+        "interval_low",
+        "interval_high",
+        "predictive_std",
+        "ood_score",
+        "ood_flag",
+        "action",
+        "fault_signature"
+      ]
+    }
+  },
+  "table_09_vs_table_15": {
+    "table_09_sha256": "e56f469eaea670558207a817e73d1075b95bec6c7c7b6515e2926a9d3b86cc81",
+    "table_15_sha256": "e56f469eaea670558207a817e73d1075b95bec6c7c7b6515e2926a9d3b86cc81",
+    "identical": true
+  },
+  "parquet_shape": {
+    "rows": 189569,
+    "cols": 106,
+    "v_curve_cols": 0
+  },
+  "extra_non_feature_cols": [
+    "temperature_min",
+    "temperature_skew",
+    "temperature_kurtosis",
+    "discharge_capacity_ah",
+    "charge_capacity_ah",
+    "raw_voltage_curve_128",
+    "source",
+    "cell_id",
+    "protocol",
+    "cycle_index",
+    "source_file",
+    "source_member",
+    "capacity_counter_method",
+    "qc_included_model_ready",
+    "qc_exclusion_reason",
+    "baseline_capacity_ah",
+    "soh_relative_baseline",
+    "nominal_capacity_ah",
+    "soh_nominal",
+    "soh",
+    "soh_label_basis",
+    "eol_cycle",
+    "eol_observed",
+    "rul_cycles",
+    "split",
+    "voltage_mean_available",
+    "voltage_std_available",
+    "voltage_min_available",
+    "voltage_max_available",
+    "voltage_skew_available",
+    "voltage_kurtosis_available",
+    "voltage_slope_available",
+    "voltage_entropy_available",
+    "current_mean_available",
+    "current_std_available",
+    "current_min_available",
+    "current_max_available",
+    "current_skew_available",
+    "current_kurtosis_available",
+    "current_slope_available",
+    "current_entropy_available",
+    "temperature_std_available",
+    "temperature_min_available",
+    "temperature_max_available",
+    "temperature_skew_available",
+    "temperature_kurtosis_available",
+    "temperature_slope_available",
+    "temperature_entropy_available",
+    "dqdv_peak_height_available",
+    "dqdv_peak_voltage_available",
+    "qdlin_min_available",
+    "qdlin_variance_available",
+    "qdlin_skew_available",
+    "qdlin_kurtosis_available",
+    "qdlin_log_abs_min_available",
+    "temperature_available_available",
+    "charge_samples_available",
+    "discharge_samples_available",
+    "cc_samples_available",
+    "cv_samples_available",
+    "charge_duration_s_available",
+    "cc_duration_s_available",
+    "cv_duration_s_available",
+    "discharge_capacity_ah_available",
+    "charge_capacity_ah_available",
+    "capacity_slope_20_cycle"
+  ],
+  "calce_special_archives": {
+    "CS2_21.zip": [
+      {
+        "name": "CS2_21/CS2_21_1_19_10.txt",
+        "size": 266007
+      },
+      {
+        "name": "CS2_21/CS2_21_1_26_10.txt",
+        "size": 4039
+      },
+      {
+        "name": "CS2_21/CS2_21_1_27_10.txt",
+        "size": 117278
+      },
+      {
+        "name": "CS2_21/CS2_21_1_28_10.txt",
+        "size": 242694
+      },
+      {
+        "name": "CS2_21/CS2_21_1_29_10.txt",
+        "size": 277066
+      },
+      {
+        "name": "CS2_21/CS2_21_2_02_10.txt",
+        "size": 125686
+      },
+      {
+        "name": "CS2_21/CS2_21_2_04_10.txt",
+        "size": 273379
+      },
+      {
+        "name": "CS2_21/CS2_21_2_19_10.txt",
+        "size": 249220
+      },
+      {
+        "name": "CS2_21/CS2_21_2_22_10.txt",
+        "size": 275936
+      },
+      {
+        "name": "CS2_21/CS2_21_2_24_10.txt",
+        "size": 252784
+      },
+      {
+        "name": "CS2_21/CS2_21_3_5_10.txt",
+        "size": 1279292
+      },
+      {
+        "name": "CS2_21/CS2_21_4_26_10.txt",
+        "size": 1614833
+      },
+      {
+        "name": "CS2_21/CS2_21_4_28_10.txt",
+        "size": 1858342
+      },
+      {
+        "name": "CS2_21/CS2_21_4_5_10.txt",
+        "size": 1971469
+      },
+      {
+        "name": "CS2_21/CS2_21_4_8_10.txt",
+        "size": 2261499
+      },
+      {
+        "name": "CS2_21/CS2_21_5_11_10.txt",
+        "size": 1315484
+      },
+      {
+        "name": "CS2_21/CS2_21_6_1_10.txt",
+        "size": 1572587
+      },
+      {
+        "name": "CS2_21/CS2_21_6_8_10.txt",
+        "size": 2316847
+      },
+      {
+        "name": "CS2_21/CS2_21_7_12_10.txt",
+        "size": 219493
+      },
+      {
+        "name": "CS2_21/CS2_21_7_19_10.txt",
+        "size": 734240
+      },
+      {
+        "name": "CS2_21/CS2_21_7_22_10.txt",
+        "size": 1137495
+      },
+      {
+        "name": "CS2_21/CS2_21_7_9b_10.txt",
+        "size": 364111
+      }
+    ],
+    "CS2_8.zip": [
+      {
+        "name": "CS2_8/CS2_8_1_19_10.txt",
+        "size": 269818
+      },
+      {
+        "name": "CS2_8/CS2_8_1_20_10.txt",
+        "size": 127268
+      },
+      {
+        "name": "CS2_8/CS2_8_1_26_10.txt",
+        "size": 4040
+      },
+      {
+        "name": "CS2_8/CS2_8_1_27_10.txt",
+        "size": 117738
+      },
+      {
+        "name": "CS2_8/CS2_8_1_28_10.txt",
+        "size": 243095
+      },
+      {
+        "name": "CS2_8/CS2_8_1_29_10.txt",
+        "size": 286817
+      },
+      {
+        "name": "CS2_8/CS2_8_2_02_10.txt",
+        "size": 127313
+      },
+      {
+        "name": "CS2_8/CS2_8_2_04_10.txt",
+        "size": 270113
+      },
+      {
+        "name": "CS2_8/CS2_8_2_22_10.txt",
+        "size": 288276
+      },
+      {
+        "name": "CS2_8/CS2_8_2_24_10.txt",
+        "size": 252576
+      },
+      {
+        "name": "CS2_8/CS2_8_3_5_10.txt",
+        "size": 1313853
+      },
+      {
+        "name": "CS2_8/CS2_8_4_26_10.txt",
+        "size": 1336757
+      },
+      {
+        "name": "CS2_8/CS2_8_4_5_10.txt",
+        "size": 1977286
+      },
+      {
+        "name": "CS2_8/CS2_8_4_8_10.txt",
+        "size": 2245059
+      },
+      {
+        "name": "CS2_8/CS2_8_5_11_10.txt",
+        "size": 1475294
+      },
+      {
+        "name": "CS2_8/CS2_8_5_14_10.txt",
+        "size": 1852250
+      },
+      {
+        "name": "CS2_8/CS2_8_6_1_10.txt",
+        "size": 1580665
+      },
+      {
+        "name": "CS2_8/CS2_8_6_7_10.txt",
+        "size": 2241544
+      },
+      {
+        "name": "CS2_8/CS2_8_6_8_10.txt",
+        "size": 2295393
+      },
+      {
+        "name": "CS2_8/CS2_8_7_12_10.txt",
+        "size": 361176
+      },
+      {
+        "name": "CS2_8/CS2_8_7_19_10.txt",
+        "size": 1234597
+      },
+      {
+        "name": "CS2_8/CS2_8_7_22_10.txt",
+        "size": 1644037
+      },
+      {
+        "name": "CS2_8/CS2_8_7_27_10.txt",
+        "size": 2143512
+      },
+      {
+        "name": "CS2_8/CS2_8_7_8_10.txt",
+        "size": 216038
+      },
+      {
+        "name": "CS2_8/CS2_8_7_9_10.txt",
+        "size": 94177
+      },
+      {
+        "name": "CS2_8/CS2_8_8_10_10.txt",
+        "size": 345950
+      },
+      {
+        "name": "CS2_8/CS2_8_8_12_10.txt",
+        "size": 228976
+      },
+      {
+        "name": "CS2_8/CS2_8_8_13_10.txt",
+        "size": 78866
+      },
+      {
+        "name": "CS2_8/CS2_8_8_19_10.txt",
+        "size": 189996
+      },
+      {
+        "name": "CS2_8/CS2_8_8_23_10.txt",
+        "size": 336590
+      },
+      {
+        "name": "CS2_8/CS2_8_8_30_10.txt",
+        "size": 1193812
+      },
+      {
+        "name": "CS2_8/CS2_8_8_4_10.txt",
+        "size": 235055
+      },
+      {
+        "name": "CS2_8/CS2_8_8_6_10.txt",
+        "size": 476752
+      },
+      {
+        "name": "CS2_8/CS2_8_9_21_10.txt",
+        "size": 1507638
+      },
+      {
+        "name": "CS2_8/CS2_8_9_7_10.txt",
+        "size": 1816976
+      }
+    ],
+    "CX2_31.zip": [
+      {
+        "name": "CX2_31/CX2_31_10_05_10.txt",
+        "size": 993960
+      },
+      {
+        "name": "CX2_31/CX2_31_10_11_11.txt",
+        "size": 1821936
+      },
+      {
+        "name": "CX2_31/CX2_31_10_12_10.txt",
+        "size": 563339
+      },
+      {
+        "name": "CX2_31/CX2_31_10_14_10.txt",
+        "size": 241414
+      },
+      {
+        "name": "CX2_31/CX2_31_10_15_10.txt",
+        "size": 328060
+      },
+      {
+        "name": "CX2_31/CX2_31_10_24_11.txt",
+        "size": 245943
+      },
+      {
+        "name": "CX2_31/CX2_31_10_7_11.txt",
+        "size": 1821936
+      },
+      {
+        "name": "CX2_31/CX2_31_11_03_10.txt",
+        "size": 2282534
+      },
+      {
+        "name": "CX2_31/CX2_31_11_24_10.txt",
+        "size": 1871468
+      },
+      {
+        "name": "CX2_31/CX2_31_11_8_11.txt",
+        "size": 245943
+      },
+      {
+        "name": "CX2_31/CX2_31_12_13_11.txt",
+        "size": 250071
+      },
+      {
+        "name": "CX2_31/CX2_31_12_17_10.txt",
+        "size": 2207999
+      },
+      {
+        "name": "CX2_31/CX2_31_12_23_10.txt",
+        "size": 254252
+      },
+      {
+        "name": "CX2_31/CX2_31_12_23_11.txt",
+        "size": 498682
+      },
+      {
+        "name": "CX2_31/CX2_31_12_7_11.txt",
+        "size": 982632
+      },
+      {
+        "name": "CX2_31/CX2_31_1_18_11.txt",
+        "size": 1651670
+      },
+      {
+        "name": "CX2_31/CX2_31_1_19_10.txt",
+        "size": 282402
+      },
+      {
+        "name": "CX2_31/CX2_31_1_24_11.txt",
+        "size": 23675
+      },
+      {
+        "name": "CX2_31/CX2_31_1_26_10.txt",
+        "size": 4037
+      },
+      {
+        "name": "CX2_31/CX2_31_1_27_10.txt",
+        "size": 117022
+      },
+      {
+        "name": "CX2_31/CX2_31_1_28_10.txt",
+        "size": 241984
+      },
+      {
+        "name": "CX2_31/CX2_31_1_29_10.txt",
+        "size": 312232
+      },
+      {
+        "name": "CX2_31/CX2_31_1_31_12.txt",
+        "size": 1694895
+      },
+      {
+        "name": "CX2_31/CX2_31_2_02_10.txt",
+        "size": 125680
+      },
+      {
+        "name": "CX2_31/CX2_31_2_04_10.txt",
+        "size": 280568
+      },
+      {
+        "name": "CX2_31/CX2_31_2_22_10.txt",
+        "size": 281986
+      },
+      {
+        "name": "CX2_31/CX2_31_2_24_10.txt",
+        "size": 252528
+      },
+      {
+        "name": "CX2_31/CX2_31_2_2_11.txt",
+        "size": 1106439
+      },
+      {
+        "name": "CX2_31/CX2_31_2_8_12.txt",
+        "size": 841142
+      },
+      {
+        "name": "CX2_31/CX2_31_3_01_11.txt",
+        "size": 2054660
+      },
+      {
+        "name": "CX2_31/CX2_31_3_16_12.txt",
+        "size": 1078994
+      },
+      {
+        "name": "CX2_31/CX2_31_3_17_11.txt",
+        "size": 2014302
+      },
+      {
+        "name": "CX2_31/CX2_31_3_26_12.txt",
+        "size": 1219870
+      },
+      {
+        "name": "CX2_31/CX2_31_3_5_10.txt",
+        "size": 1342632
+      },
+      {
+        "name": "CX2_31/CX2_31_3_5_12.txt",
+        "size": 1672901
+      },
+      {
+        "name": "CX2_31/CX2_31_4_14_11.txt",
+        "size": 357174
+      },
+      {
+        "name": "CX2_31/CX2_31_4_23_12.txt",
+        "size": 1717577
+      },
+      {
+        "name": "CX2_31/CX2_31_4_26_10.txt",
+        "size": 1614292
+      },
+      {
+        "name": "CX2_31/CX2_31_4_26_12.txt",
+        "size": 384180
+      },
+      {
+        "name": "CX2_31/CX2_31_4_28_10.txt",
+        "size": 1842589
+      },
+      {
+        "name": "CX2_31/CX2_31_4_29_10.txt",
+        "size": 119653
+      },
+      {
+        "name": "CX2_31/CX2_31_4_5_10.txt",
+        "size": 1971063
+      },
+      {
+        "name": "CX2_31/CX2_31_4_5_11.txt",
+        "size": 973195
+      },
+      {
+        "name": "CX2_31/CX2_31_4_8_10.txt",
+        "size": 2355093
+      },
+      {
+        "name": "CX2_31/CX2_31_4_9_10.txt",
+        "size": 2372512
+      },
+      {
+        "name": "CX2_31/CX2_31_4_9_12.txt",
+        "size": 1699437
+      },
+      {
+        "name": "CX2_31/CX2_31_5_11_10.txt",
+        "size": 112748
+      },
+      {
+        "name": "CX2_31/CX2_31_5_14_10.txt",
+        "size": 473625
+      },
+      {
+        "name": "CX2_31/CX2_31_5_16_11.txt",
+        "size": 1903482
+      },
+      {
+        "name": "CX2_31/CX2_31_5_1_12.txt",
+        "size": 591339
+      },
+      {
+        "name": "CX2_31/CX2_31_5_30_12.txt",
+        "size": 1698224
+      },
+      {
+        "name": "CX2_31/CX2_31_5_8_12.txt",
+        "size": 854008
+      },
+      {
+        "name": "CX2_31/CX2_31_6_10_10.txt",
+        "size": 2510554
+      },
+      {
+        "name": "CX2_31/CX2_31_6_14_11.txt",
+        "size": 149230
+      },
+      {
+        "name": "CX2_31/CX2_31_6_15_12.txt",
+        "size": 1869249
+      },
+      {
+        "name": "CX2_31/CX2_31_6_1_10.txt",
+        "size": 1571958
+      },
+      {
+        "name": "CX2_31/CX2_31_6_21_11.txt",
+        "size": 821937
+      },
+      {
+        "name": "CX2_31/CX2_31_6_23_11.txt",
+        "size": 236183
+      },
+      {
+        "name": "CX2_31/CX2_31_6_2_11.txt",
+        "size": 1980362
+      },
+      {
+        "name": "CX2_31/CX2_31_6_9_11.txt",
+        "size": 861240
+      },
+      {
+        "name": "CX2_31/CX2_31_7_19_10_1024am.txt",
+        "size": 732606
+      },
+      {
+        "name": "CX2_31/CX2_31_7_19_11.txt",
+        "size": 2159738
+      },
+      {
+        "name": "CX2_31/CX2_31_7_1_11.txt",
+        "size": 948097
+      },
+      {
+        "name": "CX2_31/CX2_31_7_20_12.txt",
+        "size": 2075937
+      },
+      {
+        "name": "CX2_31/CX2_31_7_22_10.txt",
+        "size": 1133916
+      },
+      {
+        "name": "CX2_31/CX2_31_7_27_10.txt",
+        "size": 1746088
+      },
+      {
+        "name": "CX2_31/CX2_31_7_27_11.txt",
+        "size": 7808
+      },
+      {
+        "name": "CX2_31/CX2_31_7_27_11_1.txt",
+        "size": 839967
+      },
+      {
+        "name": "CX2_31/CX2_31_7_30_10.txt",
+        "size": 382649
+      },
+      {
+        "name": "CX2_31/CX2_31_7_3_12.txt",
+        "size": 2100460
+      },
+      {
+        "name": "CX2_31/CX2_31_7_8_10.txt",
+        "size": 219839
+      },
+      {
+        "name": "CX2_31/CX2_31_7_9b_10.txt",
+        "size": 137919
+      },
+      {
+        "name": "CX2_31/CX2_31_8_19_11_1.txt",
+        "size": 1934121
+      },
+      {
+        "name": "CX2_31/CX2_31_8_2_10.txt",
+        "size": 743000
+      },
+      {
+        "name": "CX2_31/CX2_31_9_13_10.txt",
+        "size": 297595
+      },
+      {
+        "name": "CX2_31/CX2_31_9_20_11_1.txt",
+        "size": 1747007
+      },
+      {
+        "name": "CX2_31/CX2_31_9_21_10.txt",
+        "size": 867710
+      },
+      {
+        "name": "CX2_31/CX2_31_9_28_10.txt",
+        "size": 129554
+      },
+      {
+        "name": "CX2_31/CX2_31_9_6_11_1.txt",
+        "size": 1842922
+      },
+      {
+        "name": "CX2_31/CX2_31_9_7_10.txt",
+        "size": 862717
+      }
+    ],
+    "CX2_4.zip": [
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_01_02_13.txt",
+        "size": 78955
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_01_13_12.txt",
+        "size": 197260
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_03_12_12.txt",
+        "size": 175162
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_10_12_12.txt",
+        "size": 216428
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_10_22_12.txt",
+        "size": 128673
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_10_26_11.txt",
+        "size": 190022
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_11_02_12.txt",
+        "size": 113678
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_11_07_11.txt",
+        "size": 185351
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_11_18_11.txt",
+        "size": 196476
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_12_05_11.txt",
+        "size": 186452
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_12_12_11.txt",
+        "size": 189641
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_1_23_12.txt",
+        "size": 185889
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_1_29_12.txt",
+        "size": 171656
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_2_3_11.txt",
+        "size": 193386
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_4_17_12.txt",
+        "size": 166994
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_4_18_12_chamber_acting weird.txt",
+        "size": 125256
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_4_2_12.txt",
+        "size": 165880
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_5_3_12.txt",
+        "size": 164374
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_6_01_12.txt",
+        "size": 156343
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_6_08_12.txt",
+        "size": 156507
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_6_19_12.txt",
+        "size": 156554
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_7_06_12.txt",
+        "size": 149274
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_7_14_11.txt",
+        "size": 206291
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_7_20_12.txt",
+        "size": 145849
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_8_10_12.txt",
+        "size": 140647
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_8_8_11.txt",
+        "size": 205025
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_9_28_11.txt",
+        "size": 190291
+      },
+      {
+        "name": "CX2_4/source data/25degC_10times_CX2_4_9_8_11.txt",
+        "size": 209106
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_01_03_13.txt",
+        "size": 85955
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_03_19_12.txt",
+        "size": 188623
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_10_15_12.txt",
+        "size": 130432
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_10_17_11.txt",
+        "size": 196798
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_10_24_12.txt",
+        "size": 122922
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_10_27_11_part1.txt",
+        "size": 106383
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_10_27_11_part2.txt",
+        "size": 118815
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_11_05_12.txt",
+        "size": 114332
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_11_09_11.txt",
+        "size": 196654
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_11_21_11.txt",
+        "size": 189920
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_12_07_11.txt",
+        "size": 191886
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_12_19_11.txt",
+        "size": 191225
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_12_20_12.txt",
+        "size": 95795
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_1_17_12.txt",
+        "size": 184841
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_1_25_12.txt",
+        "size": 189900
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_2_06_12.txt",
+        "size": 173995
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_4_23_12_chamber_acting weird.txt",
+        "size": 159191
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_4_5_12.txt",
+        "size": 167067
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_5_10_12.txt",
+        "size": 169640
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_5_8_12_chamber_acting weird.txt",
+        "size": 122948
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_6_04_12.txt",
+        "size": 155133
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_6_11_12.txt",
+        "size": 154944
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_6_21_12.txt",
+        "size": 150287
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_7_11_12.txt",
+        "size": 148514
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_7_19_11.txt",
+        "size": 204935
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_7_23_12.txt",
+        "size": 144267
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_8_10_11.txt",
+        "size": 214053
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_8_13_12.txt",
+        "size": 139412
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_9_12_11.txt",
+        "size": 193847
+      },
+      {
+        "name": "CX2_4/source data/35degC_10times_CX2_4_9_30_11.txt",
+        "size": 206057
+      },
+      {
+        "name": "CX2_4/source data/35deg_8_8_11.csv",
+        "size": 12224
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_01_07_13.txt",
+        "size": 104753
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_03_26_12.txt",
+        "size": 175852
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_10_02_12.txt",
+        "size": 137967
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_10_16_12.txt",
+        "size": 135899
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_10_19_11.txt",
+        "size": 181794
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_10_26_12.txt",
+        "size": 129168
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_10_4_11 1 part.txt",
+        "size": 111411
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_11_07_12.txt",
+        "size": 124419
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_11_10_11.txt",
+        "size": 119821
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_11_11_11.txt",
+        "size": 112603
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_11_23_11part1.txt",
+        "size": 138879
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_11_28_11part2.txt",
+        "size": 33793
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_11_2_11.txt",
+        "size": 180499
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_12_09_11.txt",
+        "size": 187584
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_12_21_11.txt",
+        "size": 186302
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_12_21_12.txt",
+        "size": 106388
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_1_27_12.txt",
+        "size": 184969
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_2_08_12.txt",
+        "size": 144278
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_4_26_12.txt",
+        "size": 165108
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_4_9_12.txt",
+        "size": 165787
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_5_14_12.txt",
+        "size": 167047
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_6_05_12.txt",
+        "size": 158621
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_6_13_12.txt",
+        "size": 155064
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_6_25_12.txt",
+        "size": 154382
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_7_16_12.txt",
+        "size": 151621
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_7_25_12.txt",
+        "size": 146211
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_8_12_11.txt",
+        "size": 188899
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_8_16_12.txt",
+        "size": 142042
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_8_3_11.txt",
+        "size": 201710
+      },
+      {
+        "name": "CX2_4/source data/45degC_10times_CX2_4_9_15_11.txt",
+        "size": 193003
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_01_11_12.txt",
+        "size": 179777
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_01_20_11.txt",
+        "size": 144278
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_02_13_12.txt",
+        "size": 180294
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_03_28_12.txt",
+        "size": 152338
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_10_04_12.txt",
+        "size": 138819
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_10_19_12.txt",
+        "size": 139397
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_10_21_11.txt",
+        "size": 186157
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_10_31_12.txt",
+        "size": 136516
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_11_04_11.txt",
+        "size": 193964
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_11_09_12.txt",
+        "size": 138014
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_11_12_12.txt",
+        "size": 109948
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_11_16_11.txt",
+        "size": 167566
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_11_30_11.txt",
+        "size": 180578
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_12_14_11.txt",
+        "size": 185960
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_12_27_12.txt",
+        "size": 118509
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_2_1_12.txt",
+        "size": 171656
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_4_12_12.txt",
+        "size": 167204
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_4_30_12.txt",
+        "size": 163992
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_5_16_12.txt",
+        "size": 163259
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_6_06_12.txt",
+        "size": 160560
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_6_15_12.txt",
+        "size": 163528
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_7_03_12.txt",
+        "size": 157416
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_7_18_12.txt",
+        "size": 153660
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_7_27_12.txt",
+        "size": 149402
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_8_5_11.txt",
+        "size": 192878
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_9_20_11_part1.txt",
+        "size": 5189
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_9_21_11_part2.txt",
+        "size": 2804
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_9_23_11_part3.txt",
+        "size": 149656
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_9_24_12.txt",
+        "size": 4091088
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_9_24_12_2.txt",
+        "size": 126355
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_9_24_12_3.txt",
+        "size": 133662
+      },
+      {
+        "name": "CX2_4/source data/55degC_10times_CX2_4_9_6_11.txt",
+        "size": 189413
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_01_02_13.csv",
+        "size": 3798502
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_01_23_12.csv",
+        "size": 1009952
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_10_13_11.csv",
+        "size": 492018
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_10_22_12.csv",
+        "size": 1864220
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_10_26_11.csv",
+        "size": 527104
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_10_5_12_1.csv",
+        "size": 630612
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_10_5_12_2.csv",
+        "size": 4476642
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_11_02_12.csv",
+        "size": 941626
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_11_07_11.csv",
+        "size": 1046648
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_11_12_12.csv",
+        "size": 1313428
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_11_16_11.csv",
+        "size": 665710
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_12_05_11.csv",
+        "size": 1024320
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_12_13_11.csv",
+        "size": 1830750
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_12_19_12.csv",
+        "size": 628846
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_1_13_12.csv",
+        "size": 662532
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_2_1_12.csv",
+        "size": 67000
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_2_3_12.csv",
+        "size": 639942
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_3_16_12.csv",
+        "size": 1432940
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_6_01_12.csv",
+        "size": 429334
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_6_08_12.csv",
+        "size": 629704
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_6_19_12.csv",
+        "size": 399200
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_7_03_12.csv",
+        "size": 1063312
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_7_20_12.csv",
+        "size": 639130
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_8_10_12.csv",
+        "size": 596566
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_8_8_11.csv",
+        "size": 292198
+      },
+      {
+        "name": "CX2_4/Temperature/25deg_9_8_11.csv",
+        "size": 88130
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_01_03_13.csv",
+        "size": 737796
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_01_25_12.csv",
+        "size": 703560
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_10_12_12.csv",
+        "size": 1970974
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_10_17_11.csv",
+        "size": 957252
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_10_24_12.csv",
+        "size": 955756
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_10_31_11.csv",
+        "size": 1461472
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_11_05_12.csv",
+        "size": 1315724
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_11_09_11.csv",
+        "size": 744390
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_11_21_11.csv",
+        "size": 1030954
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_12_07_11.csv",
+        "size": 646564
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_12_15_11.csv",
+        "size": 481642
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_12_19_11.csv",
+        "size": 1366872
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_12_20_12.csv",
+        "size": 619244
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_1_17_12.csv",
+        "size": 1411604
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_1_24_12.csv",
+        "size": 14634
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_2_6_12.csv",
+        "size": 1002020
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_3_19_12.csv",
+        "size": 1049628
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_6_04_12.csv",
+        "size": 618934
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_6_11_12.csv",
+        "size": 397716
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_7_11_12.csv",
+        "size": 1036006
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_7_23_12.csv",
+        "size": 389656
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_8_10_11.csv",
+        "size": 184240
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_8_8_11.csv",
+        "size": 12224
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_9_12_11.csv",
+        "size": 418522
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_9_28_12_pt1.csv",
+        "size": 108184
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_9_28_12_pt2.csv",
+        "size": 1775434
+      },
+      {
+        "name": "CX2_4/Temperature/35deg_9_30_11.csv",
+        "size": 212058
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_01_07_13.csv",
+        "size": 1761192
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_10_17_12.csv",
+        "size": 1333172
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_10_19_11.csv",
+        "size": 475092
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_10_1_12_pt1.csv",
+        "size": 164860
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_10_1_12_pt2.csv",
+        "size": 587136
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_10_26_12.csv",
+        "size": 896800
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_11_07_12.csv",
+        "size": 755450
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_11_23_11.csv",
+        "size": 437176
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_11_28_11.csv",
+        "size": 110814
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_11_29_11.csv",
+        "size": 289232
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_11_2_11.csv",
+        "size": 816954
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_12_21_11.csv",
+        "size": 710134
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_12_21_12.csv",
+        "size": 633156
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_1_18_12.csv",
+        "size": 394294
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_1_27_12.csv",
+        "size": 623860
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_1_30_12.csv",
+        "size": 51700
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_2_8_12.csv",
+        "size": 759846
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_3_26_12.csv",
+        "size": 1075956
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_6_05_12.csv",
+        "size": 409132
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_6_13_12.csv",
+        "size": 392872
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_7_23_12_part1.csv",
+        "size": 240672
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_8_12_11.csv",
+        "size": 192704
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_8_3_11.csv",
+        "size": 189236
+      },
+      {
+        "name": "CX2_4/Temperature/45deg_9_15_11.csv",
+        "size": 200172
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_01_11_12.csv",
+        "size": 679564
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_01_20_12.csv",
+        "size": 772778
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_02_13_12.csv",
+        "size": 1018724
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_10_19_12.csv",
+        "size": 1437784
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_10_21_11.csv",
+        "size": 476042
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_10_31_12.csv",
+        "size": 2109056
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_10_4_12.csv",
+        "size": 1301938
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_10_7_11_part2.csv",
+        "size": 25958
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_11_04_11.csv",
+        "size": 672026
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_11_09_12.csv",
+        "size": 953590
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_11_16_11.csv",
+        "size": 832798
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_12_14_11.csv",
+        "size": 270160
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_12_27_12.csv",
+        "size": 4007120
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_2_10_12.csv",
+        "size": 709790
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_2_1_12.csv",
+        "size": 610948
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_6_06_12.csv",
+        "size": 433256
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_6_15_12.csv",
+        "size": 894190
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_7_18_12.csv",
+        "size": 458466
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_7_27_12.csv",
+        "size": 3201850
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_8_20_12_pt1.csv",
+        "size": 401994
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_8_20_12_pt2.csv",
+        "size": 1767722
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_8_20_12_pt3.csv",
+        "size": 1024818
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_8_5_11.csv",
+        "size": 201712
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_9_20_11_part1.csv",
+        "size": 5220
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_9_23_11_part3.csv",
+        "size": 216266
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_9_24_12_pt1.csv",
+        "size": 98960
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_9_24_12_pt2.csv",
+        "size": 460872
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_9_24_12_pt3.csv",
+        "size": 1885772
+      },
+      {
+        "name": "CX2_4/Temperature/55deg_9_6_11.csv",
+        "size": 718108
+      },
+      {
+        "name": "CX2_4/Temperature/Example.txt",
+        "size": 194926
+      }
+    ],
+    "CS2_3.zip": [
+      {
+        "name": "CS2_3/CS2_3_10_04_12.xlsx",
+        "size": 11784266
+      },
+      {
+        "name": "CS2_3/CS2_3_10_12_12.xlsx",
+        "size": 9979412
+      },
+      {
+        "name": "CS2_3/CS2_3_10_14_11.xlsx",
+        "size": 1717518
+      },
+      {
+        "name": "CS2_3/CS2_3_10_18_11.xlsx",
+        "size": 1657988
+      },
+      {
+        "name": "CS2_3/CS2_3_10_19_12.xlsx",
+        "size": 7162067
+      },
+      {
+        "name": "CS2_3/CS2_3_10_25_12.xlsx",
+        "size": 7356033
+      },
+      {
+        "name": "CS2_3/CS2_3_10_28_11.xlsx",
+        "size": 1797017
+      },
+      {
+        "name": "CS2_3/CS2_3_10_4_11.xlsx",
+        "size": 1815344
+      },
+      {
+        "name": "CS2_3/CS2_3_10_7_11.xlsx",
+        "size": 1448875
+      },
+      {
+        "name": "CS2_3/CS2_3_11_01_11.xlsx",
+        "size": 1800984
+      },
+      {
+        "name": "CS2_3/CS2_3_11_03_11.xlsx",
+        "size": 1791337
+      },
+      {
+        "name": "CS2_3/CS2_3_11_08_11.xlsx",
+        "size": 1780200
+      },
+      {
+        "name": "CS2_3/CS2_3_11_11_11.xlsx",
+        "size": 1485612
+      },
+      {
+        "name": "CS2_3/CS2_3_11_21_11.xlsx",
+        "size": 1812443
+      },
+      {
+        "name": "CS2_3/CS2_3_11_23_11.xlsx",
+        "size": 1792041
+      },
+      {
+        "name": "CS2_3/CS2_3_11_28_11.xlsx",
+        "size": 1778713
+      },
+      {
+        "name": "CS2_3/CS2_3_12_01_11.xlsx",
+        "size": 1777400
+      },
+      {
+        "name": "CS2_3/CS2_3_12_07_11.xlsx",
+        "size": 5691813
+      },
+      {
+        "name": "CS2_3/CS2_3_12_21_11.xlsx",
+        "size": 16975126
+      },
+      {
+        "name": "CS2_3/CS2_3_12_23_11.xlsx",
+        "size": 2563284
+      },
+      {
+        "name": "CS2_3/CS2_3_1_30_12.xlsx",
+        "size": 16426512
+      },
+      {
+        "name": "CS2_3/CS2_3_2_21_12.xlsx",
+        "size": 16631865
+      },
+      {
+        "name": "CS2_3/CS2_3_2_6_12.xlsx",
+        "size": 2640982
+      },
+      {
+        "name": "CS2_3/CS2_3_3_19_12.xlsx",
+        "size": 16551265
+      },
+      {
+        "name": "CS2_3/CS2_3_3_27_12.xlsx",
+        "size": 3534496
+      },
+      {
+        "name": "CS2_3/CS2_3_4_23_12.xlsx",
+        "size": 12864283
+      },
+      {
+        "name": "CS2_3/CS2_3_4_9_12.xlsx",
+        "size": 16414361
+      },
+      {
+        "name": "CS2_3/CS2_3_5_07_12.xlsx",
+        "size": 16079102
+      },
+      {
+        "name": "CS2_3/CS2_3_7_03_12.xlsx",
+        "size": 15460073
+      },
+      {
+        "name": "CS2_3/CS2_3_7_16_12.xlsx",
+        "size": 15119965
+      },
+      {
+        "name": "CS2_3/CS2_3_8_10_12.xlsx",
+        "size": 15240486
+      },
+      {
+        "name": "CS2_3/CS2_3_8_22_12.xlsx",
+        "size": 14723929
+      },
+      {
+        "name": "CS2_3/CS2_3_9_04_12.xlsx",
+        "size": 14144059
+      },
+      {
+        "name": "CS2_3/CS2_3_9_12_11.xlsx",
+        "size": 1789683
+      },
+      {
+        "name": "CS2_3/CS2_3_9_14_11.xlsx",
+        "size": 1830525
+      },
+      {
+        "name": "CS2_3/CS2_3_9_16_11.xlsx",
+        "size": 1222526
+      },
+      {
+        "name": "CS2_3/CS2_3_9_19_11.xlsx",
+        "size": 1762289
+      },
+      {
+        "name": "CS2_3/CS2_3_9_20_11.xlsx",
+        "size": 1455003
+      },
+      {
+        "name": "CS2_3/CS2_3_9_28_11.xlsx",
+        "size": 1722317
+      }
+    ],
+    "CS2_9.zip": [
+      {
+        "name": "CS2_9/CS2_9_10_14_11.xlsx",
+        "size": 1889234
+      },
+      {
+        "name": "CS2_9/CS2_9_10_18_11.xlsx",
+        "size": 1658045
+      },
+      {
+        "name": "CS2_9/CS2_9_10_28_11.xlsx",
+        "size": 1789070
+      },
+      {
+        "name": "CS2_9/CS2_9_10_4_11.xlsx",
+        "size": 1904997
+      },
+      {
+        "name": "CS2_9/CS2_9_10_7_11.xlsx",
+        "size": 1895762
+      },
+      {
+        "name": "CS2_9/CS2_9_11_01_11.xlsx",
+        "size": 1903899
+      },
+      {
+        "name": "CS2_9/CS2_9_11_03_11.xlsx",
+        "size": 1894956
+      },
+      {
+        "name": "CS2_9/CS2_9_11_08_11.xlsx",
+        "size": 1884250
+      },
+      {
+        "name": "CS2_9/CS2_9_11_11_11.xlsx",
+        "size": 1300748
+      },
+      {
+        "name": "CS2_9/CS2_9_11_21_11.xlsx",
+        "size": 1876949
+      },
+      {
+        "name": "CS2_9/CS2_9_11_23_11.xlsx",
+        "size": 1879023
+      },
+      {
+        "name": "CS2_9/CS2_9_11_28_11.xlsx",
+        "size": 1867755
+      },
+      {
+        "name": "CS2_9/CS2_9_12_01_11.xlsx",
+        "size": 1865906
+      },
+      {
+        "name": "CS2_9/CS2_9_12_07_11.xlsx",
+        "size": 5700839
+      },
+      {
+        "name": "CS2_9/CS2_9_12_21_11.xlsx",
+        "size": 17516646
+      },
+      {
+        "name": "CS2_9/CS2_9_12_23_11.xlsx",
+        "size": 2564081
+      },
+      {
+        "name": "CS2_9/CS2_9_1_30_12.xlsx",
+        "size": 17066116
+      },
+      {
+        "name": "CS2_9/CS2_9_2_21_12.xlsx",
+        "size": 16819634
+      },
+      {
+        "name": "CS2_9/CS2_9_2_6_12.xlsx",
+        "size": 3694495
+      },
+      {
+        "name": "CS2_9/CS2_9_3_19_12.xlsx",
+        "size": 16714959
+      },
+      {
+        "name": "CS2_9/CS2_9_3_27_12.xlsx",
+        "size": 3539859
+      },
+      {
+        "name": "CS2_9/CS2_9_4_12_12.xlsx",
+        "size": 16614248
+      },
+      {
+        "name": "CS2_9/CS2_9_4_23_12.xlsx",
+        "size": 10258424
+      },
+      {
+        "name": "CS2_9/CS2_9_5_07_12.xlsx",
+        "size": 16055451
+      },
+      {
+        "name": "CS2_9/CS2_9_6_19_12.xlsx",
+        "size": 9616003
+      },
+      {
+        "name": "CS2_9/CS2_9_6_27_12.xlsx",
+        "size": 3156318
+      },
+      {
+        "name": "CS2_9/CS2_9_7_03_12.xlsx",
+        "size": 3650300
+      },
+      {
+        "name": "CS2_9/CS2_9_7_11_12.xlsx",
+        "size": 1534571
+      },
+      {
+        "name": "CS2_9/CS2_9_7_16_12.xlsx",
+        "size": 1260982
+      },
+      {
+        "name": "CS2_9/CS2_9_7_17_12.xlsx",
+        "size": 1241097
+      },
+      {
+        "name": "CS2_9/CS2_9_7_19_12.xlsx",
+        "size": 1175868
+      },
+      {
+        "name": "CS2_9/CS2_9_7_20_12.xlsx",
+        "size": 1188697
+      },
+      {
+        "name": "CS2_9/CS2_9_7_23_12.xlsx",
+        "size": 1107360
+      },
+      {
+        "name": "CS2_9/CS2_9_7_25_12.xlsx",
+        "size": 1032766
+      },
+      {
+        "name": "CS2_9/CS2_9_7_26_12.xlsx",
+        "size": 1025101
+      },
+      {
+        "name": "CS2_9/CS2_9_9_12_11.xlsx",
+        "size": 1929586
+      },
+      {
+        "name": "CS2_9/CS2_9_9_14_11.xlsx",
+        "size": 1913264
+      },
+      {
+        "name": "CS2_9/CS2_9_9_16_11.xlsx",
+        "size": 1063232
+      },
+      {
+        "name": "CS2_9/CS2_9_9_19_11.xlsx",
+        "size": 1942748
+      },
+      {
+        "name": "CS2_9/CS2_9_9_20_11.xlsx",
+        "size": 1450753
+      },
+      {
+        "name": "CS2_9/CS2_9_9_28_11.xlsx",
+        "size": 1846707
+      }
+    ],
+    "CX2_3.zip": [
+      {
+        "name": "CX2_3/cx2_3_02_18_13.xlsx",
+        "size": 26532480
+      },
+      {
+        "name": "CX2_3/cx2_3_02_26_13.xlsx",
+        "size": 4864842
+      },
+      {
+        "name": "CX2_3/cx2_3_10_01_10.txt",
+        "size": 223561
+      },
+      {
+        "name": "CX2_3/cx2_3_10_04_10.txt",
+        "size": 223421
+      },
+      {
+        "name": "CX2_3/cx2_3_10_05_10.xlsx",
+        "size": 893835
+      },
+      {
+        "name": "CX2_3/cx2_3_10_12_12.xlsx",
+        "size": 10742051
+      },
+      {
+        "name": "CX2_3/cx2_3_10_15_10.xlsx",
+        "size": 7637414
+      },
+      {
+        "name": "CX2_3/cx2_3_10_18_11.xlsx",
+        "size": 6554729
+      },
+      {
+        "name": "CX2_3/cx2_3_10_26_10.xlsx",
+        "size": 8761547
+      },
+      {
+        "name": "CX2_3/cx2_3_10_28_10.xlsx",
+        "size": 712755
+      },
+      {
+        "name": "CX2_3/cx2_3_10_28_11.xlsx",
+        "size": 7809957
+      },
+      {
+        "name": "CX2_3/cx2_3_10_28_12.xlsx",
+        "size": 5608757
+      },
+      {
+        "name": "CX2_3/cx2_3_10_4_11.xlsx",
+        "size": 10319770
+      },
+      {
+        "name": "CX2_3/cx2_3_11_01_10.xlsx",
+        "size": 1750174
+      },
+      {
+        "name": "CX2_3/cx2_3_11_11_10.xlsx",
+        "size": 8085920
+      },
+      {
+        "name": "CX2_3/cx2_3_11_11_11.xlsx",
+        "size": 879849
+      },
+      {
+        "name": "CX2_3/cx2_3_11_22_10.xlsx",
+        "size": 9203074
+      },
+      {
+        "name": "CX2_3/cx2_3_11_24_10.xlsx",
+        "size": 884434
+      },
+      {
+        "name": "CX2_3/cx2_3_11_8_11.xlsx",
+        "size": 5447906
+      },
+      {
+        "name": "CX2_3/cx2_3_12_08_10.xlsx",
+        "size": 7404596
+      },
+      {
+        "name": "CX2_3/cx2_3_12_20_10.xlsx",
+        "size": 8213560
+      },
+      {
+        "name": "CX2_3/cx2_3_12_23_11.xlsx",
+        "size": 12588032
+      },
+      {
+        "name": "CX2_3/cx2_3_12_7_11.xlsx",
+        "size": 11107220
+      },
+      {
+        "name": "CX2_3/cx2_3_1_11_11.xlsx",
+        "size": 6710644
+      },
+      {
+        "name": "CX2_3/cx2_3_1_18_11.xlsx",
+        "size": 4896502
+      },
+      {
+        "name": "CX2_3/cx2_3_1_28_11.xlsx",
+        "size": 6679840
+      },
+      {
+        "name": "CX2_3/cx2_3_1_3_13.xlsx",
+        "size": 4308893
+      },
+      {
+        "name": "CX2_3/cx2_3_2_10_11.xlsx",
+        "size": 7225071
+      },
+      {
+        "name": "CX2_3/cx2_3_2_21_11.xlsx",
+        "size": 8858228
+      },
+      {
+        "name": "CX2_3/cx2_3_2_25_11.xlsx",
+        "size": 1679643
+      },
+      {
+        "name": "CX2_3/cx2_3_2_6_12.xlsx",
+        "size": 16333897
+      },
+      {
+        "name": "CX2_3/cx2_3_3_21_11.xlsx",
+        "size": 10355017
+      },
+      {
+        "name": "CX2_3/cx2_3_3_27_12.xlsx",
+        "size": 15245243
+      },
+      {
+        "name": "CX2_3/cx2_3_3_2_12.xlsx",
+        "size": 15954920
+      },
+      {
+        "name": "CX2_3/cx2_3_3_7_11.xlsx",
+        "size": 7809651
+      },
+      {
+        "name": "CX2_3/cx2_3_4_14_11.xlsx",
+        "size": 7382469
+      },
+      {
+        "name": "CX2_3/cx2_3_4_18_11.xlsx",
+        "size": 158589
+      },
+      {
+        "name": "CX2_3/cx2_3_4_1_11.xlsx",
+        "size": 7991734
+      },
+      {
+        "name": "CX2_3/cx2_3_4_23_12.xlsx",
+        "size": 18666191
+      },
+      {
+        "name": "CX2_3/cx2_3_4_26_11.xlsx",
+        "size": 5585258
+      },
+      {
+        "name": "CX2_3/cx2_3_5_07_12.xlsx",
+        "size": 10686750
+      },
+      {
+        "name": "CX2_3/cx2_3_5_13_11.xlsx",
+        "size": 2612969
+      },
+      {
+        "name": "CX2_3/cx2_3_5_20_11.xlsx",
+        "size": 5464728
+      },
+      {
+        "name": "CX2_3/cx2_3_5_26_11.xlsx",
+        "size": 4626327
+      },
+      {
+        "name": "CX2_3/cx2_3_5_5_11.xlsx",
+        "size": 6454208
+      },
+      {
+        "name": "CX2_3/cx2_3_6_10_11.xlsx",
+        "size": 1016511
+      },
+      {
+        "name": "CX2_3/cx2_3_6_13_11.xlsx",
+        "size": 2330154
+      },
+      {
+        "name": "CX2_3/cx2_3_6_20_11.xlsx",
+        "size": 5417135
+      },
+      {
+        "name": "CX2_3/cx2_3_6_2_11.xlsx",
+        "size": 5399997
+      },
+      {
+        "name": "CX2_3/cx2_3_6_30_11.xlsx",
+        "size": 7937196
+      },
+      {
+        "name": "CX2_3/cx2_3_6_7_11.xlsx",
+        "size": 4587761
+      },
+      {
+        "name": "CX2_3/cx2_3_7_03_12.xlsx",
+        "size": 53513974
+      },
+      {
+        "name": "CX2_3/cx2_3_7_11_11.xlsx",
+        "size": 2585277
+      },
+      {
+        "name": "CX2_3/cx2_3_7_21_11.xlsx",
+        "size": 8043094
+      },
+      {
+        "name": "CX2_3/cx2_3_8_19_11.xlsx",
+        "size": 8195827
+      },
+      {
+        "name": "CX2_3/cx2_3_8_1_11.xlsx",
+        "size": 8058046
+      },
+      {
+        "name": "CX2_3/cx2_3_8_29_11.xlsx",
+        "size": 7797421
+      },
+      {
+        "name": "CX2_3/cx2_3_8_9_11.xlsx",
+        "size": 1976051
+      },
+      {
+        "name": "CX2_3/cx2_3_9_16_10.xlsx",
+        "size": 213679
+      },
+      {
+        "name": "CX2_3/cx2_3_9_16_11.xlsx",
+        "size": 7822234
+      },
+      {
+        "name": "CX2_3/cx2_3_9_17_10.xlsx",
+        "size": 193662
+      },
+      {
+        "name": "CX2_3/cx2_3_9_20_10.xlsx",
+        "size": 329743
+      },
+      {
+        "name": "CX2_3/cx2_3_9_20_11.xlsx",
+        "size": 3366927
+      },
+      {
+        "name": "CX2_3/cx2_3_9_24_10.xlsx",
+        "size": 3283279
+      },
+      {
+        "name": "CX2_3/cx2_3_9_29_10.xlsx",
+        "size": 7402081
+      }
+    ],
+    "CX2_8.zip": [
+      {
+        "name": "cx2_8/CX2_8_10_14_11.xlsx",
+        "size": 3222676
+      },
+      {
+        "name": "cx2_8/CX2_8_10_28_11.xlsx",
+        "size": 4570345
+      },
+      {
+        "name": "cx2_8/CX2_8_10_4_11.xlsx",
+        "size": 5929829
+      },
+      {
+        "name": "cx2_8/CX2_8_11_11_11.xlsx",
+        "size": 522334
+      },
+      {
+        "name": "cx2_8/CX2_8_11_21_11.xlsx",
+        "size": 2819393
+      },
+      {
+        "name": "cx2_8/CX2_8_11_8_11.xlsx",
+        "size": 4986167
+      },
+      {
+        "name": "cx2_8/CX2_8_12_23_11.xlsx",
+        "size": 7340435
+      },
+      {
+        "name": "cx2_8/CX2_8_12_7_11.xlsx",
+        "size": 3390347
+      },
+      {
+        "name": "cx2_8/CX2_8_4_18_11.xlsx",
+        "size": 1061409
+      },
+      {
+        "name": "cx2_8/CX2_8_4_26_11.xlsx",
+        "size": 3217135
+      },
+      {
+        "name": "cx2_8/CX2_8_4_29_11.xlsx",
+        "size": 970054
+      },
+      {
+        "name": "cx2_8/CX2_8_5_11_11.xlsx",
+        "size": 429541
+      },
+      {
+        "name": "cx2_8/CX2_8_5_13_11.xlsx",
+        "size": 624522
+      },
+      {
+        "name": "cx2_8/CX2_8_5_16_11.xlsx",
+        "size": 1442704
+      },
+      {
+        "name": "cx2_8/CX2_8_5_20_11.xlsx",
+        "size": 1359877
+      },
+      {
+        "name": "cx2_8/CX2_8_5_26_11.xlsx",
+        "size": 2666089
+      },
+      {
+        "name": "cx2_8/CX2_8_5_31_11.xlsx",
+        "size": 2247426
+      },
+      {
+        "name": "cx2_8/CX2_8_5_9_11.xlsx",
+        "size": 3246831
+      },
+      {
+        "name": "cx2_8/CX2_8_6_10_11.xlsx",
+        "size": 602414
+      },
+      {
+        "name": "cx2_8/CX2_8_6_13_11.xlsx",
+        "size": 1339123
+      },
+      {
+        "name": "cx2_8/CX2_8_6_20_11.xlsx",
+        "size": 3100843
+      },
+      {
+        "name": "cx2_8/CX2_8_6_30_11.xlsx",
+        "size": 4532323
+      },
+      {
+        "name": "cx2_8/CX2_8_6_3_11.xlsx",
+        "size": 562271
+      },
+      {
+        "name": "cx2_8/CX2_8_6_7_11.xlsx",
+        "size": 1485472
+      },
+      {
+        "name": "cx2_8/CX2_8_7_11_11.xlsx",
+        "size": 1501665
+      },
+      {
+        "name": "cx2_8/CX2_8_7_21_11.xlsx",
+        "size": 4578242
+      },
+      {
+        "name": "cx2_8/CX2_8_8_17_11.xlsx",
+        "size": 3675427
+      },
+      {
+        "name": "cx2_8/CX2_8_8_1_11.xlsx",
+        "size": 4588777
+      },
+      {
+        "name": "cx2_8/CX2_8_8_29_11.xlsx",
+        "size": 4450422
+      },
+      {
+        "name": "cx2_8/CX2_8_8_9_11.xlsx",
+        "size": 1135173
+      },
+      {
+        "name": "cx2_8/CX2_8_9_13_11.xlsx",
+        "size": 3212655
+      },
+      {
+        "name": "cx2_8/CX2_8_9_20_11.xlsx",
+        "size": 2754306
+      }
+    ]
+  },
+  "model_ready_csv_header_count": 106,
+  "model_ready_csv_sha256": "2dc608de125f8406cc096cc0c70eafbf145fc3027fb135cb5725bee1ad52243e",
+  "model_ready_parquet_sha256": "46a596820a4f1188a72bf3e5a44d6a5af3de31b605c84b47505fb2f502094f75"
+}

@@ -1,0 +1,8 @@
+regime,train_cells,val_cells,test_cells,train_val_overlap,train_test_overlap,val_test_overlap,train_rows,val_rows,test_rows,scaler_fit_only_on_train
+mixed_ALL,161,36,34,0,0,0,133433,29211,22045,True
+leave-one-source-out_CALCE,137,30,35,0,0,0,102087,19374,44169,True
+leave-one-source-out_MIT,62,15,141,0,0,0,46223,13570,117716,True
+leave-one-source-out_XJTU,123,27,55,0,0,0,118556,25478,22804,True
+phase3_lodo_CALCE_adapt20,137,30,27,0,0,0,102087,19374,25143,True
+phase3_lodo_MIT_adapt20,62,15,108,0,0,0,46223,13570,91380,True
+phase3_lodo_XJTU_adapt20,123,27,49,0,0,0,118556,25478,20858,True
