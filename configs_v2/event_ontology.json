@@ -1,0 +1,69 @@
+{
+  "events": {
+    "0": {
+      "category": "diagnostic",
+      "description": "Complete diagnostic discharge under declared cohort reference protocol P0.",
+      "name": "DIAG_FULL_CANONICAL",
+      "requires_full_cutoff": true,
+      "updates_health_likelihood": true
+    },
+    "1": {
+      "category": "diagnostic",
+      "description": "Complete full-cutoff diagnostic discharge at non-canonical rate or temperature.",
+      "name": "DIAG_FULL_NONCANONICAL",
+      "requires_full_cutoff": true,
+      "updates_health_likelihood": true
+    },
+    "2": {
+      "category": "operational",
+      "description": "Partial discharge terminated at a raised cutoff voltage.",
+      "name": "OP_PARTIAL_VOLTAGE",
+      "requires_full_cutoff": false,
+      "updates_health_likelihood": true
+    },
+    "3": {
+      "category": "operational",
+      "description": "Fixed-duration or mission-scheduled incomplete discharge.",
+      "name": "OP_PARTIAL_DURATION",
+      "requires_full_cutoff": false,
+      "updates_health_likelihood": true
+    },
+    "4": {
+      "category": "operational",
+      "description": "Dynamic, random-walk, or drive-cycle partial discharge.",
+      "name": "OP_DYNAMIC_RANDOM",
+      "requires_full_cutoff": false,
+      "updates_health_likelihood": true
+    },
+    "5": {
+      "category": "auxiliary",
+      "description": "Constant-current charging segment; auxiliary only if admissible.",
+      "name": "CHARGE_CC",
+      "requires_full_cutoff": false,
+      "updates_health_likelihood": false
+    },
+    "6": {
+      "category": "auxiliary",
+      "description": "Constant-voltage charging segment; auxiliary only if admissible.",
+      "name": "CHARGE_CV",
+      "requires_full_cutoff": false,
+      "updates_health_likelihood": false
+    },
+    "7": {
+      "category": "state_transition_only",
+      "description": "Rest/zero-current interval driving reversible relaxation state eta only.",
+      "name": "REST_RELAXATION",
+      "requires_full_cutoff": false,
+      "updates_health_likelihood": false
+    },
+    "99": {
+      "category": "quarantined",
+      "description": "Unknown, corrupted, spike-contaminated, or non-aging event excluded from primary likelihood.",
+      "name": "UNKNOWN_QUARANTINED",
+      "requires_full_cutoff": false,
+      "updates_health_likelihood": false
+    }
+  },
+  "legacy_conflict_resolved": "Standardized strictly to {0,1,2,3,4,5,6,7,99}; legacy 0-5 table retired.",
+  "ontology_version": "2.0.0"
+}

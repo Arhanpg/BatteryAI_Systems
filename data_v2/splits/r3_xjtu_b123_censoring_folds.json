@@ -1,0 +1,207 @@
+{
+  "folds": [
+    {
+      "fold_id": "r3_b123_fold_0",
+      "test_cells": [
+        "XJTU:Batch-1:battery-1",
+        "XJTU:Batch-1:battery-6",
+        "XJTU:Batch-2:battery-11",
+        "XJTU:Batch-2:battery-2",
+        "XJTU:Batch-2:battery-7",
+        "XJTU:Batch-3:battery-3",
+        "XJTU:Batch-3:battery-8"
+      ],
+      "train_cells": [
+        "XJTU:Batch-1:battery-3",
+        "XJTU:Batch-1:battery-4",
+        "XJTU:Batch-1:battery-5",
+        "XJTU:Batch-1:battery-8",
+        "XJTU:Batch-2:battery-1",
+        "XJTU:Batch-2:battery-10",
+        "XJTU:Batch-2:battery-13",
+        "XJTU:Batch-2:battery-14",
+        "XJTU:Batch-2:battery-15",
+        "XJTU:Batch-2:battery-4",
+        "XJTU:Batch-2:battery-5",
+        "XJTU:Batch-2:battery-6",
+        "XJTU:Batch-2:battery-9",
+        "XJTU:Batch-3:battery-1",
+        "XJTU:Batch-3:battery-2",
+        "XJTU:Batch-3:battery-5",
+        "XJTU:Batch-3:battery-6",
+        "XJTU:Batch-3:battery-7"
+      ],
+      "val_cells": [
+        "XJTU:Batch-1:battery-2",
+        "XJTU:Batch-1:battery-7",
+        "XJTU:Batch-2:battery-12",
+        "XJTU:Batch-2:battery-3",
+        "XJTU:Batch-2:battery-8",
+        "XJTU:Batch-3:battery-4"
+      ]
+    },
+    {
+      "fold_id": "r3_b123_fold_1",
+      "test_cells": [
+        "XJTU:Batch-1:battery-2",
+        "XJTU:Batch-1:battery-7",
+        "XJTU:Batch-2:battery-12",
+        "XJTU:Batch-2:battery-3",
+        "XJTU:Batch-2:battery-8",
+        "XJTU:Batch-3:battery-4"
+      ],
+      "train_cells": [
+        "XJTU:Batch-1:battery-1",
+        "XJTU:Batch-1:battery-4",
+        "XJTU:Batch-1:battery-5",
+        "XJTU:Batch-1:battery-6",
+        "XJTU:Batch-2:battery-1",
+        "XJTU:Batch-2:battery-10",
+        "XJTU:Batch-2:battery-11",
+        "XJTU:Batch-2:battery-14",
+        "XJTU:Batch-2:battery-15",
+        "XJTU:Batch-2:battery-2",
+        "XJTU:Batch-2:battery-5",
+        "XJTU:Batch-2:battery-6",
+        "XJTU:Batch-2:battery-7",
+        "XJTU:Batch-3:battery-1",
+        "XJTU:Batch-3:battery-2",
+        "XJTU:Batch-3:battery-3",
+        "XJTU:Batch-3:battery-6",
+        "XJTU:Batch-3:battery-7",
+        "XJTU:Batch-3:battery-8"
+      ],
+      "val_cells": [
+        "XJTU:Batch-1:battery-3",
+        "XJTU:Batch-1:battery-8",
+        "XJTU:Batch-2:battery-13",
+        "XJTU:Batch-2:battery-4",
+        "XJTU:Batch-2:battery-9",
+        "XJTU:Batch-3:battery-5"
+      ]
+    },
+    {
+      "fold_id": "r3_b123_fold_2",
+      "test_cells": [
+        "XJTU:Batch-1:battery-3",
+        "XJTU:Batch-1:battery-8",
+        "XJTU:Batch-2:battery-13",
+        "XJTU:Batch-2:battery-4",
+        "XJTU:Batch-2:battery-9",
+        "XJTU:Batch-3:battery-5"
+      ],
+      "train_cells": [
+        "XJTU:Batch-1:battery-1",
+        "XJTU:Batch-1:battery-2",
+        "XJTU:Batch-1:battery-5",
+        "XJTU:Batch-1:battery-6",
+        "XJTU:Batch-1:battery-7",
+        "XJTU:Batch-2:battery-10",
+        "XJTU:Batch-2:battery-11",
+        "XJTU:Batch-2:battery-12",
+        "XJTU:Batch-2:battery-15",
+        "XJTU:Batch-2:battery-2",
+        "XJTU:Batch-2:battery-3",
+        "XJTU:Batch-2:battery-6",
+        "XJTU:Batch-2:battery-7",
+        "XJTU:Batch-2:battery-8",
+        "XJTU:Batch-3:battery-2",
+        "XJTU:Batch-3:battery-3",
+        "XJTU:Batch-3:battery-4",
+        "XJTU:Batch-3:battery-7",
+        "XJTU:Batch-3:battery-8"
+      ],
+      "val_cells": [
+        "XJTU:Batch-1:battery-4",
+        "XJTU:Batch-2:battery-1",
+        "XJTU:Batch-2:battery-14",
+        "XJTU:Batch-2:battery-5",
+        "XJTU:Batch-3:battery-1",
+        "XJTU:Batch-3:battery-6"
+      ]
+    },
+    {
+      "fold_id": "r3_b123_fold_3",
+      "test_cells": [
+        "XJTU:Batch-1:battery-4",
+        "XJTU:Batch-2:battery-1",
+        "XJTU:Batch-2:battery-14",
+        "XJTU:Batch-2:battery-5",
+        "XJTU:Batch-3:battery-1",
+        "XJTU:Batch-3:battery-6"
+      ],
+      "train_cells": [
+        "XJTU:Batch-1:battery-1",
+        "XJTU:Batch-1:battery-2",
+        "XJTU:Batch-1:battery-3",
+        "XJTU:Batch-1:battery-6",
+        "XJTU:Batch-1:battery-7",
+        "XJTU:Batch-1:battery-8",
+        "XJTU:Batch-2:battery-11",
+        "XJTU:Batch-2:battery-12",
+        "XJTU:Batch-2:battery-13",
+        "XJTU:Batch-2:battery-2",
+        "XJTU:Batch-2:battery-3",
+        "XJTU:Batch-2:battery-4",
+        "XJTU:Batch-2:battery-7",
+        "XJTU:Batch-2:battery-8",
+        "XJTU:Batch-2:battery-9",
+        "XJTU:Batch-3:battery-3",
+        "XJTU:Batch-3:battery-4",
+        "XJTU:Batch-3:battery-5",
+        "XJTU:Batch-3:battery-8"
+      ],
+      "val_cells": [
+        "XJTU:Batch-1:battery-5",
+        "XJTU:Batch-2:battery-10",
+        "XJTU:Batch-2:battery-15",
+        "XJTU:Batch-2:battery-6",
+        "XJTU:Batch-3:battery-2",
+        "XJTU:Batch-3:battery-7"
+      ]
+    },
+    {
+      "fold_id": "r3_b123_fold_4",
+      "test_cells": [
+        "XJTU:Batch-1:battery-5",
+        "XJTU:Batch-2:battery-10",
+        "XJTU:Batch-2:battery-15",
+        "XJTU:Batch-2:battery-6",
+        "XJTU:Batch-3:battery-2",
+        "XJTU:Batch-3:battery-7"
+      ],
+      "train_cells": [
+        "XJTU:Batch-1:battery-2",
+        "XJTU:Batch-1:battery-3",
+        "XJTU:Batch-1:battery-4",
+        "XJTU:Batch-1:battery-7",
+        "XJTU:Batch-1:battery-8",
+        "XJTU:Batch-2:battery-1",
+        "XJTU:Batch-2:battery-12",
+        "XJTU:Batch-2:battery-13",
+        "XJTU:Batch-2:battery-14",
+        "XJTU:Batch-2:battery-3",
+        "XJTU:Batch-2:battery-4",
+        "XJTU:Batch-2:battery-5",
+        "XJTU:Batch-2:battery-8",
+        "XJTU:Batch-2:battery-9",
+        "XJTU:Batch-3:battery-1",
+        "XJTU:Batch-3:battery-4",
+        "XJTU:Batch-3:battery-5",
+        "XJTU:Batch-3:battery-6"
+      ],
+      "val_cells": [
+        "XJTU:Batch-1:battery-1",
+        "XJTU:Batch-1:battery-6",
+        "XJTU:Batch-2:battery-11",
+        "XJTU:Batch-2:battery-2",
+        "XJTU:Batch-2:battery-7",
+        "XJTU:Batch-3:battery-3",
+        "XJTU:Batch-3:battery-8"
+      ]
+    }
+  ],
+  "mit_cohort_status": "BLOCKED_MISSING_CANONICAL_ARCHIVE",
+  "n_xjtu_cells": 31,
+  "regime": "R3_ANCHOR_SPARSIFICATION_CENSORING"
+}

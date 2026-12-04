@@ -1,0 +1,41 @@
+{
+  "model_version": "2.0.0",
+  "state_convention": "B_irreversible_plus_eta",
+  "include_calendar_sqrt_tau": false,
+  "include_relaxation_eta": true,
+  "dynamics": {
+    "min_covariance_jitter": 1e-10,
+    "sigma_q_init": 0.0025,
+    "sigma_cal_init": 0.0005,
+    "sigma_r_init": 0.0002,
+    "sigma_eta_init": 0.004,
+    "ell_rec_ah_init": 2.5,
+    "tau_rec_hr_init": 4.0,
+    "alpha_rec_init": 0.01
+  },
+  "observations": {
+    "sigma_diag0_init": 0.006,
+    "use_c_rate_covariate": true,
+    "use_bilinear_gain_e1": false,
+    "heteroscedastic_re": true,
+    "log_r_min": -12.0,
+    "log_r_max": 2.0,
+    "eps_v": 0.05
+  },
+  "em_training": {
+    "max_iter": 40,
+    "tol": 1e-5,
+    "use_rts_smoother_train_only": true,
+    "prior_regularization": 0.001,
+    "bootstrap_replicates": 20
+  },
+  "innovation_gate": {
+    "mode": "soft_huber",
+    "chi2_threshold_p001": 10.828
+  },
+  "scheduler": {
+    "z_alpha": 1.96,
+    "cooldown_events": 2,
+    "max_events_without_diag": 100
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "data_version": "v2.0.0-alpha",
+  "external_data_root": "D:\\Battery datasett",
+  "sources": {
+    "XJTU": {
+      "dir": "XJTU Dataset",
+      "archives": [
+        "drive-download-20260902T190928Z-1-001.zip",
+        "drive-download-20260902T190928Z-1-002.zip"
+      ],
+      "chemistry": "NCM523",
+      "cell_model": "LISHEN 18650 LiNi0.5Co0.2Mn0.3O2",
+      "nominal_capacity_ah": 2.0,
+      "nominal_voltage_v": 3.6,
+      "v_max_v": 4.2,
+      "v_min_v": 2.5,
+      "current_polarity": "NEGATIVE_DISCHARGE",
+      "time_unit_raw": "minutes",
+      "capacity_discrepancy_gate_pct": 1.0
+    },
+    "CALCE": {
+      "dir": "University of maryland",
+      "chemistry": "LCO",
+      "nominal_capacity_by_family_ah": {
+        "CS2": 1.1,
+        "CX2": 1.35,
+        "A123": 1.1
+      },
+      "current_polarity": "NEGATIVE_DISCHARGE",
+      "arbin_time_unit_raw": "seconds",
+      "cadex_time_unit_raw": "minutes",
+      "quarantine_families": ["A123", "CS2_3", "CS2_9", "CX2_3", "CX2_8"],
+      "cadex_archives": ["CS2_21", "CS2_8", "CX2_31", "CX2_4"],
+      "capacity_discrepancy_gate_pct": 1.0
+    },
+    "MIT": {
+      "dir": "MIT Standford",
+      "status": "BLOCKED_MISSING_CANONICAL_ARCHIVE",
+      "required_archive": "archive.zip"
+    },
+    "NASA_RW": {
+      "status": "MISSING_LOCALLY"
+    },
+    "OXFORD_OBDD1": {
+      "status": "MISSING_LOCALLY"
+    }
+  }
+}

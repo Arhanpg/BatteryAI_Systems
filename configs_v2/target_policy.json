@@ -1,0 +1,55 @@
+{
+  "policy_version": "2.0.0",
+  "reference_protocols": {
+    "XJTU": {
+      "protocol_id": "P0_XJTU_NCM523_1C_25C",
+      "chemistry": "NCM523",
+      "nominal_capacity_ah": 2.0,
+      "canonical_discharge_c_rate": 1.0,
+      "canonical_discharge_current_a": 2.0,
+      "v_max_v": 4.2,
+      "v_min_v": 2.5,
+      "v_cutoff_tolerance_v": 0.05,
+      "t_ambient_c": 25.0
+    },
+    "CALCE_CS2": {
+      "protocol_id": "P0_CALCE_CS2_05C_25C",
+      "chemistry": "LCO",
+      "nominal_capacity_ah": 1.1,
+      "canonical_discharge_c_rate": 0.5,
+      "canonical_discharge_current_a": 0.55,
+      "v_max_v": 4.2,
+      "v_min_v": 2.7,
+      "v_cutoff_tolerance_v": 0.05,
+      "t_ambient_c": 25.0
+    },
+    "CALCE_CX2": {
+      "protocol_id": "P0_CALCE_CX2_05C_25C",
+      "chemistry": "LCO",
+      "nominal_capacity_ah": 1.35,
+      "canonical_discharge_c_rate": 0.5,
+      "canonical_discharge_current_a": 0.675,
+      "v_max_v": 4.2,
+      "v_min_v": 2.7,
+      "v_cutoff_tolerance_v": 0.05,
+      "t_ambient_c": 25.0
+    }
+  },
+  "target_definition": {
+    "primary_target": "q_ref_ah",
+    "normalized_target": "soh_ref",
+    "eol": {
+      "soh_threshold": 0.8,
+      "consecutive_canonical_diagnostics": 5,
+      "allow_noncanonical_bridge_for_eol": false,
+      "censoring_codes": [
+        "TRUE_EOL",
+        "STUDY_TERMINATION",
+        "EQUIPMENT_PAUSE",
+        "MISSING_DATA",
+        "OTHER"
+      ],
+      "assign_zero_rul_to_censored": false
+    }
+  }
+}
