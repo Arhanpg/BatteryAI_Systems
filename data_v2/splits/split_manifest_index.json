@@ -1,0 +1,25 @@
+{
+  "created_at_utc": "2026-12-04T19:23:03.475173+00:00",
+  "splits": {
+    "R1": {
+      "file": "r1_xjtu_b456_folds.json",
+      "n_folds": 8,
+      "sha256": "613d40be091c2ec32735ac6c3581c8b9d81390cc2ab0a30feff45021d81338ff"
+    },
+    "R2": {
+      "file": "r2_xjtu_lopo_folds.json",
+      "n_folds": 2,
+      "sha256": "0ae207bbdc16b4331d7b721df40ad574d7a1574c0804748fe24896b4d25c0969"
+    },
+    "R3": {
+      "file": "r3_xjtu_b123_censoring_folds.json",
+      "n_folds": 5,
+      "sha256": "4c297e34fb29f99b4723e17c53585b93f664267ee98fdec6fa45dc9770c22933"
+    },
+    "R4": {
+      "file": "r4_cross_lab_transfer.json",
+      "n_folds": 1,
+      "sha256": "e1b976f7a22864a3126d3815c562938561679aaf69d0f6a424871849e605ebd6"
+    }
+  }
+}

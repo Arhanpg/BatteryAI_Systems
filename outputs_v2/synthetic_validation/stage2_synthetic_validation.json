@@ -1,0 +1,29 @@
+{
+  "calendar_sqrt_tau_partition_invariance_err_ah": 2.220446049250313e-16,
+  "convention_a_vs_b_max_q_diff_ah": 0.0009672419131101506,
+  "em_fit_plus_10_bootstrap_seconds": 102.627,
+  "n_global_params": 40,
+  "rate_bridge_identifiable": true,
+  "recovered_b_c1": -0.0810191154485044,
+  "recovered_phi0_e2": 0.6043394019751674,
+  "sparsity_comparison": [
+    {
+      "anchor_period_M": 12,
+      "ec_ssm_mae_ah": 0.010087183612740002,
+      "mae_reduction_pct": 72.37034726888304,
+      "persistence_mae_ah": 0.03650854287205592
+    },
+    {
+      "anchor_period_M": 24,
+      "ec_ssm_mae_ah": 0.007725892797527186,
+      "mae_reduction_pct": 84.09354111853618,
+      "persistence_mae_ah": 0.048570790363217535
+    },
+    {
+      "anchor_period_M": 48,
+      "ec_ssm_mae_ah": 0.0070576590033292015,
+      "mae_reduction_pct": 81.68885527175229,
+      "persistence_mae_ah": 0.03854296991297157
+    }
+  ]
+}
