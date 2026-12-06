@@ -1,0 +1,12 @@
+{
+  "gate": "1.2",
+  "created_at_utc": "2026-12-04T18:52:59.610398+00:00",
+  "template": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\research\\measurement_semantics_v2\\manifests\\identity_review_template.csv",
+  "current_decisions": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\research\\measurement_semantics_v2\\manifests\\identity_review_decisions.csv",
+  "history": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\research\\measurement_semantics_v2\\manifests\\identity_review_history.csv",
+  "explicit_decisions": 235,
+  "validated_decisions_applied": 235,
+  "validation_problems": [],
+  "decision": "STOP_FOR_HUMAN_REVIEW",
+  "note": "Automatic code never promotes candidates; VERIFIED requires explicit human-reviewed evidence."
+}

@@ -1,4 +1,4 @@
-# Measurement Semantics v2 — Gate 0–1
+# Measurement Semantics v2 — Gate 0, Gate 1/1.1, Gate 1.2, and exploratory Gate 2
 
 This package performs a non-destructive provenance audit for the v2 research
 direction. It does **not** change historical Phase 1 outputs, construct new
@@ -25,4 +25,20 @@ train models:
 ```powershell
 & $py -m research.measurement_semantics.classify_events
 & $py -m unittest tests.test_measurement_semantics_exploratory -v
+```
+
+Gate 1.2 creates an auditable template for an actual reviewer; it does not
+automatically verify identities:
+
+```powershell
+& $py -m research.measurement_semantics.identity_review
+```
+
+Gate 2.1 begins with raw CALCE workbook V/I/time reconstruction. It is
+exploratory and does not authorize labels or training:
+
+```powershell
+& $py -m research.measurement_semantics.reconstruct_raw_events `
+  --data-root 'D:\Battery datasett' --sources CALCE
+& $py -m unittest tests.test_measurement_semantics_gate12_raw -v
 ```
