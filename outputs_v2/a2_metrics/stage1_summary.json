@@ -1,0 +1,291 @@
+{
+  "exposure_ablation": [
+    {
+      "n_cells": 141,
+      "mae_eq1_full": 0.04261870750744233,
+      "mae_time_ah_only": 0.039051871790845065,
+      "mean_diff_full_minus_base": 0.003566835716597266,
+      "win_rate_eq1": 0.19148936170212766,
+      "wilcoxon_p": 1.481608894192316e-16,
+      "sample_alpha_ah": 6.022128665607013e-05,
+      "sample_beta_cal": 0.0020503791754756594,
+      "sample_gamma_dod": 0.0006804733409451285,
+      "sample_kappa_temp": 0.0,
+      "cohort": "MIT_CLEANED_445MB"
+    },
+    {
+      "n_cells": 180,
+      "mae_eq1_full": 0.08652459952642301,
+      "mae_time_ah_only": 0.08648265057442495,
+      "mean_diff_full_minus_base": 4.1948951998057994e-05,
+      "win_rate_eq1": 0.5888888888888889,
+      "wilcoxon_p": 0.9749291622306739,
+      "sample_alpha_ah": 0.00044724844127586966,
+      "sample_beta_cal": 2.9317118811554576e-05,
+      "sample_gamma_dod": 0.00183571385714919,
+      "sample_kappa_temp": 0.016168644571093745,
+      "cohort": "JU325_JOULE_RPT"
+    },
+    {
+      "n_cells": 55,
+      "mae_eq1_full": 0.056235466439800354,
+      "mae_time_ah_only": 0.05121412650865636,
+      "mean_diff_full_minus_base": 0.005021339931143988,
+      "win_rate_eq1": 0.2,
+      "wilcoxon_p": 6.188616709673199e-07,
+      "sample_alpha_ah": 8.569694330852243e-05,
+      "sample_beta_cal": 0.001209390177155403,
+      "sample_gamma_dod": 0.0006057368183997887,
+      "sample_kappa_temp": 0.02326142223967574,
+      "cohort": "XJTU_NCM"
+    },
+    {
+      "n_cells": 18,
+      "mae_eq1_full": 0.07903114435849921,
+      "mae_time_ah_only": 0.1169465311325803,
+      "mean_diff_full_minus_base": -0.03791538677408108,
+      "win_rate_eq1": 0.7777777777777778,
+      "wilcoxon_p": 0.0023345947265625,
+      "sample_alpha_ah": 0.000123150572367668,
+      "sample_beta_cal": 0.0006312201836368521,
+      "sample_gamma_dod": 0.0053315546805362685,
+      "sample_kappa_temp": 0.017825473472004603,
+      "cohort": "CALCE_LCO"
+    },
+    {
+      "n_cells": 23,
+      "mae_eq1_full": 0.19677106862656402,
+      "mae_time_ah_only": 0.19527348538382897,
+      "mean_diff_full_minus_base": 0.0014975832427350905,
+      "win_rate_eq1": 0.34782608695652173,
+      "wilcoxon_p": 0.5009052753448486,
+      "sample_alpha_ah": 0.0004577007976353438,
+      "sample_beta_cal": 0.03092741232719577,
+      "sample_gamma_dod": 0.0011899632889715193,
+      "sample_kappa_temp": 0.0,
+      "cohort": "NASA_PCOE"
+    }
+  ],
+  "estimator_benchmark": [
+    {
+      "estimator": "gbdt_conformal",
+      "n_cells": 141,
+      "cell_mae_soh": 0.005583533199643732,
+      "cell_nll": -2.9974718831399274,
+      "cell_crps_soh": 0.006003814808365759,
+      "cell_cov95": 0.994883970145254,
+      "mean_quick_sigma": 0.022172283837698294,
+      "runtime_s": 34.36280749999969,
+      "cohort": "MIT_CLEANED_445MB"
+    },
+    {
+      "estimator": "matern_gpr",
+      "n_cells": 141,
+      "cell_mae_soh": 0.011199071635976728,
+      "cell_nll": -2.481861444319304,
+      "cell_crps_soh": 0.009866407093442433,
+      "cell_cov95": 0.9389382084042246,
+      "mean_quick_sigma": 0.022172283837698294,
+      "runtime_s": 5.817687900000237,
+      "cohort": "MIT_CLEANED_445MB"
+    },
+    {
+      "estimator": "kalman_drift",
+      "n_cells": 141,
+      "cell_mae_soh": 0.008637291597334302,
+      "cell_nll": -2.3955320592351312,
+      "cell_crps_soh": 0.007383640977625729,
+      "cell_cov95": 0.8715148031970362,
+      "mean_quick_sigma": 0.022172283837698294,
+      "runtime_s": 4.15805999999975,
+      "cohort": "MIT_CLEANED_445MB"
+    },
+    {
+      "estimator": "ec_ssm",
+      "n_cells": 141,
+      "cell_mae_soh": 0.014972059986548098,
+      "cell_nll": -2.3543228238317,
+      "cell_crps_soh": 0.012024154951508645,
+      "cell_cov95": 0.94901352410818,
+      "mean_quick_sigma": 0.022172283837698294,
+      "runtime_s": 3.7363958999994793,
+      "cohort": "MIT_CLEANED_445MB"
+    },
+    {
+      "estimator": "gbdt_conformal",
+      "n_cells": 180,
+      "cell_mae_soh": 0.012603861584850605,
+      "cell_nll": -1.884437231167087,
+      "cell_crps_soh": 0.01635922175131758,
+      "cell_cov95": 0.998992673992674,
+      "mean_quick_sigma": 0.02697857921068752,
+      "runtime_s": 27.156403500001034,
+      "cohort": "JU325_JOULE_RPT"
+    },
+    {
+      "estimator": "matern_gpr",
+      "n_cells": 180,
+      "cell_mae_soh": 0.012443942044740695,
+      "cell_nll": -2.2818469090807847,
+      "cell_crps_soh": 0.012218210741869451,
+      "cell_cov95": 0.9594685610603035,
+      "mean_quick_sigma": 0.02697857921068752,
+      "runtime_s": 4.919057600000087,
+      "cohort": "JU325_JOULE_RPT"
+    },
+    {
+      "estimator": "kalman_drift",
+      "n_cells": 180,
+      "cell_mae_soh": 0.010714376533618532,
+      "cell_nll": -2.2943314013282476,
+      "cell_crps_soh": 0.008980701648670722,
+      "cell_cov95": 0.8802700004251318,
+      "mean_quick_sigma": 0.02697857921068752,
+      "runtime_s": 3.2499316000012186,
+      "cohort": "JU325_JOULE_RPT"
+    },
+    {
+      "estimator": "ec_ssm",
+      "n_cells": 180,
+      "cell_mae_soh": 0.015631718948623297,
+      "cell_nll": -1.8491146334038095,
+      "cell_crps_soh": 0.011841959849600651,
+      "cell_cov95": 0.8830626769415754,
+      "mean_quick_sigma": 0.02697857921068752,
+      "runtime_s": 3.541153000000122,
+      "cohort": "JU325_JOULE_RPT"
+    },
+    {
+      "estimator": "gbdt_conformal",
+      "n_cells": 55,
+      "cell_mae_soh": 0.005276301672427537,
+      "cell_nll": -2.7740389388546496,
+      "cell_crps_soh": 0.006764549366285377,
+      "cell_cov95": 1.0,
+      "mean_quick_sigma": 0.04050664136855454,
+      "runtime_s": 24.764574799999536,
+      "cohort": "XJTU_NCM"
+    },
+    {
+      "estimator": "matern_gpr",
+      "n_cells": 55,
+      "cell_mae_soh": 0.008183974635222708,
+      "cell_nll": -2.854403897650687,
+      "cell_crps_soh": 0.007108584856640473,
+      "cell_cov95": 0.9685019860234785,
+      "mean_quick_sigma": 0.04050664136855454,
+      "runtime_s": 2.739579799999774,
+      "cohort": "XJTU_NCM"
+    },
+    {
+      "estimator": "kalman_drift",
+      "n_cells": 55,
+      "cell_mae_soh": 0.012336851324090826,
+      "cell_nll": -1.9460608946857711,
+      "cell_crps_soh": 0.009601812710976668,
+      "cell_cov95": 0.7769689542316995,
+      "mean_quick_sigma": 0.04050664136855454,
+      "runtime_s": 1.5582508999996207,
+      "cohort": "XJTU_NCM"
+    },
+    {
+      "estimator": "ec_ssm",
+      "n_cells": 55,
+      "cell_mae_soh": 0.021885462801347025,
+      "cell_nll": -2.1716809021027252,
+      "cell_crps_soh": 0.01577046481759843,
+      "cell_cov95": 0.9484056045134553,
+      "mean_quick_sigma": 0.04050664136855454,
+      "runtime_s": 1.3657426000008854,
+      "cohort": "XJTU_NCM"
+    },
+    {
+      "estimator": "gbdt_conformal",
+      "n_cells": 18,
+      "cell_mae_soh": 0.034146916516704956,
+      "cell_nll": -1.406958691274352,
+      "cell_crps_soh": 0.030469476421403494,
+      "cell_cov95": 0.9850832160379035,
+      "mean_quick_sigma": 0.0798991096950522,
+      "runtime_s": 14.384574100000464,
+      "cohort": "CALCE_LCO"
+    },
+    {
+      "estimator": "matern_gpr",
+      "n_cells": 18,
+      "cell_mae_soh": 0.03573295338737476,
+      "cell_nll": -0.6062857690005097,
+      "cell_crps_soh": 0.028627224554718493,
+      "cell_cov95": 0.8485749359528247,
+      "mean_quick_sigma": 0.0798991096950522,
+      "runtime_s": 2.4590752000003704,
+      "cohort": "CALCE_LCO"
+    },
+    {
+      "estimator": "kalman_drift",
+      "n_cells": 18,
+      "cell_mae_soh": 0.026492743998000536,
+      "cell_nll": 1.8656412952878907,
+      "cell_crps_soh": 0.022080193427522342,
+      "cell_cov95": 0.7938659783309379,
+      "mean_quick_sigma": 0.0798991096950522,
+      "runtime_s": 0.736838800001351,
+      "cohort": "CALCE_LCO"
+    },
+    {
+      "estimator": "ec_ssm",
+      "n_cells": 18,
+      "cell_mae_soh": 0.03501779926406227,
+      "cell_nll": -0.8104921986395051,
+      "cell_crps_soh": 0.0279051403359357,
+      "cell_cov95": 0.8457886459136965,
+      "mean_quick_sigma": 0.0798991096950522,
+      "runtime_s": 0.668877899999643,
+      "cohort": "CALCE_LCO"
+    },
+    {
+      "estimator": "gbdt_conformal",
+      "n_cells": 23,
+      "cell_mae_soh": 0.04263378595629787,
+      "cell_nll": -1.1225565803181181,
+      "cell_crps_soh": 0.03895018608711594,
+      "cell_cov95": 0.9993345164152617,
+      "mean_quick_sigma": 0.08,
+      "runtime_s": 19.279260200000863,
+      "cohort": "NASA_PCOE"
+    },
+    {
+      "estimator": "matern_gpr",
+      "n_cells": 23,
+      "cell_mae_soh": 0.019250090320645834,
+      "cell_nll": -1.6486579144309927,
+      "cell_crps_soh": 0.016807923654761414,
+      "cell_cov95": 0.9379858771044824,
+      "mean_quick_sigma": 0.08,
+      "runtime_s": 2.157781599998998,
+      "cohort": "NASA_PCOE"
+    },
+    {
+      "estimator": "kalman_drift",
+      "n_cells": 23,
+      "cell_mae_soh": 0.016629613052600137,
+      "cell_nll": 1.3261656621328022,
+      "cell_crps_soh": 0.013627936683726723,
+      "cell_cov95": 0.8474987332716255,
+      "mean_quick_sigma": 0.08,
+      "runtime_s": 0.996481499998481,
+      "cohort": "NASA_PCOE"
+    },
+    {
+      "estimator": "ec_ssm",
+      "n_cells": 23,
+      "cell_mae_soh": 0.026199382497621243,
+      "cell_nll": -1.2102491831968245,
+      "cell_crps_soh": 0.021245996155705216,
+      "cell_cov95": 0.8853947722604102,
+      "mean_quick_sigma": 0.08,
+      "runtime_s": 1.1107893999997032,
+      "cohort": "NASA_PCOE"
+    }
+  ]
+}

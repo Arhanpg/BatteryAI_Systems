@@ -1,0 +1,17 @@
+{
+  "hardware_scope_disclaimer": "Software HIL controller benchmarked on local CPU using replay trajectories; no physical 48-72V bench hardware attached.",
+  "estimator": "ec_ssm",
+  "n_decisions_timed": 500,
+  "mean_latency_ms": 0.13085080003656913,
+  "p95_latency_ms": 0.25139499921351655,
+  "p99_latency_ms": 0.3356359997451363,
+  "max_latency_ms": 0.4680999991251156,
+  "passes_5ms_budget": true,
+  "safety_interlock_verified": true,
+  "action_distribution": {
+    "defer": 480,
+    "quick_test": 20,
+    "full_rpt": 0,
+    "safety_quarantine": 0
+  }
+}

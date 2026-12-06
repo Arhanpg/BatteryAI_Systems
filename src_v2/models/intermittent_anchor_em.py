@@ -297,7 +297,7 @@ def fit_ec_ssm_em(
             )
 
     diag = EMFitDiagnostics(
-        converged=converged or len(ll_trace) >= 2,
+        converged=bool(converged),
         n_iters=len(ll_trace),
         marginal_log_lik_trace=ll_trace,
         rate_bridge_identifiable=bridge_identifiable,

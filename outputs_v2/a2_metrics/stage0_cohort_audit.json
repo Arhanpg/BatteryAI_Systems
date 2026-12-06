@@ -1,0 +1,46 @@
+{
+  "mit_445mb_audit": {
+    "total_rows_raw": 117729,
+    "total_cells_raw": 141,
+    "quarantined_spike_rows": 13,
+    "quarantined_spike_cells": 10,
+    "zero_ir_rows_masked": 5976,
+    "zero_ir_cells_affected": 25,
+    "retained_rows": 117716,
+    "retained_cells": 141,
+    "eol80_cells_5consec": 39,
+    "soh_min_retained": 0.7463511137242217,
+    "soh_max_retained": 1.0494940398685686
+  },
+  "ju325_audit": {
+    "raw_cells": 232,
+    "retained_cells": 189,
+    "retained_rows": 9365,
+    "quarantined_rows": 18,
+    "eol80_cells": 95,
+    "rpt02c_repeat_sd_ah_mean": 0.0023911935154679684,
+    "rpt02c_repeat_sd_ah_median": 0.001778604321745882,
+    "rpt02c_repeat_sd_rel_mean": 0.0015615056858198555,
+    "rpt02c_repeat_sd_rel_p95": 0.0030002168495574196,
+    "tier_cell_counts": {
+      "tier_0p2Ah": 38,
+      "tier_1p3Ah": 79,
+      "tier_1p8Ah": 12,
+      "tier_3p2Ah": 60
+    }
+  },
+  "nasa_audit": {
+    "raw_cells": 34,
+    "retained_cells": 23,
+    "retained_rows": 1965,
+    "quarantined_rows": 829,
+    "eol80_cells": 15,
+    "temp_cell_counts": {
+      "amb_24C": 10,
+      "amb_43C": 4,
+      "amb_4C": 9
+    }
+  },
+  "xjtu_n_cells": 55,
+  "calce_n_cells": 19
+}

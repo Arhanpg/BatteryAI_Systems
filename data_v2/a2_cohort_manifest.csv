@@ -1,0 +1,7 @@
+cohort,chemistry_nominal,status,independent_cells,total_records,diag_records,eol80_cells,nominal_q_ah,has_quick_diagnostic_proxy,source_origin
+XJTU_NCM,LISHEN 18650 NCM523,VERIFIED_RAW_LOCAL,55,38231,14163,1,2.00,True,raw_ingested_data_v2_event_segments.parquet
+CALCE_CS2_CX2,UMD LCO Prismatic,VERIFIED_RAW_LOCAL,7,49468,7358,7,1.10 / 1.35,True,raw_ingested_data_v2_event_segments.parquet
+MIT_CLEANED_445MB,A123 LFP APR18650M1A,CLEANED_DERIVED_445MB_AUDITED,141,117716,117716,39,1.10,True,outputs/phase1/model_ready_all_sources.parquet (quarantined 13 >1.08 spikes; masked 5976 IR==0 rows)
+JU325_JOULE_RPT,Multi-format Commercial RPT Archive (4 Q-tiers),VERIFIED_LOCAL_ARCHIVE,189,9365,9365,95,0.1-3.3 (stratified),True,D:/Battery datasett/MIT Standford/ju325-osfstorage-archive.zip (RPT0.2C + RPT_HighC + Res_SS + Calendar_DateTime)
+NASA_PCOE,NASA 18650 Li-ion (4C / 24C / 43-44C),VERIFIED_LOCAL_ARCHIVE,23,1965,1965,15,~2.00,True,D:/Battery datasett/Battery dataset opensource code/Nasa-Battery-main.zip (Discharge + EIS Re/Rct)
+EXTERNAL_CLAIMED_UNVERIFIED,RWTH / PPL / Oxford OBDD1 / Physical E2W,NOT_PRESENT_LOCALLY_NEVER_FABRICATED,0,0,0,0,N/A,False,Verified absent from D:/Battery datasett; Stage 6 delivers HIL controller benchmark & protocol spec without synthetic field readings.
