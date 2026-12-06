@@ -1,0 +1,90 @@
+{
+  "sha256_sources": {
+    "a2_mit_cleaned.parquet": "a574b46b2ed833f085f8f8a266ef61253607a53531d71d9676f5143c6ee10d2f",
+    "a2_ju325_rpt.parquet": "2ea70bd32ca77296525fc70c4ce2afcf4b4dcd6e0d9e2152724a7cbac2755393",
+    "a2_nasa_cycles.parquet": "e872d9c54a509ee186546255c9fee12aa19d3aa67949b5afc54e9feaf8f989f4",
+    "event_segments.parquet": "2d496ae955412c39aeb6bc85b80b4d32f425eceaac0f6d2f66f5c10d42d4291c"
+  },
+  "cohorts": [
+    {
+      "cohort": "JU325_JOULE_RPT",
+      "included_cells": 180,
+      "total_decision_steps": 9306,
+      "primary_h_crit_threshold": 0.8,
+      "eol_cells_at_hcrit_native_k": 95,
+      "eol_rule_native": "2_consecutive_below_0.80 (multi-month sparse RPT cadence)",
+      "eol_cells_at_hcrit_2consec": 95,
+      "cells_ever_le_0p80": 98,
+      "has_independent_quick_test": true,
+      "quick_test_definition": "Real Res_SS steady-state resistance + RPT_HighC fast checkup",
+      "full_rpt_definition": "Mean of 3 repeated 0.2C full capacity tests (RPT0.2C_0/1/2, repeat SD=0.00239 Ah)",
+      "throughput_basis": "calendar_days_and_rpt_count_only (no passive Ah counter recorded in summary JSONs)",
+      "provenance_tier": "VERIFIED_LOCAL_ARCHIVE_SUMMARY",
+      "exclusion_reconciliation": "232 raw -> 189 (>=6 RPT) -> 180 (>=8 RPT)"
+    },
+    {
+      "cohort": "MIT_CHARGE_QUICK",
+      "included_cells": 141,
+      "total_decision_steps": 8052,
+      "primary_h_crit_threshold": 0.8,
+      "eol_cells_at_hcrit_native_k": 0,
+      "eol_rule_native": "5_consecutive_below_0.80",
+      "eol_cells_at_hcrit_2consec": 39,
+      "cells_ever_le_0p80": 39,
+      "has_independent_quick_test": true,
+      "quick_test_definition": "Charge-phase & DCIR quick proxy ONLY (delta_ir_ohm, ir_available, charge_duration_min, cc_duration_min, cv_ratio, temp_mean_c); zero discharge features",
+      "full_rpt_definition": "Withheld full cycle discharge capacity Q_dis(t) / Q0",
+      "throughput_basis": "measured_cycle_and_charge_duration_proxy",
+      "provenance_tier": "DERIVED_CLEANED_V1_AUDITED (raw 8.37 GB archive.zip externally deleted; 13 >1.08 spikes & 5,976 IR=0 masked)",
+      "exclusion_reconciliation": "141 raw MIT -> 141 clean (13 >1.08 spikes dropped, 5976 IR=0 masked)"
+    },
+    {
+      "cohort": "NASA_PCOE",
+      "included_cells": 23,
+      "total_decision_steps": 1965,
+      "primary_h_crit_threshold": 0.8,
+      "eol_cells_at_hcrit_native_k": 15,
+      "eol_rule_native": "3_consecutive_below_0.80",
+      "eol_cells_at_hcrit_2consec": 15,
+      "cells_ever_le_0p80": 16,
+      "has_independent_quick_test": true,
+      "quick_test_definition": "Prior EIS impedance test (Re, Rct, delta_Re, delta_Rct, discharge/temp context)",
+      "full_rpt_definition": "Full constant-current discharge Capacity",
+      "throughput_basis": "measured_discharge_Ah_and_time",
+      "provenance_tier": "VERIFIED_LOCAL_ARCHIVE_RAW_MAT (23 single-temp aging cells of 34 raw; 11 mixed-load/short cells excluded)",
+      "exclusion_reconciliation": "34 raw -> 23 single-temp clean (11 mixed-rate/temp/short excluded)"
+    },
+    {
+      "cohort": "XJTU_NCM",
+      "included_cells": 55,
+      "total_decision_steps": 3618,
+      "primary_h_crit_threshold": 0.85,
+      "eol_cells_at_hcrit_native_k": 0,
+      "eol_rule_native": "5_consecutive_below_0.85",
+      "eol_cells_at_hcrit_2consec": 19,
+      "cells_ever_le_0p80": 1,
+      "has_independent_quick_test": false,
+      "quick_test_definition": "None \u2014 passive operational segment telemetry is FREE (no paid quick diagnostic action)",
+      "full_rpt_definition": "Scheduled periodic [test capacity] full discharge (e=0 canonical / e=1 non-canonical bridged in train fold)",
+      "throughput_basis": "measured_integrated_Ah_and_rest_hours",
+      "provenance_tier": "VERIFIED_RAW_MAT (fold-local Batch-3 rate bridge computed strictly on training folds)",
+      "exclusion_reconciliation": "55 raw -> 55 valid"
+    },
+    {
+      "cohort": "CALCE_LCO",
+      "included_cells": 18,
+      "total_decision_steps": 1185,
+      "primary_h_crit_threshold": 0.8,
+      "eol_cells_at_hcrit_native_k": 17,
+      "eol_rule_native": "5_consecutive_below_0.80",
+      "eol_cells_at_hcrit_2consec": 18,
+      "cells_ever_le_0p80": 18,
+      "has_independent_quick_test": false,
+      "quick_test_definition": "None \u2014 passive restricted-window telemetry is FREE (no paid quick diagnostic action)",
+      "full_rpt_definition": "Periodic full 4.2->2.7V 0.2C/0.5C Step discharge checkup",
+      "throughput_basis": "measured_step_integrated_Ah_and_elapsed_hours",
+      "provenance_tier": "VERIFIED_RAW_ARBIN (18 valid cells >=10 checkpoints of 19 aging + 4 rate-sweep/format quarantined; CX2_32 excluded with only 9 valid >0.1Ah checks)",
+      "exclusion_reconciliation": "23 raw -> 4 quarantined (CS2_3/9,CX2_3/8) -> 19 aging -> 1 excluded (CX2_32: only 9 >0.1Ah checks) -> 18 valid"
+    }
+  ]
+}

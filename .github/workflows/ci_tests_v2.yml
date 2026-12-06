@@ -1,0 +1,30 @@
+name: BatteryAI v2 & Confirmatory Verification CI
+
+on:
+  push:
+    branches: ["main", "research/**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  unit-and-causality-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install scientific dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy scipy pandas pyarrow scikit-learn matplotlib h5py torch --extra-index-url https://download.pytorch.org/whl/cpu
+
+      - name: Run v2 & Confirmatory A2 Test Suite (Prefix-Invariance, OOF Conformal, SIL, Gates)
+        run: |
+          python -m unittest discover -s tests_v2 -p "test_*.py" -v
+          python -m unittest tests.test_measurement_semantics_gate12_raw -v

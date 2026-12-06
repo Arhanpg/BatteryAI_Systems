@@ -1,0 +1,19 @@
+{
+  "benchmark_classification": "Software-in-the-Loop (SIL) streaming controller timing & packet validation (NO physical 48-72V hardware bench attached).",
+  "estimator": "ec_ssm",
+  "uses_all_packet_fields": true,
+  "uses_future_traj_proxy": false,
+  "n_packets_timed": 500,
+  "mean_latency_ms": 0.7467376001150114,
+  "p95_latency_ms": 1.203084999724524,
+  "p99_latency_ms": 1.4349959965329606,
+  "max_latency_ms": 2.2438000014517456,
+  "passes_5ms_budget": true,
+  "safety_interlock_verified": true,
+  "action_counts": {
+    "defer": 240,
+    "quick_test": 260,
+    "full_rpt": 0,
+    "safety_quarantine": 0
+  }
+}
