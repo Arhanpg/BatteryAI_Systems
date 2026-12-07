@@ -23,6 +23,13 @@ from .manifest_and_data import (
 )
 from .risk_constrained_scheduler import FairBaselineParams, SequentialRiskConfig, replay_cell_v2
 from .sil_controller_v2 import run_sil_benchmark_v2
+from .measurement_validation import run_gate_b_measurement_validation
+from .ju325_corrective_and_gate_d import (
+    plot_ju325_and_gate_d_figure,
+    run_gate_d_generalization_and_sensitivities,
+    run_ju325_corrective_sweep,
+    select_nested_config,
+)
 from ..scheduling.dr_vio import bayes_decision_risk
 
 
@@ -125,13 +132,15 @@ def run_confirmatory_suite(project_root: str | Path = ".") -> dict:
 
     manifest = generate_authoritative_manifest(root)
     cohorts = _load_split_cohorts(data_dir)
+    run_gate_b_measurement_validation(root)
 
     q_audit_rows = []
     s2_cell_rows = []
+    nested_rows = []
 
     for cname, info in cohorts.items():
         h_crit = float(info["h_crit"])
-        cfg = SequentialRiskConfig(h_crit=h_crit, risk_epsilon=0.04, max_blind_steps_base=8.0)
+        allow_res = cname == "JU325_JOULE_RPT"
         print(f"[Confirmatory Gate 1-5] Cohort {cname} (h_crit={h_crit})", flush=True)
 
         fold_quick_stats = []
@@ -147,6 +156,16 @@ def run_confirmatory_suite(project_root: str | Path = ".") -> dict:
                 if ename == "gbdt_oof_conformal":
                     fold_conf_stats.append((est.conformal_n_cal_cells_, est.oof_conformal_q_mult_, est.small_cohort_warning_))
 
+                cfg, nest_meta = select_nested_config(
+                    tr_sub,
+                    ename,
+                    h_crit=h_crit,
+                    allow_res_check=allow_res,
+                    primary_fs_budget=0.015,
+                    seed=42 + fid,
+                )
+                nested_rows.append({"cohort": cname, "fold": fid, "estimator": ename, **nest_meta})
+
                 base_p = _calibrate_fair_baselines(tr_sub, est, h_crit, target_full_rate=0.16)
                 mkr_res = [replay_cell_v2(tr, est, "mkr_rcs", cfg, base_p, param_tag=cfg.risk_epsilon, seed=42 + fid) for tr in te_sub]
                 mean_full = float(np.mean([r.full_rpt_rate for r in mkr_res]))
@@ -160,7 +179,6 @@ def run_confirmatory_suite(project_root: str | Path = ".") -> dict:
                     ("uncertainty_threshold", base_p),
                     ("optimised_maintenance", base_p),
                     ("myopic_1step_voi", base_p),
-                    ("random_matched_budget", matched_p),
                     ("mkr_rcs_queue", base_p),
                 ]
 
@@ -171,6 +189,35 @@ def run_confirmatory_suite(project_root: str | Path = ".") -> dict:
                     for tr in te_sub:
                         r = replay_cell_v2(tr, est, pol, cfg, pp, param_tag=cfg.risk_epsilon, seed=42 + fid, include_queue_cost=use_q)
                         s2_cell_rows.append(r.__dict__)
+
+                # Gate C: 20-seed matched-budget random evaluation aggregated per cell
+                for tr in te_sub:
+                    r_seeds = [
+                        replay_cell_v2(tr, est, "random_matched_budget", cfg, matched_p, param_tag=cfg.risk_epsilon, seed=42 + fid * 100 + rs_i)
+                        for rs_i in range(20)
+                    ]
+                    r0 = r_seeds[0]
+                    s2_cell_rows.append(
+                        {
+                            **r0.__dict__,
+                            "n_full_rpt": int(round(float(np.mean([x.n_full_rpt for x in r_seeds])))),
+                            "n_quick_test": int(round(float(np.mean([x.n_quick_test for x in r_seeds])))),
+                            "n_res_check": int(round(float(np.mean([x.n_res_check for x in r_seeds])))),
+                            "n_defer": int(round(float(np.mean([x.n_defer for x in r_seeds])))),
+                            "full_rpt_rate": float(np.mean([x.full_rpt_rate for x in r_seeds])),
+                            "quick_test_rate": float(np.mean([x.quick_test_rate for x in r_seeds])),
+                            "res_check_rate": float(np.mean([x.res_check_rate for x in r_seeds])),
+                            "mean_step_test_cost": float(np.mean([x.mean_step_test_cost for x in r_seeds])),
+                            "mean_step_decision_loss": float(np.mean([x.mean_step_decision_loss for x in r_seeds])),
+                            "mean_step_combined_cost": float(np.mean([x.mean_step_combined_cost for x in r_seeds])),
+                            "false_safe_rate": float(np.mean([x.false_safe_rate for x in r_seeds])),
+                            "false_alarm_rate": float(np.mean([x.false_alarm_rate for x in r_seeds])),
+                            "bay_hours_per_cell": float(np.mean([x.bay_hours_per_cell for x in r_seeds])),
+                            "mae_soh": float(np.mean([x.mae_soh for x in r_seeds])),
+                            "cov95_calibrated": float(np.mean([x.cov95_calibrated for x in r_seeds])),
+                            "ipw_debiased_cov95": float(np.nanmean([x.ipw_debiased_cov95 for x in r_seeds])),
+                        }
+                    )
 
         if fold_quick_stats:
             enabled = bool(fold_quick_stats[0].get("enabled", 0.0) > 0.5)
@@ -189,6 +236,7 @@ def run_confirmatory_suite(project_root: str | Path = ".") -> dict:
             )
 
     pd.DataFrame(q_audit_rows).to_csv(m_dir / "confirmatory_gate1_2_quick_and_conformal_audit.csv", index=False)
+    pd.DataFrame(nested_rows).to_csv(m_dir / "confirmatory_gate_c_nested_selection.csv", index=False)
 
     s2_cells = pd.DataFrame(s2_cell_rows)
     s2_cells.to_csv(m_dir / "confirmatory_stage2_per_cell.csv", index=False)
@@ -205,6 +253,7 @@ def run_confirmatory_suite(project_root: str | Path = ".") -> dict:
                 "n_cells": int(len(g)),
                 "full_rpt_rate": float(g["full_rpt_rate"].mean()),
                 "quick_test_rate": float(g["quick_test_rate"].mean()),
+                "res_check_rate": float(g["res_check_rate"].mean()),
                 "mean_step_combined_cost": cm,
                 "cost_ci_lo": clo,
                 "cost_ci_hi": chi,
@@ -274,8 +323,13 @@ def run_confirmatory_suite(project_root: str | Path = ".") -> dict:
                 est = build_estimators_v2(h_crit=h_crit, seed=42)[ename].fit(tr_sub)
                 base_p = _calibrate_fair_baselines(tr_sub, est, h_crit, target_full_rate=0.16)
 
-                for eps in (0.008, 0.02, 0.04, 0.08, 0.16):
-                    cfg_e = SequentialRiskConfig(h_crit=h_crit, risk_epsilon=eps, max_blind_steps_base=8.0)
+                for eps in (0.005, 0.01, 0.02, 0.04, 0.08, 0.16):
+                    cfg_e = SequentialRiskConfig(
+                        h_crit=h_crit,
+                        horizon_H=3,
+                        risk_epsilon=eps,
+                        allow_res_check=(cname == "JU325_JOULE_RPT"),
+                    )
                     res_e = [replay_cell_v2(tr, est, "mkr_rcs", cfg_e, base_p, param_tag=eps, seed=42) for tr in te_sub]
                     pareto_rows.append(
                         {
@@ -361,11 +415,12 @@ def run_confirmatory_suite(project_root: str | Path = ".") -> dict:
         tr_sub, te_sub = trajs[: int(0.65 * len(trajs))], trajs[int(0.65 * len(trajs)) :]
         est = build_estimators_v2(h_crit=h_crit, seed=42)["ec_ssm"].fit(tr_sub)
         bp = _calibrate_fair_baselines(tr_sub, est, h_crit)
+        allow_r = cname == "JU325_JOULE_RPT"
         variants = [
-            ("mkr_rcs_ipw_audit_5pct", "mkr_rcs", SequentialRiskConfig(h_crit=h_crit, risk_epsilon=0.04, max_blind_steps_base=8.0, p_audit_quota=0.05), bp),
-            ("mkr_rcs_triggered_only_no_audit", "mkr_rcs", SequentialRiskConfig(h_crit=h_crit, risk_epsilon=0.04, max_blind_steps_base=8.0, p_audit_quota=0.0), FairBaselineParams(**{**bp.__dict__, "use_audit_quota": False, "use_ipw_aci": False})),
-            ("mkr_rcs_unweighted_aci_with_audit", "mkr_rcs", SequentialRiskConfig(h_crit=h_crit, risk_epsilon=0.04, max_blind_steps_base=8.0, p_audit_quota=0.05), FairBaselineParams(**{**bp.__dict__, "use_ipw_aci": False})),
-            ("mkr_rcs_no_blind_guard", "mkr_rcs", SequentialRiskConfig(h_crit=h_crit, risk_epsilon=0.04, max_blind_steps_base=9999.0, p_audit_quota=0.05), bp),
+            ("mkr_rcs_ipw_audit_5pct", "mkr_rcs", SequentialRiskConfig(h_crit=h_crit, horizon_H=3, risk_epsilon=0.02, p_audit_quota=0.05, allow_res_check=allow_r), bp),
+            ("mkr_rcs_triggered_only_no_audit", "mkr_rcs", SequentialRiskConfig(h_crit=h_crit, horizon_H=3, risk_epsilon=0.02, p_audit_quota=0.0, allow_res_check=allow_r), FairBaselineParams(**{**bp.__dict__, "use_audit_quota": False, "use_ipw_aci": False})),
+            ("mkr_rcs_unweighted_aci_with_audit", "mkr_rcs", SequentialRiskConfig(h_crit=h_crit, horizon_H=3, risk_epsilon=0.02, p_audit_quota=0.05, allow_res_check=allow_r), FairBaselineParams(**{**bp.__dict__, "use_ipw_aci": False})),
+            ("mkr_rcs_no_blind_guard", "mkr_rcs", SequentialRiskConfig(h_crit=h_crit, horizon_H=3, risk_epsilon=0.02, use_physical_blind_guard=False, max_blind_steps_base=9999.0, p_audit_quota=0.05, allow_res_check=allow_r), bp),
             ("myopic_1step_voi", "myopic_1step_voi", SequentialRiskConfig(h_crit=h_crit), bp),
         ]
         for vname, pol, vc, vp in variants:
@@ -385,12 +440,17 @@ def run_confirmatory_suite(project_root: str | Path = ".") -> dict:
             )
     pd.DataFrame(sel_rows).to_csv(m_dir / "confirmatory_gate4_selection_bias_audit.csv", index=False)
 
-    # Gate 6 SIL Controller Timing Benchmark
+    # Gate E/F SIL Controller Timing & Missing-IR Benchmark
     mit_trajs = cohorts["MIT_CHARGE_QUICK"]["trajs"]
     est_sil = build_estimators_v2(h_crit=0.80, seed=42)["ec_ssm"].fit(mit_trajs[:45])
-    sil_res = run_sil_benchmark_v2(est_sil, mit_trajs[45:65], m_dir / "confirmatory_sil_benchmark.json")
+    sil_res = run_sil_benchmark_v2(est_sil, mit_trajs[45:85], m_dir / "confirmatory_sil_benchmark.json")
+
+    # Section 7 JU325 Corrective Sweep & Gate D Generalization/Sensitivities
+    ju_df = run_ju325_corrective_sweep(cohorts["JU325_JOULE_RPT"]["trajs"], m_dir / "ju325_corrective_sweep.csv", seed=42)
+    gen_df, _ = run_gate_d_generalization_and_sensitivities(cohorts, m_dir, seed=42)
 
     _plot_confirmatory_figures(s2_sum, par_df, pd.DataFrame(sel_rows), f_dir)
+    plot_ju325_and_gate_d_figure(ju_df, gen_df, f_dir / "confirmatory_fig4_ju325_corrective_and_gate_d.png")
     return {"manifest": manifest, "sil": sil_res}
 
 

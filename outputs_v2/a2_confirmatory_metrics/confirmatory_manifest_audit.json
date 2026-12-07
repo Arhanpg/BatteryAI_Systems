@@ -1,8 +1,8 @@
 {
   "sha256_sources": {
     "a2_mit_cleaned.parquet": "a574b46b2ed833f085f8f8a266ef61253607a53531d71d9676f5143c6ee10d2f",
-    "a2_ju325_rpt.parquet": "2ea70bd32ca77296525fc70c4ce2afcf4b4dcd6e0d9e2152724a7cbac2755393",
-    "a2_nasa_cycles.parquet": "e872d9c54a509ee186546255c9fee12aa19d3aa67949b5afc54e9feaf8f989f4",
+    "a2_ju325_rpt.parquet": "dda766cd3f0b755ae7e781da242478f22156484bfda44cbe1afefd0a8b5a76ed",
+    "a2_nasa_cycles.parquet": "347ffefebc14ec4a2024a4258a942b12b4a72617cb7067a790687abf30384565",
     "event_segments.parquet": "2d496ae955412c39aeb6bc85b80b4d32f425eceaac0f6d2f66f5c10d42d4291c"
   },
   "cohorts": [
@@ -48,10 +48,10 @@
       "eol_cells_at_hcrit_2consec": 15,
       "cells_ever_le_0p80": 16,
       "has_independent_quick_test": true,
-      "quick_test_definition": "Prior EIS impedance test (Re, Rct, delta_Re, delta_Rct, discharge/temp context)",
+      "quick_test_definition": "Fresh EIS impedance test ONLY when eis_fresh_at_step=True (Re, Rct, delta_Re, delta_Rct, eis_age_cycles, eis_age_hours, discharge/temp context); 797/1965 steps have fresh EIS",
       "full_rpt_definition": "Full constant-current discharge Capacity",
       "throughput_basis": "measured_discharge_Ah_and_time",
-      "provenance_tier": "VERIFIED_LOCAL_ARCHIVE_RAW_MAT (23 single-temp aging cells of 34 raw; 11 mixed-load/short cells excluded)",
+      "provenance_tier": "VERIFIED_LOCAL_ARCHIVE_RAW_MAT (23 single-temp aging cells of 34 raw; 11 mixed-rate/temp/short excluded)",
       "exclusion_reconciliation": "34 raw -> 23 single-temp clean (11 mixed-rate/temp/short excluded)"
     },
     {

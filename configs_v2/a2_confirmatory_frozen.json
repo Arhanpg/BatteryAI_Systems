@@ -1,0 +1,54 @@
+{
+  "protocol_version": "a2_confirmatory_v2_2026_12_06",
+  "seed_base": 42,
+  "seed_derivation": "sha256",
+  "n_outer_folds": 5,
+  "n_random_seeds_gate_c": 20,
+  "target_baseline_full_rate": 0.16,
+  "thresholds_by_cohort": {
+    "JU325_JOULE_RPT": 0.80,
+    "MIT_CHARGE_QUICK": 0.80,
+    "NASA_PCOE": 0.80,
+    "XJTU_NCM": 0.85,
+    "CALCE_LCO": 0.80
+  },
+  "scheduler": {
+    "c_fs": 12.0,
+    "c_fa": 2.0,
+    "c_full_rpt": 0.35,
+    "c_quick_test": 0.08,
+    "c_res_check": 0.03,
+    "dur_full_hr": 3.5,
+    "dur_quick_hr": 0.25,
+    "dur_res_hr": 0.05,
+    "gamma_disc": 0.90,
+    "knee_model": "bayesian_changepoint",
+    "blind_margin_frac": 0.45,
+    "max_blind_days": 365.0,
+    "max_blind_exposure": 0.08,
+    "use_physical_blind_guard": true,
+    "use_cvar_penalty": true,
+    "cvar_weight": 4.0,
+    "lambda_risk_init": 12.0,
+    "lambda_lr": 30.0,
+    "lambda_max": 48.0,
+    "alpha_target": 0.05,
+    "aci_step_gamma": 0.08,
+    "p_audit_quota": 0.05,
+    "queue_shadow_lambda": 0.12
+  },
+  "nested_cv_candidates": {
+    "horizon_H": [2, 3, 6],
+    "risk_epsilon": [0.01, 0.02, 0.04],
+    "primary_false_safe_budget": 0.015
+  },
+  "ju325_corrective_sweep": {
+    "horizons": [1, 2, 3, 6, 12],
+    "risk_epsilons": [0.005, 0.01, 0.02, 0.04, 0.08],
+    "blind_modes": ["physical", "step"],
+    "knee_models": ["constant_rate", "piecewise_rate", "bayesian_changepoint", "hidden_state", "scenario_mc", "dro_moment"],
+    "estimators": ["ec_ssm", "gbdt_oof_conformal", "matern_gpr", "kalman_drift"],
+    "noise_multipliers": [1.0, 2.0, 5.0]
+  },
+  "gate_e_hardware_status": "SIL_ONLY_NO_PHYSICAL_E2W_48V_72V_BENCH_AVAILABLE"
+}

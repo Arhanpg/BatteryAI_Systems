@@ -7,7 +7,7 @@ from pathlib import Path
 import time
 import numpy as np
 
-from .estimators_v2 import BaseEstimatorV2
+from .estimators_v2 import BaseEstimatorV2, norm_cdf_scalar
 from .manifest_and_data import CausalCellTrajectoryV2
 from .risk_constrained_scheduler import DebiasedACIState, SequentialRiskConfig, _select_mkr_rcs_action
 
@@ -110,7 +110,10 @@ class E2WSILControllerV2:
                 "aci": DebiasedACIState(alpha_target=self.cfg.alpha_target, gamma=self.cfg.aci_step_gamma),
                 "t_idx": 0,
                 "last_full_t": 0,
+                "d_anchor_exp": float(st["D"][0]),
+                "day_anchor": float(tr.elapsed_days[0]),
                 "cum_risk_excess": 0.0,
+                "lambda_dual": float(self.cfg.lambda_risk_init),
             }
             self._sessions[pkt.pack_id] = sess
         else:
@@ -158,6 +161,8 @@ class E2WSILControllerV2:
         mean_d = float(np.mean(np.diff(D[-4:]))) if len(D) >= 2 else self.est.knee_prior.median_step_d
         future_d = np.full(self.cfg.horizon_H, max(mean_d, 1e-4), dtype=float)
         _, sig_q = self.est.quick_model.predict_quick_params(tr_now, t_i, float(D[t_i]))
+        has_res = bool(self.est.res_only_model.enabled and ("quick_delta_res_rel" in tr_now.quick_feature_names) and has_quick_test)
+        sig_r = self.est.res_only_model.predict_res_params(tr_now, t_i, float(D[t_i]))[1] if has_res else 0.14
 
         act, rho_def, _ = _select_mkr_rcs_action(
             pred=pred,
@@ -172,14 +177,39 @@ class E2WSILControllerV2:
             cfg=self.cfg,
             queue_load=pkt.bay_queue_load,
             include_queue_cost=True,
+            exposure_since_anchor=max(float(D[t_i]) - sess["d_anchor_exp"], 0.0),
+            days_since_anchor=max(float(tr_now.elapsed_days[t_i]) - sess["day_anchor"], 0.0),
+            sigma_res=sig_r,
+            has_res_check=has_res,
+            lambda_dual=float(sess["lambda_dual"]),
         )
 
-        if act == "quick_test":
-            self.est.observe_diagnostic(st, tr_now, t_i, "quick_test")
+        if act == "defer":
+            sess["cum_risk_excess"] = max(sess["cum_risk_excess"] + (rho_def - self.cfg.risk_epsilon), -0.5 * self.cfg.risk_epsilon)
+        else:
+            sess["cum_risk_excess"] = max(sess["cum_risk_excess"] - 0.5 * self.cfg.risk_epsilon, -0.5 * self.cfg.risk_epsilon)
+
+        if act in ("quick_test", "res_check"):
+            self.est.observe_diagnostic(st, tr_now, t_i, act)
+            w_q = (sig_eff ** 2) / max(sig_eff ** 2 + (sig_q if act == "quick_test" else sig_r) ** 2, 1e-8)
+            sess["d_anchor_exp"] = sess["d_anchor_exp"] + w_q * max(float(D[t_i]) - sess["d_anchor_exp"], 0.0)
+            sess["day_anchor"] = sess["day_anchor"] + w_q * max(float(tr_now.elapsed_days[t_i]) - sess["day_anchor"], 0.0)
         elif act == "full_rpt" and pkt.full_rpt_measured_ah is not None:
             self.est.observe_diagnostic(st, tr_now, t_i, "full_rpt")
             aci.update(tr_now.h_true[t_i], pred.h_hat, pred.sigma)
             sess["last_full_t"] = t_i
+            sess["d_anchor_exp"] = float(D[t_i])
+            sess["day_anchor"] = float(tr_now.elapsed_days[t_i])
+
+        post_pred = self.est.predict_before_action(st, tr_now, t_i) if act != "defer" else pred
+        post_sig = post_pred.sigma * aci.scale_s
+        p_fail_post = norm_cdf_scalar((self.cfg.h_crit - post_pred.h_hat) / max(post_sig, 1e-5))
+        d_field = 1 if (act == "full_rpt" and pkt.full_rpt_measured_ah is not None and tr_now.h_true[t_i] <= self.cfg.h_crit) else (1 if self.cfg.c_fs * p_fail_post >= self.cfg.c_fa * (1.0 - p_fail_post) else 0)
+        if act == "full_rpt" and pkt.full_rpt_measured_ah is not None:
+            fs_sig = 1.0 if (tr_now.h_true[t_i] <= self.cfg.h_crit and d_field == 0) else 0.0
+        else:
+            fs_sig = p_fail_post if d_field == 0 else 0.0
+        sess["lambda_dual"] = float(np.clip(sess["lambda_dual"] + self.cfg.lambda_lr * (fs_sig - self.cfg.risk_epsilon), 0.5, self.cfg.lambda_max))
 
         return SILDecisionV2(
             pack_id=pkt.pack_id,
@@ -196,12 +226,16 @@ def run_sil_benchmark_v2(est: BaseEstimatorV2, sample_trajs: list[CausalCellTraj
     """Benchmark true streaming packet ingestion without supplying prebuilt future traj_proxy objects."""
     ctrl = E2WSILControllerV2(est)
     lats = []
-    acts = {"defer": 0, "quick_test": 0, "full_rpt": 0, "safety_quarantine": 0}
+    acts = {"defer": 0, "quick_test": 0, "res_check": 0, "full_rpt": 0, "safety_quarantine": 0}
+    n_missing_ir = 0
 
-    for tr in sample_trajs[:20]:
+    for tr in sample_trajs[:40]:
         for t in range(min(len(tr.h_true), 25)):
             qf = tr.quick_features[t]
-            ir_mohm = (16.0 + float(qf[0]) * 1000.0) if float(qf[1]) > 0.5 else None
+            has_q = bool(float(qf[1]) > 0.5 and (t % 4 != 3))
+            ir_mohm = (16.0 + float(qf[0]) * 1000.0) if has_q else None
+            if ir_mohm is None:
+                n_missing_ir += 1
             pkt = BMSPacketV2(
                 pack_id=tr.physical_cell_id,
                 nominal_voltage_v=60.0,
@@ -218,7 +252,7 @@ def run_sil_benchmark_v2(est: BaseEstimatorV2, sample_trajs: list[CausalCellTraj
                 bay_queue_load=0.35,
                 full_rpt_measured_ah=float(tr.h_true[t] * 30.0),
             )
-            dec = ctrl.process_packet(pkt, has_quick_test=True)
+            dec = ctrl.process_packet(pkt, has_quick_test=has_q)
             lats.append(dec.compute_latency_ms)
             acts[dec.recommended_action] = acts.get(dec.recommended_action, 0) + 1
 
@@ -227,10 +261,12 @@ def run_sil_benchmark_v2(est: BaseEstimatorV2, sample_trajs: list[CausalCellTraj
 
     res = {
         "benchmark_classification": "Software-in-the-Loop (SIL) streaming controller timing & packet validation (NO physical 48-72V hardware bench attached).",
+        "hardware_readiness_blocker": "No physical 48-72V E2W battery pack, BMS hardware CAN bus, or cycler bench is attached in this repository; Gate E provides verified streaming SIL latency & safety interlock telemetry only.",
         "estimator": est.name,
         "uses_all_packet_fields": True,
         "uses_future_traj_proxy": False,
         "n_packets_timed": len(lats),
+        "n_missing_ir_packets": n_missing_ir,
         "mean_latency_ms": float(np.mean(lats)),
         "p95_latency_ms": float(np.quantile(lats, 0.95)),
         "p99_latency_ms": float(np.quantile(lats, 0.99)),

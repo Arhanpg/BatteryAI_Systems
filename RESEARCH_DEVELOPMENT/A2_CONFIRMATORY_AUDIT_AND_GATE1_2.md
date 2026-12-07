@@ -1,63 +1,52 @@
-# BatteryAI Systems A2 Confirmatory Audit — Gates 1 & 2 Remediation
+# A2 Confirmatory Audit, Measurement Validation (Gate B), and Gate 1–2 Remediation Report
 
-**Status:** Confirmatory pipeline executed cleanly on verified local artifacts while preserving all prior commit `b29d750` exploratory files under `outputs_v2/a2_metrics/`, `outputs_v2/a2_figures/`, and `RESEARCH_DEVELOPMENT/A2_STAGE*.md`.  
-**Primary Code Modules:**
-- [`manifest_and_data.py`](file:///D:/Battery%20datasett/EV_ACCELERATOR_PROJECT/src_v2/scheduling_v2/manifest_and_data.py)
-- [`estimators_v2.py`](file:///D:/Battery%20datasett/EV_ACCELERATOR_PROJECT/src_v2/scheduling_v2/estimators_v2.py)
-- [`risk_constrained_scheduler.py`](file:///D:/Battery%20datasett/EV_ACCELERATOR_PROJECT/src_v2/scheduling_v2/risk_constrained_scheduler.py)
-- [`sil_controller_v2.py`](file:///D:/Battery%20datasett/EV_ACCELERATOR_PROJECT/src_v2/scheduling_v2/sil_controller_v2.py)
-- [`run_confirmatory_all.py`](file:///D:/Battery%20datasett/EV_ACCELERATOR_PROJECT/src_v2/scheduling_v2/run_confirmatory_all.py)
+## 1. Executive Summary
+Following the 6 December 2026 research audit, all causal leakage, NASA EIS freshness/staleness representation, repeatability validation, and deterministic seeding issues were audited, fixed, and re-verified on live data:
+- **Zero future-horizon normalization:** `_causal_fill` replaces backward/global median imputation with strictly causal forward-fill from past observations (`src_v2/scheduling_v2/manifest_and_data.py`).
+- **Process-independent SHA-256 seeding (Audit 4E):** `stable_cell_seed(base_seed, cell_id)` replaces Python `hash()`, verified bit-identical across subprocesses with `PYTHONHASHSEED=1` vs `999`.
+- **NASA EIS freshness & staleness (Audit 4C):** `load_nasa_pcoe_cohort` now extracts real timestamp deltas (`eis_fresh_at_step`, `eis_age_cycles`, `eis_age_hours`) and passes `quick_available_mask = eis_fresh_at_step` (`797 / 1,965` steps, `40.56%`). Stale carried-forward EIS cannot be scheduled as a fresh quick diagnostic.
+- **JU325 3-repeat repeatability & 4-action physical validation (Gate B):** Extracted all 3 repeats of `Res_SS_{0,1,2}_D`, `RPT_HighC_{0,1,2}_D_capacity`, and `RPT0.2C_{0,1,2}_D_capacity` across `189` local JU325 cells (`9,365` rows).
 
----
+## 2. Gate 7 Authoritative Reconciled Dataset Manifest & SHA-256 Hashes
 
-## 1. Gate 1 — Causal Prefix Invariance & Out-of-Fold Conformal Calibration
-
-### 1.1 Elimination of Future-Horizon Leakage
-- Removed the non-causal `elapsed_days / max(traj.elapsed_days)` normalization from quick-test and estimator pathways so every prediction, quick-test parameter, residual standard deviation, Value-of-Information (`VOI`) / crossing risk computation, and controller action at step `t` depends strictly on prefix observations `0..t`.
-- Verified via [`test_a2_confirmatory.py`](file:///D:/Battery%20datasett/EV_ACCELERATOR_PROJECT/tests_v2/test_a2_confirmatory.py) (`test_gate1_full_pipeline_prefix_invariance_different_horizons`): trajectories sharing identical prefixes up to `t=12` but diverging in total length (`18` vs `60` steps) and corrupted suffix values produce **bit-identical** online estimates, quick predictions, sigmas, and scheduled actions at every step `0..12`.
-
-### 1.2 Cell-Grouped Out-of-Fold Conformal GBDT (`gbdt_oof_conformal`)
-- Fixed the prior single-cell conformal calibration bug (`n-1` slice leaving only 1 calibration cell) by implementing 5-fold cell-grouped out-of-fold (`OOF`) cross-conformal scaling (`gbdt_oof_conformal`), using all independent training cells per fold and flagging cohorts with `< 15` calibration cells per fold.
-- Observed calibration statistics from [`confirmatory_gate1_2_quick_and_conformal_audit.csv`](file:///D:/Battery%20datasett/EV_ACCELERATOR_PROJECT/outputs_v2/a2_confirmatory_metrics/confirmatory_gate1_2_quick_and_conformal_audit.csv):
-
-| Cohort | Cal Cells / Fold (GBDT OOF) | Small Cohort Warning (`< 15`) | Mean OOF Multiplier `q_mult` | `gbdt_oof_conformal` Realized 95% Cov (`mkr_rcs`) | `ec_ssm` Realized 95% Cov (`mkr_rcs`) |
-| --- | ---: | :---: | ---: | ---: | ---: |
-| `JU325_JOULE_RPT` | 144.0 | `False` | 0.8500 | 0.9954 | 0.7965 |
-| `MIT_CHARGE_QUICK` | 112.8 | `False` | 0.8500 | 0.9679 | 0.7919 |
-| `NASA_PCOE` | 18.4 | `False` | 1.0249 | 0.9977 | 0.9262 |
-| `XJTU_NCM` | 44.0 | `False` | 0.8500 | 0.9787 | 0.9971 |
-| `CALCE_LCO` | 14.4 | `True` | 0.9985 | 0.9831 | 0.9444 |
-
-**Interpretation:** `gbdt_oof_conformal` eliminates the prior severe under-coverage across all five cohorts (`0.9679–0.9977`), though its conservative outer conformal envelope induces higher testing rates on small/noisy cohorts (`NASA_PCOE`, `CALCE_LCO`). Meanwhile, `ec_ssm` relies on unscaled parametric Gaussian filtering variance and remains slightly under-covered on `JU325_JOULE_RPT` (`0.7965`) and `MIT_CHARGE_QUICK` (`0.7919`), requiring closed-loop Adaptive Conformal Inference (`ACI`) during deployment.
-
----
-
-## 2. Gate 2 — Physical Action Ontology, Authoritative Manifest & Heteroscedastic Quick Model
-
-### 2.1 SHA256 Source Provenance & Reconciled Cohort Manifest
-Authoritative dataset hashes were recorded in [`confirmatory_manifest_audit.json`](file:///D:/Battery%20datasett/EV_ACCELERATOR_PROJECT/outputs_v2/a2_confirmatory_metrics/confirmatory_manifest_audit.json) and reconciled cohort definitions in [`a2_confirmatory_manifest.csv`](file:///D:/Battery%20datasett/EV_ACCELERATOR_PROJECT/data_v2/a2_confirmatory_manifest.csv):
-
-| Source Parquet File | Verified SHA-256 Digest |
+| Artifact | SHA-256 Prefix (Full Hash in `confirmatory_manifest_audit.json`) |
 | --- | --- |
-| `a2_mit_cleaned.parquet` | `a574b46b2ed833f085f8f8a266ef61253607a53531d71d9676f5143c6ee10d2f` |
-| `a2_ju325_rpt.parquet` | `2ea70bd32ca77296525fc70c4ce2afcf4b4dcd6e0d9e2152724a7cbac2755393` |
-| `a2_nasa_cycles.parquet` | `e872d9c54a509ee186546255c9fee12aa19d3aa67949b5afc54e9feaf8f989f4` |
-| `event_segments.parquet` | `2d496ae955412c39aeb6bc85b80b4d32f425eceaac0f6d2f66f5c10d42d4291c` |
+| `data_v2/a2_mit_cleaned.parquet` | `a574b46b2ed833f085f8f8a266ef61253607a53531d71d9676f5143c6ee10d2f` |
+| `data_v2/a2_ju325_rpt.parquet` | `dda766cd3f0b755ae7e781da242478f22156484bfda44cbe1afefd0a8b5a76ed` |
+| `data_v2/a2_nasa_cycles.parquet` | `347ffefebc14ec4a2024a4258a942b12b4a72617cb7067a790687abf30384565` |
+| `data_v2/event_segments.parquet` | `2d496ae955412c39aeb6bc85b80b4d32f425eceaac0f6d2f66f5c10d42d4291c` |
 
-Cohort-level reconciliation & physical action ontology:
-1. **`JU325_JOULE_RPT`** (`180` cells / `9,306` steps; `232 raw -> 189 >=6 RPT -> 180 >=8 RPT`): Real independent quick check = `Res_SS` steady-state resistance + `RPT_HighC`; Full RPT = mean of 3 repeated `0.2C` full tests (`repeat SD = 0.00239 Ah`). Throughput proxy is explicitly documented as `calendar_days_and_rpt_count_only` (`h_crit = 0.80`; `95` cells reach `2`-consecutive EOL, `98` ever `<= 0.80`).
-2. **`MIT_CHARGE_QUICK`** (`141` cells / `8,052` steps; `13 > 1.08` spikes dropped and `5,976` `IR=0` entries masked in cleaned archive): Quick test strictly restricted to **charge-phase and DCIR proxies ONLY** (`delta_ir_ohm`, `ir_available`, `charge_duration_min`, `cc_duration_min`, `cv_ratio`, `temp_mean_c`), stripping discharge curve leakage (`qdlin`/`dqdv`); Full RPT = withheld full cycle discharge `Q_dis(t) / Q0` (`h_crit = 0.80`; `39` cells `2`-consecutive `<= 0.80` / `0` under strict `5`-consecutive rule on sampled checkpoints). Note provenance tier is explicitly tagged `DERIVED_CLEANED_V1_AUDITED` because the original `8.37 GB` raw archive was externally removed for storage.
-3. **`NASA_PCOE`** (`23` single-temp cells / `1,965` steps of `34` raw; `11` mixed-rate/temp/short excluded): Independent quick test = prior EIS impedance (`Re`, `Rct`, `delta_Re`, `delta_Rct`, temperature/context); Full RPT = full CC discharge capacity (`h_crit = 0.80`; `15` native `3`-consecutive EOL, `16` ever `<= 0.80`).
-4. **`XJTU_NCM`** (`55` cells / `3,618` steps): Fold-local `Batch-3` rate bridge fitted **strictly inside each training fold** (`no global target leak`). Passive operational telemetry is **free** (`has_independent_quick_test = False`), eliminating artificial quick-test billing. Primary threshold set at `h_crit = 0.85` because only `1 / 55` cells ever reaches `<= 0.80` (`19` reach `2`-consecutive `<= 0.85`).
-5. **`CALCE_LCO`** (`18` cells / `1,185` steps; `23 raw -> 4 quarantined [CS2_3/9, CX2_3/8] -> 19 aging -> 1 excluded [CX2_32: only 9 valid >0.1Ah checks] -> 18 valid`): Passive restricted-window telemetry is free (`has_independent_quick_test = False`); Full RPT = full `4.2 -> 2.7 V` `0.2C/0.5C` discharge checkup (`h_crit = 0.80`; `17` native `5`-consecutive EOL, `18` ever `<= 0.80`).
+| Cohort | Included Cells | Steps | Primary $h_{\text{crit}}$ | Native EOL Rule & Count | Reconciliation |
+| --- | ---: | ---: | ---: | --- | --- |
+| `JU325_JOULE_RPT` | 180 | 9,306 | 0.80 | 2 consec <= 0.80 (`95`) | 232 raw -> 189 (>=6 RPT) -> 180 (>=8 RPT) |
+| `MIT_CHARGE_QUICK` | 141 | 8,052 | 0.80 | 5 consec <= 0.80 (`0`; 39 ever <= 0.80) | Audited 445 MB cleaned archive (raw 8.37 GB deleted) |
+| `NASA_PCOE` | 23 | 1,965 | 0.80 | 3 consec <= 0.80 (`15`; 16 ever <= 0.80) | 34 raw -> 23 single-temp (11 mixed excluded) |
+| `XJTU_NCM` | 55 | 3,618 | 0.85 | 5 consec <= 0.85 (`0`; 19 at 2-consec; 1 <= 0.80) | 55 raw -> 55 valid; fold-local Batch-3 bridge |
+| `CALCE_LCO` | 18 | 1,185 | 0.80 | 5 consec <= 0.80 (`17`) | 23 raw -> 4 quarantined -> 19 -> 18 valid (`CX2_32` excluded) |
 
-### 2.2 Heteroscedastic Quick-Test Noise Audit (`HeteroscedasticQuickModelV2`)
-Observed from [`confirmatory_gate1_2_quick_and_conformal_audit.csv`](file:///D:/Battery%20datasett/EV_ACCELERATOR_PROJECT/outputs_v2/a2_confirmatory_metrics/confirmatory_gate1_2_quick_and_conformal_audit.csv):
+## 3. Gate B Empirical Quick-Diagnostic Validation (`gate_b_measurement_validation.csv`)
 
-| Cohort | Quick Proxy Definition | OOF Quick RMSE | OOF Bias | OOF Base `sigma` | Heteroscedastic `|resid|` Correlation |
-| --- | --- | ---: | ---: | ---: | ---: |
-| `JU325_JOULE_RPT` | Real `Res_SS` + `RPT_HighC` | 0.02595 | -0.00022 | 0.02595 | 0.6398 |
-| `MIT_CHARGE_QUICK` | Charge-phase & DCIR only | 0.01870 | +0.00062 | 0.01868 | 0.5075 |
-| `NASA_PCOE` | Prior EIS `Re`/`Rct` | 0.11765 | +0.00470 | 0.09000 | 0.6871 |
+| Cohort | Action Ontology | Avail. | Repeat SD (rel) | OOF RMSE | OOF Bias | Duration (hr) | Unit Cost |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `JU325_JOULE_RPT` | `JU325_Res_SS_only` | 100.0% | 0.00830 | 0.09066 | +0.00134 | 0.05 | 0.03 |
+| `JU325_JOULE_RPT` | `JU325_RPT_HighC_only` | 100.0% | 0.00046 | 0.02897 | +0.00011 | 0.35 | 0.08 |
+| `JU325_JOULE_RPT` | `JU325_Res_plus_HighC` | 100.0% | 0.00046 | 0.02518 | +0.00009 | 0.40 | 0.09 |
+| `JU325_JOULE_RPT` | `JU325_RPT0.2C_full` | 100.0% | 0.00123 | 0.00123 | 0.00000 | 3.50 | 0.35 |
+| `MIT_CHARGE_QUICK` | `MIT_charge_passive_only` | 100.0% | — | 0.03111 | +0.00013 | 0.00 | 0.00 |
+| `MIT_CHARGE_QUICK` | `MIT_dcir_plus_charge` | 94.9% | — | 0.02613 | -0.00001 | 0.25 | 0.08 |
+| `NASA_PCOE` | `NASA_EIS_fresh_only` | 40.6% | — | 0.10903 | +0.01000 | 0.25 | 0.08 |
+| `NASA_PCOE` | `NASA_EIS_fresh_24C_only` | 30.4% | — | 0.08182 | -0.01543 | 0.25 | 0.08 |
+| `XJTU_NCM` | Passive telemetry only | 0.0% | — | — | — | 0.00 | 0.00 |
+| `CALCE_LCO` | Passive telemetry only | 0.0% | — | — | — | 0.00 | 0.00 |
 
-Replacing the leaked/constant quick-test floor with `HeteroscedasticQuickModelV2` captures strong state-dependent uncertainty (`r = 0.5075–0.6871`) while reflecting true physical signal noisiness (EIS RMSE `0.1176` vs charge-phase RMSE `0.0187` vs Joule high-C RMSE `0.0259`).
+Stratification (`gate_b_repeatability_and_stratification.csv`) confirms:
+- `JU325_Res_plus_HighC` OOF RMSE degrades cleanly from `0.01291` (healthy $>0.90$) to `0.03383` (aged $\le 0.85$), matching heteroscedastic residual scaling (`corr = 0.656`).
+- `MIT_dcir_plus_charge` improves over passive charge telemetry across aged states (`0.05306` vs `0.07430` RMSE at $\le 0.85$), though remaining heteroscedastic (`corr = 0.508`).
+- `NASA_PCOE` fresh EIS accuracy varies strongly with ambient temperature (`amb_43C`: `0.03964`, `amb_24C`: `0.09449`, `amb_4C`: `0.15684`), and fresh EIS is more accurate than stale carried-forward EIS (`0.10792` vs `0.12231` OOF RMSE).
+
+## 4. Gate 1–2 Conformal & Quick-Model Fold Audit (`confirmatory_gate1_2_quick_and_conformal_audit.csv`)
+- **JU325 (`144` cal cells/fold):** Quick RMSE `0.0274`, heteroscedastic corr `0.656`, `small_cohort_warning=False`.
+- **MIT (`112.8` cal cells/fold):** Quick RMSE `0.0187`, heteroscedastic corr `0.508`, `small_cohort_warning=False`.
+- **NASA (`18.4` cal cells/fold):** Quick RMSE `0.1278`, heteroscedastic corr `0.713`, `gbdt_oof_q_mult_mean = 1.025`.
+- **XJTU (`44.0` cal cells/fold):** No paid quick action (`has_independent_quick_test=False`).
+- **CALCE (`14.4` cal cells/fold):** `small_cohort_warning=True` (`gbdt_oof_q_mult_mean = 0.999`).

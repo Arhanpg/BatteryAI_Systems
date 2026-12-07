@@ -47,9 +47,9 @@ COHORT_ACTION_SPECS: dict[str, ActionSemantics] = {
     ),
     "NASA_PCOE": ActionSemantics(
         cohort="NASA_PCOE",
-        provenance_tier="VERIFIED_LOCAL_ARCHIVE_RAW_MAT (23 single-temp aging cells of 34 raw; 11 mixed-load/short cells excluded)",
+        provenance_tier="VERIFIED_LOCAL_ARCHIVE_RAW_MAT (23 single-temp aging cells of 34 raw; 11 mixed-rate/temp/short excluded)",
         has_independent_quick_test=True,
-        quick_test_description="Prior EIS impedance test (Re, Rct, delta_Re, delta_Rct, discharge/temp context)",
+        quick_test_description="Fresh EIS impedance test ONLY when eis_fresh_at_step=True (Re, Rct, delta_Re, delta_Rct, eis_age_cycles, eis_age_hours, discharge/temp context); 797/1965 steps have fresh EIS",
         full_rpt_description="Full constant-current discharge Capacity",
         throughput_basis="measured_discharge_Ah_and_time",
         eol_rule_native="3_consecutive_below_0.80",
@@ -95,6 +95,11 @@ class CausalCellTrajectoryV2:
     quick_feature_names: tuple[str, ...]
     has_quick_test: bool
     rpt_repeat_sd_rel: float
+    quick_available_mask: np.ndarray | None = None
+
+    def __post_init__(self) -> None:
+        if self.quick_available_mask is None:
+            self.quick_available_mask = np.full(len(self.h_true), bool(self.has_quick_test), dtype=bool)
 
 
 def sha256_file(path: Path) -> str:
@@ -105,12 +110,15 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def _safe_fill(arr: np.ndarray, default: float = 0.0) -> np.ndarray:
+def _causal_fill(arr: np.ndarray, default: float = 0.0) -> np.ndarray:
+    """Strictly causal fill: forward-fill from past observations, constant default before first valid."""
     out = np.asarray(arr, dtype=float).copy()
-    mask = ~np.isfinite(out)
-    if np.any(mask):
-        val = out[~mask]
-        out[mask] = float(np.median(val)) if len(val) else default
+    last = float(default)
+    for i in range(len(out)):
+        if np.isfinite(out[i]):
+            last = float(out[i])
+        else:
+            out[i] = last
     return out
 
 
@@ -128,7 +136,7 @@ def load_mit_charge_quick(data_dir: Path, min_len: int = 20, stride: int = 15) -
         h_all = g["h_true"].to_numpy(dtype=float)
         days_all = g["elapsed_days"].to_numpy(dtype=float)
         dt_hr_all = np.maximum(g["charge_duration_min"].to_numpy(dtype=float) / 60.0, 0.25)
-        temp_all = _safe_fill(g["temp_mean_c"].to_numpy(dtype=float), 30.0)
+        temp_all = _causal_fill(g["temp_mean_c"].to_numpy(dtype=float), 30.0)
         cycles_all = g["cycle_index"].to_numpy(dtype=float)
 
         idx = list(range(0, len(g), stride))
@@ -151,11 +159,11 @@ def load_mit_charge_quick(data_dir: Path, min_len: int = 20, stride: int = 15) -
         # STRICT GATE 2 SEPARATION: ONLY charge duration / IR / temperature features (NO qdlin / dqdv discharge features)
         qfeat = np.column_stack(
             [
-                np.where(g["ir_available"].to_numpy(dtype=bool)[idx_arr], _safe_fill(g["delta_ir_ohm"].to_numpy(dtype=float))[idx_arr], 0.0),
+                np.where(g["ir_available"].to_numpy(dtype=bool)[idx_arr], _causal_fill(g["delta_ir_ohm"].to_numpy(dtype=float))[idx_arr], 0.0),
                 g["ir_available"].to_numpy(dtype=float)[idx_arr],
-                _safe_fill(g["charge_duration_min"].to_numpy(dtype=float), 30.0)[idx_arr],
-                _safe_fill(g["cc_duration_min"].to_numpy(dtype=float), 18.0)[idx_arr],
-                _safe_fill(g["cv_ratio"].to_numpy(dtype=float), 0.35)[idx_arr],
+                _causal_fill(g["charge_duration_min"].to_numpy(dtype=float), 30.0)[idx_arr],
+                _causal_fill(g["cc_duration_min"].to_numpy(dtype=float), 18.0)[idx_arr],
+                _causal_fill(g["cv_ratio"].to_numpy(dtype=float), 0.35)[idx_arr],
                 t_block,
             ]
         )
@@ -178,6 +186,7 @@ def load_mit_charge_quick(data_dir: Path, min_len: int = 20, stride: int = 15) -
                 quick_feature_names=q_names,
                 has_quick_test=True,
                 rpt_repeat_sd_rel=0.004,
+                quick_available_mask=np.ones(len(idx_arr), dtype=bool),
             )
         )
     return out
@@ -194,22 +203,26 @@ def load_ju325_honest(data_dir: Path, min_len: int = 8) -> list[CausalCellTrajec
         if len(g) < min_len:
             continue
         q0 = float(g["q0_ah"].iloc[0])
-        days = _safe_fill(g["elapsed_days"].to_numpy(dtype=float), 0.0)
+        days = _causal_fill(g["elapsed_days"].to_numpy(dtype=float), 0.0)
         dt_days = np.maximum(np.diff(days, prepend=days[0]), 0.0)
         dt_hr = np.maximum(dt_days * 24.0, 24.0)
         dt_hr[0] = 0.0
-        # Honest exposure proxy: 1.0 unit step increment per RPT interval (NO fabricated operational Ah!)
+        # Honest calendar-based exposure proxy (NO fabricated operational Ah!)
         d_ah = np.zeros(len(g), dtype=float)
-        d_ah[1:] = np.maximum(dt_days[1:] / 30.0, 0.5)  # Normalized ~monthly exposure proxy strictly from calendar days
+        d_ah[1:] = np.maximum(dt_days[1:] / 30.0, 0.5)
 
-        rep_sd = g["rpt_repeat_sd_ah"].dropna()
-        sd_rel = float((rep_sd / q0).median()) if len(rep_sd) else 0.002
+        rep0 = float(g["rpt_repeat_sd_ah"].iloc[0]) if np.isfinite(g["rpt_repeat_sd_ah"].iloc[0]) else 0.002 * q0
+        sd_rel = float(rep0 / max(q0, 1e-6))
         qfeat = np.column_stack(
             [
-                _safe_fill(g["quick_delta_res_rel"].to_numpy(dtype=float), 0.0),
-                _safe_fill(g["quick_highc_soh"].to_numpy(dtype=float), 1.0),
+                _causal_fill(g["quick_delta_res_rel"].to_numpy(dtype=float), 0.0),
+                _causal_fill(g["quick_highc_soh"].to_numpy(dtype=float), 1.0),
             ]
         )
+        if "has_highc_check" in g.columns and "has_res_ss_check" in g.columns:
+            q_avail = (g["has_highc_check"].to_numpy(dtype=bool) | g["has_res_ss_check"].to_numpy(dtype=bool))
+        else:
+            q_avail = np.ones(len(g), dtype=bool)
         out.append(
             CausalCellTrajectoryV2(
                 physical_cell_id=str(cid),
@@ -228,36 +241,53 @@ def load_ju325_honest(data_dir: Path, min_len: int = 8) -> list[CausalCellTrajec
                 quick_feature_names=q_names,
                 has_quick_test=True,
                 rpt_repeat_sd_rel=max(sd_rel, 0.0015),
+                quick_available_mask=q_avail,
             )
         )
     return out
 
 
 def load_nasa_clean(data_dir: Path, min_len: int = 12) -> list[CausalCellTrajectoryV2]:
-    """Load clean 23 single-temperature NASA PCoE cells with EIS Re/Rct quick checks."""
+    """Load clean 23 single-temperature NASA PCoE cells with causal EIS freshness/age & availability mask."""
     df = pd.read_parquet(data_dir / "a2_nasa_cycles.parquet")
     out: list[CausalCellTrajectoryV2] = []
-    q_names = ("eis_re_ohm", "eis_rct_ohm", "eis_delta_re", "eis_delta_rct", "duration_s", "temp_max_c")
+    q_names = (
+        "eis_re_ohm",
+        "eis_rct_ohm",
+        "eis_delta_re",
+        "eis_delta_rct",
+        "eis_fresh_at_step",
+        "eis_age_cycles",
+        "eis_age_hours",
+        "duration_s",
+        "temp_max_c",
+    )
 
     for cid, g in df.groupby("physical_cell_id", sort=False):
         g = g.sort_values("t_step").reset_index(drop=True)
         if len(g) < min_len:
             continue
         q0 = float(g["q0_ah"].iloc[0])
-        d_ah = _safe_fill(g["delta_ah_est"].to_numpy(dtype=float), 0.0) / max(q0, 1e-6)
-        d_hr = _safe_fill(g["duration_s"].to_numpy(dtype=float), 1800.0) / 3600.0 + 1.0
+        d_ah = _causal_fill(g["delta_ah_est"].to_numpy(dtype=float), 0.0) / max(q0, 1e-6)
+        d_hr = _causal_fill(g["duration_s"].to_numpy(dtype=float), 1800.0) / 3600.0 + 1.0
         d_hr[0] = 0.0
-        t_c = _safe_fill(g["ambient_temp_c"].to_numpy(dtype=float), 24.0)
+        t_c = _causal_fill(g["ambient_temp_c"].to_numpy(dtype=float), 24.0)
         dod = np.ones(len(g), dtype=float)
         dod[0] = 0.0
+        fresh_arr = g["eis_fresh_at_step"].to_numpy(dtype=bool) if "eis_fresh_at_step" in g.columns else np.ones(len(g), dtype=bool)
+        age_cyc = np.where(g["eis_age_cycles"].to_numpy(dtype=float) >= 0, g["eis_age_cycles"].to_numpy(dtype=float), 50.0) if "eis_age_cycles" in g.columns else np.zeros(len(g))
+        age_hr = _causal_fill(g["eis_age_hours"].to_numpy(dtype=float), 48.0) if "eis_age_hours" in g.columns else np.zeros(len(g))
         qfeat = np.column_stack(
             [
-                _safe_fill(g["eis_re_ohm"].to_numpy(dtype=float), 0.05),
-                _safe_fill(g["eis_rct_ohm"].to_numpy(dtype=float), 0.08),
-                _safe_fill(g["eis_delta_re"].to_numpy(dtype=float), 0.0),
-                _safe_fill(g["eis_delta_rct"].to_numpy(dtype=float), 0.0),
-                _safe_fill(g["duration_s"].to_numpy(dtype=float), 2500.0),
-                _safe_fill(g["temp_max_c"].to_numpy(dtype=float), 30.0),
+                _causal_fill(g["eis_re_ohm"].to_numpy(dtype=float), 0.05),
+                _causal_fill(g["eis_rct_ohm"].to_numpy(dtype=float), 0.08),
+                _causal_fill(g["eis_delta_re"].to_numpy(dtype=float), 0.0),
+                _causal_fill(g["eis_delta_rct"].to_numpy(dtype=float), 0.0),
+                fresh_arr.astype(float),
+                age_cyc,
+                age_hr,
+                _causal_fill(g["duration_s"].to_numpy(dtype=float), 2500.0),
+                _causal_fill(g["temp_max_c"].to_numpy(dtype=float), 30.0),
             ]
         )
         out.append(
@@ -278,6 +308,7 @@ def load_nasa_clean(data_dir: Path, min_len: int = 12) -> list[CausalCellTraject
                 quick_feature_names=q_names,
                 has_quick_test=True,
                 rpt_repeat_sd_rel=0.005,
+                quick_available_mask=fresh_arr,
             )
         )
     return out
