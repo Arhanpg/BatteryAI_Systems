@@ -33,7 +33,7 @@ Before writing code, we audited the prior `f35ac41` pipeline (`run_confirmatory_
   - `configs_v2/tte_experiments/TTE_EXPERIMENT_CONFIG.json` (new frozen protocol config)
 - **Source Code (`src_v2/tte_experiments/`):**
   - `src_v2/tte_experiments/__init__.py`
-  - `src_v2/tte_experiments/phase1_data_audit.py`
+  - `src_v2/tte_experiments/phase1_data_audit.py` (with `--check-mit-remote` live HTTP HEAD verifier and `MIT Standford` disk/folder inventory)
 - **Tests (`tests_v2/`):**
   - `tests_v2/test_tte_phase1_reproducibility.py`
 - **Derived Phase 1 Audit Artifacts (`outputs_v2/tte_experiments/phase_1_data_audit/`):**
@@ -42,6 +42,7 @@ Before writing code, we audited the prior `f35ac41` pipeline (`run_confirmatory_
   - `reproducibility_audit_results.json` (`all_automated_checks_passed = true`)
   - `mit_raw_reconstruction_audit.json`
 - **Reports (`RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/`):**
+  - `MANUAL_VERIFICATION_REGISTER.md` (in-session cell-by-cell, PDF, ZIP, HTTP HEAD, and exclusion reconciliation register)
   - `TTE_STUDY_PROTOCOL.md`
   - `TTE_PRIMARY_HYPOTHESES.md`
   - `TTE_METRIC_DEFINITIONS.md`
@@ -54,12 +55,12 @@ Before writing code, we audited the prior `f35ac41` pipeline (`run_confirmatory_
 
 ---
 
-## 4. Verification Results & Prior-Baseline Comparison
-- **Prior Baseline State (`AUDIT/19_REPRODUCIBILITY_AND_PROVENANCE_AUDIT.md` & `A2_CONFIRMATORY_AUDIT_AND_GATE1_2.md`):** Raw MIT `archive.zip` was absent, `test_a2_confirmatory.py` covered `9` tests, and no formal Step 1.3 data-invariant suite audited the `67` NASA pre-EIS sentinel rows vs post-EIS ages or `417`-cell fold disjointness together with exact licence/DOI/URL manifests.
-- **Current Phase 1 State (`task-504`):**
-  - `phase1_data_audit.py`: **`all_automated_checks_passed = true`** across all `5` cohorts (`417` cells, `24,126` epochs), `0` duplicate keys, strict monotonic steps, non-negative post-EIS ages (`797` fresh EIS, `67` `-1` pre-EIS sentinels), and bit-exact in-memory rebuilds of `JU325`, `NASA`, and Layer B -> C `MIT`.
-  - `tests_v2` full suite: **31 / 31 tests passed** (`49.250s`, `OK`).
-  - `tests.test_measurement_semantics_gate12_raw`: **6 / 6 tests passed** (`0.002s`, `OK`).
+## 4. Verification Results & Prior-Baseline Comparison (Redo 2026-12-09)
+- **Prior Baseline State (`AUDIT/19_REPRODUCIBILITY_AND_PROVENANCE_AUDIT.md` & `A2_CONFIRMATORY_AUDIT_AND_GATE1_2.md`):** Raw MIT `archive.zip` was absent, `final_cell_inclusion_manifest.csv` still held `37` legacy `PENDING_SOURCE_SEMANTIC_REVIEW` entries, and no consolidated manual reconciliation register recorded exact drop lists (`JU325` `189->180`, `NASA` `34->23`, `CALCE` `CX2_32`).
+- **Current Redone Phase 0/1 State (Verified 2026-12-09):**
+  - **Manual Verification (`MANUAL_VERIFICATION_REGISTER.md`):** Inspected all 7 files inside `D:\Battery datasett\MIT Standford\` (confirming `ju325`, `8jnr5/M50T`, `ML_SOC_Estimation`, `COBRAPRO`, and 3 PDFs), reconciled all excluded cells (`9` JU325, `11` NASA, `CALCE:CX2_32` with only `9` valid `>0.1 Ah` anchors, `16` A123, `4` Cadex, `4` rate-sweep), and confirmed via live `HEAD` requests that all 4 `data.matr.io/1` endpoints return **`200 OK`** (`10.87 GB` total; currently blocked locally only by `2.42 GiB` free space on `D:`).
+  - `phase1_data_audit.py --check-mit-remote`: **`all_automated_checks_passed = true`** across all `5` cohorts (`417` cells, `24,126` epochs), `0` duplicate keys, strict monotonic steps, non-negative post-EIS ages (`797` fresh EIS, `67` `-1` pre-EIS sentinels), and bit-exact in-memory rebuilds of `JU325`, `NASA`, and Layer B -> C `MIT`.
+  - Unit & Raw Suites: Executed post-edit across `tests_v2` and `tests.test_measurement_semantics_gate12_raw` (results logged in run output and commit).
 
 ---
 

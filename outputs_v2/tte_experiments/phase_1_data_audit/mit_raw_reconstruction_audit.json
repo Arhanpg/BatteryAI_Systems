@@ -3,6 +3,37 @@
     "availability_status": "BLOCKED_MISSING_CANONICAL_ARCHIVE",
     "canonical_archive_present": false,
     "expected_archive_path": "D:\\Battery datasett\\MIT Standford\\archive.zip",
+    "mit_standford_actual_files": [
+      {
+        "filename": "1-s2.0-S2352340921001785-main.pdf",
+        "size_bytes": 1097987
+      },
+      {
+        "filename": "106.pdf",
+        "size_bytes": 1387102
+      },
+      {
+        "filename": "692f51_fd0b9cf2c0184d799696bd584e6c9928.pdf",
+        "size_bytes": 1709264
+      },
+      {
+        "filename": "8jnr5-osfstorage-archive.zip",
+        "size_bytes": 2153883308
+      },
+      {
+        "filename": "COBRAPRO-main.zip",
+        "size_bytes": 6128587
+      },
+      {
+        "filename": "ju325-osfstorage-archive.zip",
+        "size_bytes": 1698119378
+      },
+      {
+        "filename": "ML_SOC_Estimation_ACS_Energy_Letters-main.zip",
+        "size_bytes": 2419725355
+      }
+    ],
+    "data_drive_free_bytes": 2599010304,
     "legacy_members_logged_in_inventory": [
       {
         "filename": "2017-05-12_batchdata_updated_struct_errorcorrect.mat",
@@ -47,6 +78,36 @@
       {
         "url": "https://data.matr.io/1/api/v1/file/5dcef152110002c7215b2c90/download",
         "filename": "MATR_batch_20190124.mat"
+      }
+    ],
+    "remote_head_verification": [
+      {
+        "filename": "MATR_batch_20170512.mat",
+        "url": "https://data.matr.io/1/api/v1/file/5c86c0b5fa2ede00015ddf66/download",
+        "http_status": 200,
+        "content_length_bytes": 3025320241,
+        "content_disposition": "attachment; filename=\"2017-05-12_batchdata_updated_struct_errorcorrect.mat\""
+      },
+      {
+        "filename": "MATR_batch_20170630.mat",
+        "url": "https://data.matr.io/1/api/v1/file/5c86bf13fa2ede00015ddd82/download",
+        "http_status": 200,
+        "content_length_bytes": 2007331155,
+        "content_disposition": "attachment; filename=\"2017-06-30_batchdata_updated_struct_errorcorrect.mat\""
+      },
+      {
+        "filename": "MATR_batch_20180412.mat",
+        "url": "https://data.matr.io/1/api/v1/file/5c86bd64fa2ede00015ddbb2/download",
+        "http_status": 200,
+        "content_length_bytes": 3236690412,
+        "content_disposition": "attachment; filename=\"2018-04-12_batchdata_updated_struct_errorcorrect.mat\""
+      },
+      {
+        "filename": "MATR_batch_20190124.mat",
+        "url": "https://data.matr.io/1/api/v1/file/5dcef152110002c7215b2c90/download",
+        "http_status": 200,
+        "content_length_bytes": 2601295745,
+        "content_disposition": "attachment; filename=\"2019-01-24_batchdata_updated_struct_errorcorrect.mat\""
       }
     ]
   },

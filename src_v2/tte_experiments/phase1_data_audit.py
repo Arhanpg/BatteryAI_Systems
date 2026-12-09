@@ -7,7 +7,9 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import shutil
 from typing import Any
+import urllib.request
 import zipfile
 
 import h5py
@@ -110,12 +112,21 @@ def audit_mit_three_layers(project_root: Path, data_root: Path) -> dict[str, Any
     layer_c_exact_match = bool(regen_df.equals(a2_mit_disk))
 
     probe_path = data_root / "EV_BATTERY_PIPELINE_OUTPUT_REBUILT" / "20260909_181738" / "mit_probe_index.json"
+    mit_dir = data_root / "MIT Standford"
+    mit_dir_files = (
+        [{"filename": p.name, "size_bytes": int(p.stat().st_size)} for p in sorted(mit_dir.iterdir()) if p.is_file()]
+        if mit_dir.exists()
+        else []
+    )
+    disk_free_bytes = int(shutil.disk_usage(data_root).free) if data_root.exists() else 0
 
     return {
         "layer_a_raw_archive": {
             "availability_status": mit_avail.status,
             "canonical_archive_present": mit_avail.canonical_archive_present,
             "expected_archive_path": str(data_root / "MIT Standford" / "archive.zip"),
+            "mit_standford_actual_files": mit_dir_files,
+            "data_drive_free_bytes": disk_free_bytes,
             "legacy_members_logged_in_inventory": [
                 {"filename": fn, "uncompressed_bytes": sz} for fn, sz in MIT_LEGACY_ARCHIVE_MEMBERS
             ],
@@ -448,7 +459,29 @@ def download_mit_from_matr(target_dir: Path, dry_run: bool = True) -> list[dict[
     return results
 
 
-def run_phase1_audit(project_root: Path, data_root: Path) -> dict[str, Any]:
+def check_mit_remote_endpoints() -> list[dict[str, Any]]:
+    """Run lightweight HTTP HEAD checks on the 4 official data.matr.io/1 Severson CC BY 4.0 files."""
+    out: list[dict[str, Any]] = []
+    for url, fname in MIT_MATR_OFFICIAL_FILES:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "BatteryAI-Systems-Phase1-Verifier/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                clen = resp.headers.get("Content-Length")
+                out.append(
+                    {
+                        "filename": fname,
+                        "url": url,
+                        "http_status": int(resp.status),
+                        "content_length_bytes": int(clen) if clen is not None else None,
+                        "content_disposition": resp.headers.get("Content-Disposition"),
+                    }
+                )
+        except Exception as exc:
+            out.append({"filename": fname, "url": url, "http_status": None, "error": f"{type(exc).__name__}: {exc}"})
+    return out
+
+
+def run_phase1_audit(project_root: Path, data_root: Path, check_mit_remote: bool = False) -> dict[str, Any]:
     out_dir = project_root / "outputs_v2" / "tte_experiments" / "phase_1_data_audit"
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -456,6 +489,8 @@ def run_phase1_audit(project_root: Path, data_root: Path) -> dict[str, Any]:
     sha_df.to_csv(out_dir / "sha256_manifest.csv", index=False)
 
     mit_audit = audit_mit_three_layers(project_root, data_root)
+    if check_mit_remote:
+        mit_audit["layer_a_raw_archive"]["remote_head_verification"] = check_mit_remote_endpoints()
     (out_dir / "mit_raw_reconstruction_audit.json").write_text(json.dumps(mit_audit, indent=2) + "\n", encoding="utf-8")
 
     repro = run_reproducibility_checks(project_root, data_root)
@@ -479,12 +514,13 @@ def main() -> None:
     p.add_argument("--project-root", type=Path, default=Path(__file__).resolve().parents[2])
     p.add_argument("--data-root", type=Path, default=Path(r"D:\Battery datasett"))
     p.add_argument("--download-mit-raw", action="store_true", help="Actually download the 4 MIT MATR .mat files to --data-root/MIT Standford")
+    p.add_argument("--check-mit-remote", action="store_true", help="Run HTTP HEAD verification against official data.matr.io/1 endpoints")
     args = p.parse_args()
 
     if args.download_mit_raw:
         dl = download_mit_from_matr(args.data_root / "MIT Standford", dry_run=False)
         print(json.dumps(dl, indent=2))
-    res = run_phase1_audit(args.project_root.resolve(), args.data_root.resolve())
+    res = run_phase1_audit(args.project_root.resolve(), args.data_root.resolve(), check_mit_remote=args.check_mit_remote)
     print(json.dumps(res, indent=2))
 
 
