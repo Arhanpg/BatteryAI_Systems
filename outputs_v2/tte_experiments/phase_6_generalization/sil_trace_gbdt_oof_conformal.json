@@ -1,0 +1,22 @@
+{
+  "benchmark_classification": "Software-in-the-Loop (SIL) streaming controller timing & packet validation (NO physical 48-72V hardware bench attached).",
+  "hardware_readiness_blocker": "No physical 48-72V E2W battery pack, BMS hardware CAN bus, or cycler bench is attached in this repository; Gate E provides verified streaming SIL latency & safety interlock telemetry only.",
+  "estimator": "gbdt_oof_conformal",
+  "uses_all_packet_fields": true,
+  "uses_future_traj_proxy": false,
+  "n_packets_timed": 961,
+  "n_missing_ir_packets": 307,
+  "mean_latency_ms": 6.634809885528416,
+  "p95_latency_ms": 7.86320000042906,
+  "p99_latency_ms": 8.467439999003544,
+  "max_latency_ms": 16.348900000593858,
+  "passes_5ms_budget": false,
+  "safety_interlock_verified": true,
+  "action_counts": {
+    "defer": 960,
+    "quick_test": 0,
+    "res_check": 0,
+    "full_rpt": 0,
+    "safety_quarantine": 1
+  }
+}
