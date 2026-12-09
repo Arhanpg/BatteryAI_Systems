@@ -1,0 +1,454 @@
+{
+  "protocol_id": "TTE_OFFLINE_STRENGTHENING_V1_2026_12_08",
+  "config_sha256": "0aae56585c7cb06b2cfeb31839663819c3dcdaeabcbefa00268f3bdd9f5e7e79",
+  "generated_utc": "2026-12-09T12:18:57Z",
+  "n_tracked_files": 89,
+  "total_tracked_bytes": 21064711,
+  "files": [
+    {
+      "path": "configs_v2/tte_experiments/TTE_EXPERIMENT_CONFIG.json",
+      "bytes": 4227,
+      "sha256": "0aae56585c7cb06b2cfeb31839663819c3dcdaeabcbefa00268f3bdd9f5e7e79"
+    },
+    {
+      "path": "src_v2/scheduling_v2/__init__.py",
+      "bytes": 143,
+      "sha256": "f4acaa074801f7d9bdf166d04649f44cd126c35fe5eb4111f2e114340ec02fb8"
+    },
+    {
+      "path": "src_v2/scheduling_v2/estimators_v2.py",
+      "bytes": 56227,
+      "sha256": "5167774b3cb562d38ddc86eb93b419f020bd9b54a53753fb46012412d4c090d0"
+    },
+    {
+      "path": "src_v2/scheduling_v2/ju325_corrective_and_gate_d.py",
+      "bytes": 25030,
+      "sha256": "b4ad70b5330aec00929366247051e1a0abc11d73727856b2f2ee441573b6584b"
+    },
+    {
+      "path": "src_v2/scheduling_v2/manifest_and_data.py",
+      "bytes": 23528,
+      "sha256": "4637aff8c28dc42a8daed04d7e9e936b8af98746659508e1ef14f2dfe9d41d35"
+    },
+    {
+      "path": "src_v2/scheduling_v2/measurement_validation.py",
+      "bytes": 13509,
+      "sha256": "e3d5d42ee07ff26faff73daa67e91d0a95fe0cd1d844454d12c85ec93f10cded"
+    },
+    {
+      "path": "src_v2/scheduling_v2/risk_constrained_scheduler.py",
+      "bytes": 25534,
+      "sha256": "bc1eb174c799de459d85acc489ab88fee57136c21f32aaf1bae1466b94d144a7"
+    },
+    {
+      "path": "src_v2/scheduling_v2/run_confirmatory_all.py",
+      "bytes": 27906,
+      "sha256": "e46130ccd44c1eb1361a223470f02afce2357525d3a89a31a57dd2083d4a1174"
+    },
+    {
+      "path": "src_v2/scheduling_v2/sil_controller_v2.py",
+      "bytes": 13682,
+      "sha256": "b77ac3addde17fdbabee021b9f0682d9a2c3472e7dbc39bf3884938338371997"
+    },
+    {
+      "path": "src_v2/tte_experiments/__init__.py",
+      "bytes": 56,
+      "sha256": "26e0e3c87d820fe8621cb17275fadba8d9689a339cfa0fb0782bc3e1e5cd0870"
+    },
+    {
+      "path": "src_v2/tte_experiments/common_eval.py",
+      "bytes": 28195,
+      "sha256": "f4e52245cb3f3855f414328b971afb3a93b4b8c8a1b236a08533c2efd7d247a1"
+    },
+    {
+      "path": "src_v2/tte_experiments/phase1_data_audit.py",
+      "bytes": 29441,
+      "sha256": "eea8abcc537c3bd78473d136a8a2ecccbb318c250a9d5009061500b76afd746e"
+    },
+    {
+      "path": "src_v2/tte_experiments/phase2_estimator_policy.py",
+      "bytes": 22198,
+      "sha256": "1f45a33dcdb8df458b762ffccbd525cd8e7d3d4cd727ee56e757dd80c8222634"
+    },
+    {
+      "path": "src_v2/tte_experiments/phase3_cost_pareto.py",
+      "bytes": 24677,
+      "sha256": "822a29bac3f8654efead5a0c06a79636e0f18a9c8de53329a345ea068d69ae74"
+    },
+    {
+      "path": "src_v2/tte_experiments/phase4_calibration_ablations.py",
+      "bytes": 33301,
+      "sha256": "c2e751c40633cb06ec99c1cba80bc9ffe36a0c0ea7f7af80b0f0206a94bcbf86"
+    },
+    {
+      "path": "src_v2/tte_experiments/phase6_generalization.py",
+      "bytes": 16684,
+      "sha256": "33c8318db34b15c900ace9aee14ef71810c7d37d0ab7e9e2bf5ab981f23c264e"
+    },
+    {
+      "path": "src_v2/tte_experiments/run_all_tte_phases.py",
+      "bytes": 6129,
+      "sha256": "06809ed851ccdab9e6cad0deb94b83c69ca12c305b559da7aa32c805aedcee39"
+    },
+    {
+      "path": "src_v2/pack_validation/__init__.py",
+      "bytes": 80,
+      "sha256": "8362137dd356fc75430cc11ffba1c73fcb1c5cf3d394af4bb9930a7341f2df57"
+    },
+    {
+      "path": "src_v2/pack_validation/capacity_check_analysis.py",
+      "bytes": 9057,
+      "sha256": "cf7a6663eab26d515f4e62a79a7a74f9da443f783f41549aea59179708689053"
+    },
+    {
+      "path": "src_v2/pack_validation/pack_features.py",
+      "bytes": 6754,
+      "sha256": "3f1ebad05c6b12db5f9cfccdffea6d37318a3560f5418c7c9fe26af621ab4892"
+    },
+    {
+      "path": "src_v2/pack_validation/pack_replay.py",
+      "bytes": 6131,
+      "sha256": "d67eca193d448175611a720cd962ccbb0f2bab827c6e0a10958daab91c7bcab7"
+    },
+    {
+      "path": "src_v2/pack_validation/wltp_pack_loader.py",
+      "bytes": 10888,
+      "sha256": "0c8904c4d780d8e4845dd8325092d4acabfe8f428249d6bf153bdf2f8edc1388"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_1_data_audit/data_manifest.json",
+      "bytes": 110497,
+      "sha256": "78eb4d6d34c41601248b42a987f07ff3db5dc518658a452bb089097682f16ade"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_1_data_audit/mit_raw_reconstruction_audit.json",
+      "bytes": 5924,
+      "sha256": "52b156e18915398873ccbc64a66c0a4347f81ab2076e515d225ff71b72eb5111"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_1_data_audit/reproducibility_audit_results.json",
+      "bytes": 2590,
+      "sha256": "c0ecc5675b2b6ce7f3357c65f07686055aecafb08594ae75e1d2300ee2d0a5f7"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_1_data_audit/sha256_manifest.csv",
+      "bytes": 5255,
+      "sha256": "b9d5a9d13c8718bf2769de7b33442e0234962f3a644f3f17d47c822370759cad"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/ESTIMATOR_POLICY_COMPARISON_SUMMARY.csv",
+      "bytes": 33637,
+      "sha256": "47e06dc4895d11878a0fabc5eb4f5a82e9fa5d542dc0dea63c2b85d20d8566c9"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/ESTIMATOR_PREDICTION_METRICS.csv",
+      "bytes": 535563,
+      "sha256": "ca71bf99ec44abe14eb674bc6d917164432b6f03a4a3c07c44227980b4b788ab"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/ESTIMATOR_PREDICTION_SUMMARY.csv",
+      "bytes": 5880,
+      "sha256": "72ddc9d9835c1e6fb8679fff9d73058018c72c95c6798f6bff424c91c43a64cf"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/FULL_4_ESTIMATOR_5_POLICY_RESULTS.csv",
+      "bytes": 3640169,
+      "sha256": "50f8f25daf1660fb3a377c777e83d1e39d6875e0cd5c351a96792bd73a3f2c02"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/NESTED_SELECTION_SUMMARY.csv",
+      "bytes": 6971,
+      "sha256": "88dad912f6a7876046e9d7e3fdd81be26363c12d2fc4b60632fda6189c3c2782"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/PAIRED_STATISTICAL_TESTS.csv",
+      "bytes": 22342,
+      "sha256": "cea872d1b2567f17b6d29329ab5aebbc1dd7e50a1cbdc108eea52b28237b06f8"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/PHASE_2_ESTIMATOR_AND_POLICY_MATRIX.png",
+      "bytes": 616047,
+      "sha256": "c0fd77f4056d6ca0415f617221f40451c57ba55c1fce36cd20f9acc57d3835b5"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/RANDOM_BASELINE_COMPARISON_VS_PRIOR_LEAKY.csv",
+      "bytes": 4591,
+      "sha256": "59bfaafead3f5d1558890a8e095673ccea5ab63bb98aee2e7a5a5edd5160ed51"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/RANDOM_TRAIN_CALIBRATED_PER_SEED.csv",
+      "bytes": 7320871,
+      "sha256": "95ae30d496a344db3e985277461c40c9b1518633bdce0d64c9dab747884cb1b0"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/RANDOM_TRAIN_CALIBRATED_PROBS.json",
+      "bytes": 68289,
+      "sha256": "c9ca40c8f7f210c97b7c74e8d61df028ba88766dac0e85ed27be6785d848d3f0"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_3_pareto_cost/COST_SENSITIVITY_HEATMAPS.png",
+      "bytes": 461702,
+      "sha256": "7af2fc492310325a7759bdf554c557c0b12ec6f515d3124c2c4f6971db19344d"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_3_pareto_cost/COST_SENSITIVITY_RESULTS.csv",
+      "bytes": 372061,
+      "sha256": "c61766eeb6540d97cd0a79d598c7f370917dca944274bc512aee1f1029a42c20"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_3_pareto_cost/DIAGNOSTIC_COST_SWEEP.csv",
+      "bytes": 136447,
+      "sha256": "c72135b3d80f4aca5886fd150e365ec32116a1777c0d306e335d4fcf243ae37f"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_3_pareto_cost/FALSE_SAFE_PENALTY_SWEEP.csv",
+      "bytes": 152155,
+      "sha256": "782b002ffd0eaf2c09e85b59ec2bb842b54347ea07f49105678bb82572c32e74"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_3_pareto_cost/PARETO_FRONTIER_RESULTS.csv",
+      "bytes": 117575,
+      "sha256": "3121eb1088dc2cb82f32d9f5fbb10073bf098a113c3bcc3d65eb337e7e79e8ec"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_3_pareto_cost/PARETO_FRONTIERS_BY_COHORT.png",
+      "bytes": 404379,
+      "sha256": "9e0d20b272ca4dd859f3b9fddfb2b2b3210860c986f1dede5d85a93580fca03f"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/ABLATION_CONFIDENCE_INTERVALS.csv",
+      "bytes": 7397,
+      "sha256": "9a4e18082d4a0017ebe45d772794e5c6e688096301ed5525fce866d40c10ddd8"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/ALGORITHM_ABLATION_CELL_LEVEL.csv",
+      "bytes": 1561854,
+      "sha256": "c93856fbf64f272bc1de8c443fe7b29c47a0469707122cb2b11a669e3b5af902"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/ALGORITHM_ABLATION_RESULTS.csv",
+      "bytes": 9879,
+      "sha256": "c6c511b0e92f36ff2b493202c6dc9fd65de3e65b3ab094d4369a6ebffb337a21"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/CALIBRATION_DIAGNOSTIC_PLOTS.png",
+      "bytes": 1268201,
+      "sha256": "fe35056d04a55b7ec5a20db1b1a64b1e094301378dd6d00d1c387f6b10f203f7"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/CALIBRATION_SCHEDULING_IMPACT.csv",
+      "bytes": 7569,
+      "sha256": "19c1f08fe0367861120fbd57a9f1e97e656ece79078221acdbe73dde72b2ca70"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/CELL_TRAJECTORY_CASE_STUDIES.png",
+      "bytes": 626704,
+      "sha256": "9dd5cf143ddb1d3e06333b3c51c5cff2cda9628862dfe2e950b3739b590c82e7"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/MIT_DISSECTION_RESULTS.csv",
+      "bytes": 13681,
+      "sha256": "5e0f6a4b792868aafeebb326fabf80f85fe095fb358ca202a055c78b7f32543a"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/PHASE_4_ABLATIONS.png",
+      "bytes": 308508,
+      "sha256": "3fdd2c44b4d9ee30e208b4cac1047cdd4587dd74a6c5625509390f39eb7b4557"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/RISK_CALIBRATION_RESULTS.csv",
+      "bytes": 3515,
+      "sha256": "f3df095fc117788c448d138961b454c71f3bc27d3af230ff772be77a2f6977bf"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/UNCERTAINTY_CALIBRATION_RESULTS.csv",
+      "bytes": 3672,
+      "sha256": "91c09454f0926aabcdcbd8664350808afb4a28739fdc723b64f4fb763db6d691"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/XJTU_DISSECTION_RESULTS.csv",
+      "bytes": 2528,
+      "sha256": "853e673ae91516701e171c9bbcc48d4c8f40a6b338f2bd72bed0029524a25f1a"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_5_wltp_pack/WLTP_PACK_CAPACITY_AUDIT_TABLE.csv",
+      "bytes": 104037,
+      "sha256": "ae3de11b87033f91ed4201cde6cb98f8ef7c9fd0016f61da9989b54bbe71159c"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_5_wltp_pack/WLTP_PACK_CASE_STUDY_FIGURES/PHASE_5_WLTP_PACK_CASE_STUDY.png",
+      "bytes": 999158,
+      "sha256": "cb0f28fd75c8a7391e09df92fb3c321396300e583b421b31d28ecc8577bcc0e4"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_5_wltp_pack/WLTP_PACK_FEATURES.csv",
+      "bytes": 94724,
+      "sha256": "95325a2e7e49096f25dcb13cd5037fb748661c7f95799ce397463b96ec1e06e8"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_5_wltp_pack/WLTP_PACK_PROCESSED_SUMMARY.csv",
+      "bytes": 221295,
+      "sha256": "feb7061f37a1db7296bddad50f4bf8a21feb0e8b522ec8547dd6089565d93392"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_5_wltp_pack/WLTP_PACK_REPLAY_RESULTS.csv",
+      "bytes": 797,
+      "sha256": "963a92e874a3505a1f0ad097ddd45696ea704e05d0717f28fa0da30a23bf4b1a"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_5_wltp_pack/WLTP_PACK_REPLAY_TRACE.csv",
+      "bytes": 34899,
+      "sha256": "b3e44ffae166550970e1d76e85ffe744751c334fb2cf50a279a1e76bc7ebea4e"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_5_wltp_pack/WLTP_PACK_SCHEMA.csv",
+      "bytes": 5077,
+      "sha256": "60b5e2ac5bce625682826c050f1c20fcdee60ff1414346144d4745f86a3aeb7a"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_5_wltp_pack/WLTP_PACK_SEMICYCLE_EVENTS.csv",
+      "bytes": 994880,
+      "sha256": "47bc7e84bb17a67014f08ddee70f183b61b351f98e0bd9ad018fa6f15aba744c"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_6_generalization/COMPUTATIONAL_BENCHMARK_RESULTS.csv",
+      "bytes": 917,
+      "sha256": "31164b1f48e8a7a9ed91d2b3f16fbaeba7144a469682cff7415fd53586e94877"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_6_generalization/CROSS_COHORT_TRANSFER_RESULTS.csv",
+      "bytes": 11678,
+      "sha256": "985d84fc796b141a938f411178d0e0765db1b624f58d3da80d5047a578e205b1"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_6_generalization/GENERALIZATION_RESULTS.csv",
+      "bytes": 50492,
+      "sha256": "829069974b567a5bce736e1001e361d56f711e1ac5d5650d1a1fddb2a4ccd611"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_6_generalization/PHASE_6_GENERALIZATION_AND_SIL.png",
+      "bytes": 182332,
+      "sha256": "982ecbf794b2631a3d5460afeac4c2230ad4a80324bd90fab4acb737d73fb650"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_6_generalization/sil_trace_ec_ssm.json",
+      "bytes": 908,
+      "sha256": "ae7afa8b579fbc7c538a6015a688ea2bdde5906bb8baac2a0e584becb89b8084"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_6_generalization/sil_trace_gbdt_oof_conformal.json",
+      "bytes": 919,
+      "sha256": "b9f1a4a7f71554b3ff41c73cdf8a1436537ecdbc8ec2f0fd8a824abadc749353"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_6_generalization/sil_trace_kalman_drift.json",
+      "bytes": 915,
+      "sha256": "05d3d89f9e7baf8161b4a1c59d62b5c4eddcbe4b34c0b279758c49fdcab211b5"
+    },
+    {
+      "path": "outputs_v2/tte_experiments/phase_6_generalization/sil_trace_matern_gpr.json",
+      "bytes": 912,
+      "sha256": "60da4d539c43adcbb98c0fc0ae03ad923a210ad647959c063bb1e5f2c7abff1a"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/DATA_PIPELINE_REPRODUCIBILITY_REPORT.md",
+      "bytes": 3455,
+      "sha256": "c1b672380384432ebe32c6d371224f13842d06d858d2b2909fb5f152b5d26187"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/DATA_PROVENANCE_AND_LICENCES.md",
+      "bytes": 4606,
+      "sha256": "ee7777c1bbbc731886fae2c1d1731505de5051e44a882c3172d23a705013315f"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/FINAL_STATISTICAL_AUDIT.md",
+      "bytes": 7552,
+      "sha256": "6b99278c2503891f4904090ba3e6c8527db328f96b83c2b5270ffc6f5e4e6f21"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/MANUAL_VERIFICATION_REGISTER.md",
+      "bytes": 11215,
+      "sha256": "9924990d5ea9c47d5b3a782eebcb88ff69b0679efce1139959ea3d46b831c4ac"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/MIT_FAILURE_ANALYSIS.md",
+      "bytes": 4041,
+      "sha256": "9d098eb4db88830fa94a53ef90fc4443a43bddea9e441d79657130cf30ce2181"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/MIT_RAW_RECONSTRUCTION_REPORT.md",
+      "bytes": 4664,
+      "sha256": "0c802d659db14f349d0a2c8e3e32aeaee2d4a239d2b43243d068b45b385b8901"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/PHASE_0_AND_PHASE_1_REPORT.md",
+      "bytes": 7142,
+      "sha256": "ebcbe0a3e30261248d67e0f85751691501e17593d7af9dd8449d267bb9621061"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/PHASE_2_EXPERIMENT_REPORT.md",
+      "bytes": 9217,
+      "sha256": "2ae473c2eff746a97af243967d50793d67e75e0681f0263351f51de1121c7295"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/PHASE_3_EXPERIMENT_REPORT.md",
+      "bytes": 8239,
+      "sha256": "66c398c82a21b03a0145327050743b5417bacaa69b09ef6c33119bc757918a7e"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/PHASE_4_EXPERIMENT_REPORT.md",
+      "bytes": 6686,
+      "sha256": "4d79ec9f7f0484755366e699a744366a08a6cc0ba83790b2141685016517d09e"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/PHASE_5_PACK_VALIDATION_REPORT.md",
+      "bytes": 4947,
+      "sha256": "31d9d79daca32b22f95b190a1bb80d254cbb1a86ebe4d41ab2181cbdc215ebb5"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/PHASE_6_GENERALIZATION_REPORT.md",
+      "bytes": 15129,
+      "sha256": "90c1e47b91656ff81ea9477ad33a52d9dfbfd5902832abd97d1510cd99fb7a11"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/RANDOM_BASELINE_TRAIN_ONLY_AUDIT.md",
+      "bytes": 3869,
+      "sha256": "1b4a0a90a17fff8bd464b9aba6de88a2681ce9b32e699b69b3a129c36ef212b0"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/TTE_MANUSCRIPT_READINESS.md",
+      "bytes": 24019,
+      "sha256": "7936362a893d122323b201760b7f2ba8abc5cadf897187bbdae270caa8c55edd"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/TTE_METRIC_DEFINITIONS.md",
+      "bytes": 4695,
+      "sha256": "a1ec6478008a2b18ba5a2aab3452fca8c8dbfb5cb0d3de98dc85a0abf154092a"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/TTE_PRIMARY_HYPOTHESES.md",
+      "bytes": 5374,
+      "sha256": "bfc8ed2d1941755a060f2630e8315f9efe7d863baf9842e6e62021ca77fa6dce"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/TTE_STUDY_PROTOCOL.md",
+      "bytes": 6425,
+      "sha256": "454978020fa5a293673002a3e29e3d1f49c229e6d56047aee9b2d518e2269f3f"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/WLTP_PACK_CAPACITY_CHECK_AUDIT.md",
+      "bytes": 2944,
+      "sha256": "3b7df01b977f31f0053ee32b812b8b14d1f06907be411f604e59bebe2d0e321c"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/WLTP_PACK_DATA_AUDIT.md",
+      "bytes": 3167,
+      "sha256": "a2c2e9bf9c9d07c61556b3cd4c1d0a10f2e5b53604bab636d5e66de6071720ba"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/XJTU_POLICY_ANALYSIS.md",
+      "bytes": 3555,
+      "sha256": "ce03f0872a299423059777c06f236a1297703095c31514894513bd1c405bbee7"
+    }
+  ]
+}
