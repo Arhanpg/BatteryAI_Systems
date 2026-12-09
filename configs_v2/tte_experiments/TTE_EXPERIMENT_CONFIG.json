@@ -1,0 +1,117 @@
+{
+  "protocol_id": "TTE_OFFLINE_STRENGTHENING_V1_2026_12_08",
+  "target_journal": "IEEE Transactions on Transportation Electrification (Regular Paper, 8-page limit, subscription model)",
+  "seed_base": 42,
+  "seed_derivation": "sha256",
+  "n_outer_folds": 5,
+  "n_inner_cv_train_frac": 0.72,
+  "n_random_seeds_phase2": 30,
+  "n_bootstrap_resamples": 3000,
+  "multiple_comparison_correction": "holm_bonferroni_per_cohort",
+  "primary_sampling_unit": "physical_cell_id",
+  "predeclared_false_safe_targets": {
+    "primary_stringent": 0.01,
+    "secondary_reference": 0.02
+  },
+  "estimators": [
+    "ec_ssm",
+    "kalman_drift",
+    "gbdt_oof_conformal",
+    "matern_gpr"
+  ],
+  "primary_policies": [
+    "fixed_time",
+    "uncertainty_threshold",
+    "myopic_1step_voi",
+    "random_train_calibrated",
+    "mkr_rcs"
+  ],
+  "secondary_policies": [
+    "fixed_ah_throughput",
+    "capacity_change_trigger",
+    "optimised_maintenance",
+    "mkr_rcs_queue"
+  ],
+  "cohorts_unpooled": {
+    "JU325_JOULE_RPT": {
+      "h_crit": 0.80,
+      "n_cells": 180,
+      "n_decision_epochs": 9306,
+      "actions_permitted": ["defer", "res_check", "quick_test", "full_rpt"],
+      "quick_diagnostic": "Res_SS (0.03, 0.05h) + RPT_HighC (0.08, 0.35h)"
+    },
+    "MIT_CHARGE_QUICK": {
+      "h_crit": 0.80,
+      "n_cells": 141,
+      "n_decision_epochs": 8052,
+      "actions_permitted": ["defer", "quick_test", "full_rpt"],
+      "quick_diagnostic": "Charge-phase + DCIR proxy (0.08, 0.25h; gated by ir_available)"
+    },
+    "NASA_PCOE": {
+      "h_crit": 0.80,
+      "n_cells": 23,
+      "n_decision_epochs": 1965,
+      "actions_permitted": ["defer", "quick_test", "full_rpt"],
+      "quick_diagnostic": "Fresh EIS Re/Rct ONLY when eis_fresh_at_step=True (797/1965 steps)"
+    },
+    "XJTU_NCM": {
+      "h_crit": 0.85,
+      "h_crit_note": "Separate 0.85 application-margin cohort (only 1/55 cells reaches <= 0.80); NEVER pool with 0.80 cohorts",
+      "n_cells": 55,
+      "n_decision_epochs": 3618,
+      "actions_permitted": ["defer", "full_rpt"],
+      "quick_diagnostic": "None (passive telemetry free)"
+    },
+    "CALCE_LCO": {
+      "h_crit": 0.80,
+      "n_cells": 18,
+      "n_decision_epochs": 1185,
+      "actions_permitted": ["defer", "full_rpt"],
+      "quick_diagnostic": "None (passive telemetry free); small-cohort N=18 caveat"
+    }
+  },
+  "external_pack_dataset_phase5": {
+    "name": "Lithium-Ion Battery Pack Cycling Dataset with CC-CV Charging and WLTP/Constant Discharge Profiles",
+    "doi": "10.34810/DATA2395",
+    "source": "CORA Research Data Repository (https://dataverse.csuc.cat/dataset.xhtml?persistentId=doi:10.34810%2Fdata2395)",
+    "topology": "1 physical pack, 3 parallel branches x 12 series Panasonic NCR18650B cells (36 cells total)",
+    "feasibility_gate": "Keep strictly unpooled from cell cohorts; report as external 1-pack case study unless branch capacity checks pass audit"
+  },
+  "configured_cost_assumptions_normalized": {
+    "disclaimer": "Relative dimensionless scenario units ONLY; not measured service tariffs or market currency",
+    "c_fs_reference": 12.0,
+    "c_fs_sweep": [4.0, 8.0, 12.0, 20.0, 30.0],
+    "c_fa": 2.0,
+    "c_full_rpt": 0.35,
+    "c_quick_test": 0.08,
+    "c_res_check": 0.03,
+    "test_cost_multiplier_sweep": [0.5, 1.0, 2.0],
+    "dur_full_hr": 3.5,
+    "dur_quick_hr": 0.25,
+    "dur_res_hr": 0.05
+  },
+  "scheduler_nested_candidates": {
+    "horizon_H": [2, 3, 6],
+    "risk_epsilon": [0.01, 0.02, 0.04],
+    "knee_model": "bayesian_changepoint",
+    "use_physical_blind_guard": true,
+    "blind_margin_frac": 0.45,
+    "max_blind_days": 365.0,
+    "max_blind_exposure": 0.08,
+    "use_cvar_penalty": true,
+    "cvar_weight": 4.0,
+    "lambda_risk_init": 12.0,
+    "lambda_lr": 30.0,
+    "lambda_max": 48.0,
+    "p_audit_quota": 0.05
+  },
+  "anti_leakage_rules": {
+    "forbid_outer_test_for_model_selection": true,
+    "forbid_outer_test_for_baseline_calibration": true,
+    "forbid_outer_test_for_random_action_probs": true,
+    "require_training_only_conformal_calibration": true,
+    "require_strictly_causal_prefix_features": true,
+    "require_sha256_seeds": true
+  },
+  "prior_confirmed_results_preserved_dir": "outputs_v2/a2_confirmatory_metrics"
+}

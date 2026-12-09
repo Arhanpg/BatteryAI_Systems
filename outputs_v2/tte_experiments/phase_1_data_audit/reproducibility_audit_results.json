@@ -1,0 +1,85 @@
+{
+  "deterministic_rebuild": {
+    "ju325_exact_equal": true,
+    "nasa_exact_equal": true,
+    "mit_from_layer_b_exact_equal": true,
+    "calce_xjtu_raw_manifest_present": true
+  },
+  "cohort_invariants": {
+    "JU325_JOULE_RPT": {
+      "n_cells": 180,
+      "total_epochs": 9306,
+      "duplicate_cell_ids": 0,
+      "cells_with_duplicate_steps": 0,
+      "strict_monotonic_steps": true,
+      "monotonic_elapsed_days": true,
+      "all_h_true_finite": true,
+      "nonnegative_delta_ah": true,
+      "median_initial_soh": 1.0,
+      "max_train_test_fold_overlap": 0
+    },
+    "MIT_CHARGE_QUICK": {
+      "n_cells": 141,
+      "total_epochs": 8052,
+      "duplicate_cell_ids": 0,
+      "cells_with_duplicate_steps": 0,
+      "strict_monotonic_steps": true,
+      "monotonic_elapsed_days": true,
+      "all_h_true_finite": true,
+      "nonnegative_delta_ah": true,
+      "median_initial_soh": 0.9990158362835743,
+      "max_train_test_fold_overlap": 0
+    },
+    "NASA_PCOE": {
+      "n_cells": 23,
+      "total_epochs": 1965,
+      "duplicate_cell_ids": 0,
+      "cells_with_duplicate_steps": 0,
+      "strict_monotonic_steps": true,
+      "monotonic_elapsed_days": true,
+      "all_h_true_finite": true,
+      "nonnegative_delta_ah": true,
+      "median_initial_soh": 1.0,
+      "max_train_test_fold_overlap": 0
+    },
+    "XJTU_NCM": {
+      "n_cells": 55,
+      "total_epochs": 3618,
+      "duplicate_cell_ids": 0,
+      "cells_with_duplicate_steps": 0,
+      "strict_monotonic_steps": true,
+      "monotonic_elapsed_days": true,
+      "all_h_true_finite": true,
+      "nonnegative_delta_ah": true,
+      "median_initial_soh": 1.0,
+      "max_train_test_fold_overlap": 0
+    },
+    "CALCE_LCO": {
+      "n_cells": 18,
+      "total_epochs": 1185,
+      "duplicate_cell_ids": 0,
+      "cells_with_duplicate_steps": 0,
+      "strict_monotonic_steps": true,
+      "monotonic_elapsed_days": true,
+      "all_h_true_finite": true,
+      "nonnegative_delta_ah": true,
+      "median_initial_soh": 1.0,
+      "max_train_test_fold_overlap": 0
+    }
+  },
+  "parquet_duplicate_key_rows": {
+    "MIT": 0,
+    "JU325": 0,
+    "NASA": 0
+  },
+  "mit_prohibited_leak_cols_present": [],
+  "unit_and_causality_checks": {
+    "mit_median_charge_duration_min": 26.76854666666671,
+    "nasa_fresh_eis_steps": 797,
+    "nasa_pre_eis_sentinel_rows": 67,
+    "nasa_total_steps": 1965,
+    "nasa_eis_age_sentinel_and_nonneg_valid": true,
+    "causal_fill_future_invariant": true
+  },
+  "all_automated_checks_passed": true
+}

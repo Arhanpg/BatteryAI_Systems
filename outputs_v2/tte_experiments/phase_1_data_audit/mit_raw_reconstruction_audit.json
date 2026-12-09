@@ -1,0 +1,143 @@
+{
+  "layer_a_raw_archive": {
+    "availability_status": "BLOCKED_MISSING_CANONICAL_ARCHIVE",
+    "canonical_archive_present": false,
+    "expected_archive_path": "D:\\Battery datasett\\MIT Standford\\archive.zip",
+    "mit_standford_actual_files": [
+      {
+        "filename": "1-s2.0-S2352340921001785-main.pdf",
+        "size_bytes": 1097987
+      },
+      {
+        "filename": "106.pdf",
+        "size_bytes": 1387102
+      },
+      {
+        "filename": "692f51_fd0b9cf2c0184d799696bd584e6c9928.pdf",
+        "size_bytes": 1709264
+      },
+      {
+        "filename": "8jnr5-osfstorage-archive.zip",
+        "size_bytes": 2153883308
+      },
+      {
+        "filename": "COBRAPRO-main.zip",
+        "size_bytes": 6128587
+      },
+      {
+        "filename": "ju325-osfstorage-archive.zip",
+        "size_bytes": 1698119378
+      },
+      {
+        "filename": "ML_SOC_Estimation_ACS_Energy_Letters-main.zip",
+        "size_bytes": 2419725355
+      }
+    ],
+    "data_drive_free_bytes": 2599010304,
+    "legacy_members_logged_in_inventory": [
+      {
+        "filename": "2017-05-12_batchdata_updated_struct_errorcorrect.mat",
+        "uncompressed_bytes": 3025320241
+      },
+      {
+        "filename": "2018-02-20_batchdata_updated_struct_errorcorrect.mat",
+        "uncompressed_bytes": 2022599329
+      },
+      {
+        "filename": "2018-04-03_varcharge_batchdata_updated_struct_errorcorrect.mat",
+        "uncompressed_bytes": 89125795
+      },
+      {
+        "filename": "2018-04-12_batchdata_updated_struct_errorcorrect.mat",
+        "uncompressed_bytes": 3236690412
+      }
+    ],
+    "legacy_total_uncompressed_bytes": 8373735777,
+    "truncated_fragment_path": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\work\\080e9bc874f10386_2018-02-20_batchdata_updated_struct_errorcorrect.mat",
+    "truncated_fragment_exists": true,
+    "truncated_fragment_size_bytes": 1367343104,
+    "truncated_fragment_sha256": "ea417c6344f17c2bcb8644225590e56590215aa04a33d717c035e73a1579a7fe",
+    "truncated_fragment_h5py_error": "OSError: Unable to synchronously open file (truncated file: eof = 1367342592, sblock->base_addr = 512, stored_eof = 2022599329)",
+    "historic_probe_index_exists": true,
+    "official_source_citation": "Severson et al., Nature Energy 4, 383-391 (2019); Attia et al., Nature 578 (2020)",
+    "official_portal": "https://data.matr.io/1",
+    "official_licence": "CC BY 4.0",
+    "official_endpoints_from_local_batteryml": [
+      {
+        "url": "https://data.matr.io/1/api/v1/file/5c86c0b5fa2ede00015ddf66/download",
+        "filename": "MATR_batch_20170512.mat"
+      },
+      {
+        "url": "https://data.matr.io/1/api/v1/file/5c86bf13fa2ede00015ddd82/download",
+        "filename": "MATR_batch_20170630.mat"
+      },
+      {
+        "url": "https://data.matr.io/1/api/v1/file/5c86bd64fa2ede00015ddbb2/download",
+        "filename": "MATR_batch_20180412.mat"
+      },
+      {
+        "url": "https://data.matr.io/1/api/v1/file/5dcef152110002c7215b2c90/download",
+        "filename": "MATR_batch_20190124.mat"
+      }
+    ],
+    "remote_head_verification": [
+      {
+        "filename": "MATR_batch_20170512.mat",
+        "url": "https://data.matr.io/1/api/v1/file/5c86c0b5fa2ede00015ddf66/download",
+        "http_status": 200,
+        "content_length_bytes": 3025320241,
+        "content_disposition": "attachment; filename=\"2017-05-12_batchdata_updated_struct_errorcorrect.mat\""
+      },
+      {
+        "filename": "MATR_batch_20170630.mat",
+        "url": "https://data.matr.io/1/api/v1/file/5c86bf13fa2ede00015ddd82/download",
+        "http_status": 200,
+        "content_length_bytes": 2007331155,
+        "content_disposition": "attachment; filename=\"2017-06-30_batchdata_updated_struct_errorcorrect.mat\""
+      },
+      {
+        "filename": "MATR_batch_20180412.mat",
+        "url": "https://data.matr.io/1/api/v1/file/5c86bd64fa2ede00015ddbb2/download",
+        "http_status": 200,
+        "content_length_bytes": 3236690412,
+        "content_disposition": "attachment; filename=\"2018-04-12_batchdata_updated_struct_errorcorrect.mat\""
+      },
+      {
+        "filename": "MATR_batch_20190124.mat",
+        "url": "https://data.matr.io/1/api/v1/file/5dcef152110002c7215b2c90/download",
+        "http_status": 200,
+        "content_length_bytes": 2601295745,
+        "content_disposition": "attachment; filename=\"2019-01-24_batchdata_updated_struct_errorcorrect.mat\""
+      }
+    ]
+  },
+  "layer_b_phase1_derived": {
+    "parts_dir": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase1\\parts\\MIT",
+    "parts_file_count": 141,
+    "parts_total_rows": 117729,
+    "model_ready_parquet": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\outputs\\phase1\\model_ready_all_sources.parquet",
+    "model_ready_parquet_sha256": "46a596820a4f1188a72bf3e5a44d6a5af3de31b605c84b47505fb2f502094f75",
+    "model_ready_mit_cells": 141,
+    "model_ready_mit_rows": 117729,
+    "parts_vs_model_ready_consistent": true
+  },
+  "layer_c_a2_cleaned": {
+    "a2_mit_cleaned_parquet": "D:\\Battery datasett\\EV_ACCELERATOR_PROJECT\\data_v2\\a2_mit_cleaned.parquet",
+    "a2_mit_cleaned_sha256": "a574b46b2ed833f085f8f8a266ef61253607a53531d71d9676f5143c6ee10d2f",
+    "deterministic_rebuild_from_layer_b_exact_equal": true,
+    "audit_stats": {
+      "total_rows_raw": 117729,
+      "total_cells_raw": 141,
+      "quarantined_spike_rows": 13,
+      "quarantined_spike_cells": 10,
+      "zero_ir_rows_masked": 5976,
+      "zero_ir_cells_affected": 25,
+      "retained_rows": 117716,
+      "retained_cells": 141,
+      "eol80_cells_5consec": 39,
+      "soh_min_retained": 0.7463511137242217,
+      "soh_max_retained": 1.0494940398685686
+    }
+  },
+  "overall_mit_reproducibility": "PARTIALLY_BLOCKED_RAW_A_MISSING__LAYER_B_TO_C_BIT_EXACT"
+}
