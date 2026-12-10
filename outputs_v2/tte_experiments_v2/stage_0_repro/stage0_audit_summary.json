@@ -8,6 +8,6 @@
   "passive_trace_max_mean_diff": 1.942890293094024e-16,
   "passive_trace_max_sigma_diff": 0.21261694914229964,
   "active_trace_max_mean_diff": 0.25760198599534834,
-  "n_manifest_files_with_windows_crlf": 47,
-  "n_manifest_csv_files_with_crlf": 31
+  "n_manifest_files_with_windows_crlf": 8,
+  "n_manifest_csv_files_with_crlf": 0
 }
