@@ -1,0 +1,10 @@
+{
+  "elapsed_seconds": 179.91550509999797,
+  "n_lab_packs": 6,
+  "n_field_packs": 15,
+  "total_independent_packs": 21,
+  "cora_v1_full_check_rate": 0.23529411764705882,
+  "cora_v2_full_check_rate": 0.23529411764705882,
+  "sil_all_pass_50ms_supervisory_p99": true,
+  "sil_max_p99_ms": 19.09319999977015
+}
