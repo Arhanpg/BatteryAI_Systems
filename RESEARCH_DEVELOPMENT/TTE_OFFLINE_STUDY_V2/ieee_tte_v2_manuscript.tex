@@ -1,0 +1,350 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{cite}
+\usepackage{url}
+
+\graphicspath{{../../outputs_v2/tte_experiments_v2/stage_6_manuscript/}{../../outputs_v2/tte_experiments_v2/stage_2_matrix/}{../../outputs_v2/tte_experiments_v2/stage_3_robustness/}{../../outputs_v2/tte_experiments_v2/stage_4_ev_ops/}{../../outputs_v2/tte_experiments_v2/stage_5_multipack_sil/}}
+
+\begin{document}
+
+\title{Regime-Aware Modality-Gated Diagnostic Scheduling for Electric-Vehicle Batteries Under Heterogeneous Telemetry and Safety Constraints}
+
+\author{Research Team, Indian Institute of Information Technology Dharwad%
+\thanks{Authors are with the Indian Institute of Information Technology Dharwad, Karnataka, India. Correspondence and reproducible source/manifest records are maintained in the study repository.}}
+
+\maketitle
+
+\begin{abstract}
+Electric-vehicle (EV) battery management and fleet maintenance require deciding not only how to estimate state of health (SOH), but also \emph{when} to accept passive monitoring, request a brief resistance or partial-charge diagnostic, or trigger an expensive reference performance test (RPT). Crucially, multi-step risk-constrained controllers that thrive under sparse multi-month calendar aging intervals can over-test when fast diagnostics are noisy, passive telemetry is already dense, or operating temperatures leave the calibrated training support. Rather than assuming universal superiority for a single complex scheduler, this paper poses a sharper scientific question: under what monitoring conditions does multi-step risk-aware scheduling improve the safety--effort frontier over simpler uncertainty or myopic policies, and can an online controller select the appropriate regime causally without future leakage or dataset identifiers? We propose \textbf{Regime-Aware Modality-Gated Multi-Step Knee-Aware Risk-Constrained Scheduling (MK-RCS v2)}, combining a causal prefix-invariant physical exposure model, four uncertainty-aware estimators, signed standardized innovation filtering, histogram-cluster out-of-distribution (OOD) detection, and a low-dimensional interpretable policy router tuned exclusively within inner cell-disjoint validation folds. Across five unpooled laboratory cell cohorts (417 cells, 24,126 decision epochs, evaluating 11,676 cell--policy trajectories across four estimators and seven policies with strict leak-free training-calibrated random and validation-selected static comparators), MK-RCS v2 outperforms the validation-selected static baseline in 14 of 20 cohort--estimator combinations (six Holm--Bonferroni-significant reductions vs.\ one significant loss), cuts MIT normalized decision cost with EC-SSM from 0.1427 to 0.0519 at a 0.09\% false-safe rate, and preserves sparse calendar-aging gains on JU325 (0.1513 at 0.49\% false-safe). Under held-out NASA 24\,$^\circ$C temperature extrapolation (4\,$^\circ$C + 43\,$^\circ$C training), OOD gating cuts EC-SSM decision cost by 84\% (1.743 to 0.278; false-safe 13.7\% to 0.4\%). Operational grounding against empirical parking-dwell histograms from seven production EVs ($>72{,}000$\,km) and external leave-one-pack-out (LOPO) validation across 21 independent multi-cell battery packs (6 lab ESS/PBS packs at $h_{\mathrm{crit}}=0.85$ and 15 field LFP packs at $h_{\mathrm{crit}}=0.90$) plus a 3P12S WLTP pack case study confirm transferable decision-cost advantages at $<19.1$\,ms P99 host-CPU supervisory runtime, alongside documented boundary cases when runtime quick tests are severed unexpectedly.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Electric-vehicle batteries, state-of-health (SOH), diagnostic scheduling, risk-constrained optimization, conformal inference, out-of-distribution detection, pack-level validation.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{E}{lectric-vehicle} (EV) battery health diagnostics operate under asymmetric operational costs. Passive onboarding telemetry accumulated during normal driving and charging incurs zero vehicle downtime, whereas laboratory-grade reference performance tests (RPTs) require controlled full charge--discharge cycling ($\approx 3.5$\,h bay occupation) and disrupt vehicle availability. Intermediate diagnostics---such as steady-state internal-resistance pulses ($\approx 3$\,min) or brief partial-charge window indicators ($\approx 15$\,min)---offer lower-cost health clues, yet their availability and noise vary drastically across chemistries, cycler protocols, and vehicle platforms~\cite{severson2019data,lam2024calendar,wang2024xjtu}. Conversely, deferring diagnostics indefinitely risks missing non-linear degradation knees, leading to false-safe operation below safety thresholds ($h_{\mathrm{crit}} \in \{0.80, 0.85, 0.90\}$).
+
+While battery prognostics literature predominantly optimizes open-loop state-of-health (SOH) regression error, closed-loop diagnostic \emph{scheduling} studies have revealed a critical pitfall: sophisticated multi-step controllers calibrated for sparse multi-month calendar aging often perform worse than simple fixed-interval or myopic value-of-information (VOI) rules when transferred to dense passive telemetry or noisy charge-window proxies~\cite{wikner2024rpt,prakash2027boed}. In particular, our baseline fixed-structure multi-step risk scheduler (MK-RCS v1) suffered elevated testing costs on fast-charging LFP cells (MIT, EC-SSM cost 0.1427 vs.\ 0.0821 for an uncertainty threshold), marginal overhead on passive-only NCM cycling (XJTU), and catastrophic false-safe failure (13.7\%) when extrapolated to an unseen intermediate ambient temperature (NASA 24\,$^\circ$C).
+
+Rather than tuning hyperparameters post hoc or claiming uniform superiority, this work investigates the core research question: \emph{Under which battery-monitoring regimes does multi-step, path-risk-aware diagnostic scheduling outperform simpler uncertainty-threshold and myopic VOI policies, and can a causal, dataset-agnostic controller detect those regimes online using only prefix information?} To answer this question rigorously, we introduce \textbf{MK-RCS v2}, a regime-aware modality-gated scheduler, and evaluate it under a strictly leak-free offline strengthening methodology.
+
+The principal contributions are fivefold:
+\begin{enumerate}
+\item \textbf{Causal Regime-Aware Gated Scheduling (MK-RCS v2):} We formulate an interpretable online gate combining channel availability, prediction-variance gain, unilateral signed standardized innovation rejection $z_{\mathrm{innov},t}$, and 1\,$^\circ$C histogram-cluster temperature out-of-distribution (OOD) detection---strictly free of dataset identifiers and calibrated exclusively via inner cell-disjoint cross-validation.
+\item \textbf{Mathematically Explained Estimator--Scheduler Coupling:} Across four heterogeneous estimators (EC-SSM, Linear Kalman Drift, Cell-Grouped OOF Conformal GBDT, and Mat\'ern-3/2 GPR), we provide a mathematical equivalence proof and regression audit explaining why EC-SSM and Kalman Drift yield identical open-loop passive SOH MAEs (to $3.33 \times 10^{-16}$) yet diverge markedly in covariance calibration and closed-loop active scheduling decisions.
+\item \textbf{Leak-Free Seven-Policy Benchmark & Mechanism Ablations:} Across 417 cells (24,126 decision epochs) spanning five unpooled cohorts, we benchmark MK-RCS v2 against Fixed-Time, Uncertainty-Threshold, One-Step VOI, 30-seed Training-Calibrated Random, MK-RCS v1, and an inner-validation-selected static comparator (11,676 cell--policy evaluations), isolating each gating mechanism through eight causal ablations, shift holdouts, noise/dropout stress, and 13 re-tuned cost scenarios.
+\item \textbf{Empirical EV Operational Dwell Grounding:} Using real parking-duration histograms across seven production EVs ($>72{,}000$\,km)~\cite{tumftm2024uds}, we map normalized bay fees into explicit action--dwell spillover hours across private, depot-fleet, and high-utilization fleet EV archetypes without fabricating monetary tariffs.
+\item \textbf{Multi-Pack External LOPO Validation & Supervisory Timing:} Beyond a single 3P12S WLTP pack retrospective case study~\cite{delavega2025scientific}, we execute strict leave-one-pack-out (LOPO) validation on 21 independent multi-cell packs (6 Lab ESS/PBS packs and 15 Field 416S LFP packs)~\cite{zenodo20132842pack} and verify host-CPU software-in-the-loop (SIL) dispatch compliance within a 50\,ms P99 supervisory budget.
+\end{enumerate}
+
+\section{Related Work}
+\subsection{Battery SOH Estimation & Adaptive Uncertainty Calibration}
+Data-driven early-life and online SOH estimation has advanced rapidly using voltage-curve differentials, electrochemical impedance spectroscopy (EIS), and state-space tracking~\cite{severson2019data,attia2020closed,wang2024xjtu,liu2025multimodal}. However, standard point accuracy (MAE/RMSE) fails to capture tail-risk reliability under adaptive sparse inspection or covariate shifts. Split conformal prediction and Adaptive Conformal Inference (ACI)~\cite{gibbs2021aci} adjust predictive intervals sequentially under non-stationarity, yet triggered-only diagnostic feedback introduces propensity bias unless compensated via inverse-probability-weighted ACI (IPW-ACI).
+
+\subsection{Condition-Based RPT & Sequential Experimental Design}
+Three adjacent studies anchor the diagnostic-scheduling literature. Wikner and Lesser~\cite{wikner2024rpt} schedule RPTs using cumulative cycling capacity loss increments rather than fixed cycle counts, reporting 44\% more usable cycles over the first 100 days. Kr\"oger et al.~\cite{kroger2025experimental} evaluate dynamic experimental designs across 42 aged cells to improve parameterization efficiency. More recently, Prakash et al.~\cite{prakash2027boed} propose cost-aware sequential Bayesian optimal experimental design (BOED) for laboratory battery lifetime screening, achieving 3--7$\times$ lower experimental costs via early stopping across fast-charge and formation spaces. While sequential BOED targets accelerated laboratory design-space exploration and offline parameterization, our problem addresses \emph{in-service} health-risk containment under fixed deployed packs/cells with heterogeneous intermittent quick diagnostics, stale EIS ages, and asymmetric safety penalties. Furthermore, unlike prior schedulers that commit to one static decision rule, our empirical audit identifies exactly when simpler capacity/VOI rules suffice versus when multi-step risk propagation is essential.
+
+\subsection{Pack-Level Cycling & Real-World EV Telemetry}
+Recent open datasets capture multi-cell pack imbalance under dynamic Worldwide Harmonized Light Vehicles Test Procedure (WLTP) loading~\cite{delavega2025scientific}, multi-pack ESS/field LFP degradation~\cite{zenodo20132842pack}, and fleet UDS/OBD field usage~\cite{tumftm2024uds,liu2025multimodal}. Careful provenance auditing confirms that field BMS telemetry often lacks independent reference capacity labels~\cite{liu2025multimodal} and multi-branch pack tests exhibit thermistor faults or cutoff shifts~\cite{delavega2025scientific}, requiring strict quality screening and cohort isolation before scheduler benchmarking.
+
+\section{Methodology: Architecture, Estimators, and Regime-Aware Gate}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{FIG_1_SYSTEM_ARCHITECTURE_V2.png}
+\caption{System architecture of the causal Regime-Aware Modality-Gated Diagnostic Scheduler (MK-RCS v2). All feature engineering uses strict operational prefixes $\le t$, all calibration and gate hyperparameters reside strictly inside the inner cell-disjoint validation boundary, and no dataset identifiers are accessible to the policy router.}
+\label{fig:arch}
+\end{figure*}
+
+Fig.~\ref{fig:arch} summarizes the end-to-end closed-loop causal pipeline evaluated at every discrete decision epoch $t \in \{0, \dots, T_i - 1\}$ of trajectory $i$.
+
+\subsection{Strictly Causal Exposure and Physical Action Ontology}
+For step elapsed hours $\Delta \tau_{i,t}^{\mathrm{hr}} \ge 0$, normalized charge throughput $\Delta Q_{i,t}^{\mathrm{norm}} \ge 0$, depth-of-discharge increment $\Delta \mathrm{DoD}_{i,t} \ge 0$, and ambient/surface temperature $T_{i,t}$ ($^\circ$C), the physical exposure increment is:
+\begin{equation}
+\Delta D_{i,t} = \alpha_{\mathrm{Ah}}\Delta Q_{i,t}^{\mathrm{norm}} + \beta_{\mathrm{cal}}\exp\!\big(\mathrm{clip}(\kappa_T(T_{i,t}-25), -2.5, 2.5)\big)\frac{\Delta \tau_{i,t}^{\mathrm{hr}}}{24} + \gamma_{\mathrm{DoD}}\Delta \mathrm{DoD}_{i,t},
+\end{equation}
+with $\kappa_T = 0.03\,^\circ\mathrm{C}^{-1}$, cumulative exposure $D_{i,t} = \sum_{s=0}^{t}\Delta D_{i,s}$, and non-negative weights $(\alpha_{\mathrm{Ah}}, \beta_{\mathrm{cal}}, \gamma_{\mathrm{DoD}})$ fit via regularized ridge projection on inner training cells. At JU325, intervening Ah throughput is absent from summary records and nominal ambient $T$ is 25\,$^\circ$C, rendering $D_{i,t}$ an explicit calendar-plus-test proxy.
+
+At each epoch $t \ge 1$ (initializing at $t=0$ with reference baseline $a_0 = \mathrm{full\_rpt}$), admissible action set $\mathcal{A}_t \subseteq \{\mathrm{defer}, \mathrm{res\_check}, \mathrm{quick\_test}, \mathrm{full\_rpt}\}$ respects cohort physical instrumentation:
+\begin{itemize}
+\item $\mathrm{defer}$ ($c=0$, $0$\,h): Passive monitoring only; no active measurement.
+\item $\mathrm{res\_check}$ ($c_{\mathrm{res}}=0.03$, $0.05$\,h nominal): Steady-state pulse/resistance diagnostic, available when cohort records include independent resistance probes (JU325).
+\item $\mathrm{quick\_test}$ ($c_{\mathrm{quick}}=0.08$, $0.25$\,h nominal): Fast high-rate, charge-window, or fresh EIS proxy calibrated by a fold-local linear mean and log-variance heteroscedastic model $\sigma_{\mathrm{quick},t} \in [0.008, 0.12]$ (inflated up to $0.14$ when an auxiliary IR/freshness indicator is absent).
+\item $\mathrm{full\_rpt}$ ($c_{\mathrm{full}}=0.35$, $3.5$\,h nominal): Always available reference capacity check observing $z_t^{\mathrm{full}} = h_{i,t}$ with cell repeatability $\sigma_{\mathrm{full}} = \max(\sigma_{\mathrm{rpt},i}, 10^{-3})$.
+\end{itemize}
+Following action $a_t$ and Bayesian belief update $(\hat{h}_t^+, \sigma_t^+)$, the operational field decision $d_{\mathrm{field},t} = \mathbf{1}\{p_{\mathrm{fail}}(\hat{h}_t^+, \sigma_t^+) \ge \frac{c_{\mathrm{FA}}}{c_{\mathrm{FS}}+c_{\mathrm{FA}}}\}$ incurs Bayes penalties $c_{\mathrm{FS}}=12$ when $h_{i,t} \le h_{\mathrm{crit}}$ with $d_{\mathrm{field},t}=0$ (false-safe) and $c_{\mathrm{FA}}=2$ when $h_{i,t} > h_{\mathrm{crit}}$ with $d_{\mathrm{field},t}=1$ (false-alarm). Normalized cell cost sums step test fees plus decision penalties divided by decision opportunities $(T_i - 1)$.
+
+\subsection{State-Space and Nonparametric Estimators}
+Every trajectory step consumes strictly prefix features $\le t$ via four calibrated estimators:
+\begin{enumerate}
+\item \textbf{EC-SSM:} A three-state empirical-Bayes Extended Kalman Filter $x_t = [h_{\mathrm{eff},t}, z_{r,t}, \eta_{\mathrm{rec},t}]^\top$ with softplus drift $r(z_r)=\ln(1+\exp(z_r))$, exponentially decaying transient recovery $\phi_t = 0.70\exp(-\Delta D_t/0.15)$, Joseph-form covariance updates, Huber outlier downweighting for noisy quick/resistance updates, and a two-state Markov change-point posterior $\pi_{\mathrm{cp},t}$.
+\item \textbf{Linear Kalman Drift:} A two-state linear tracker $x_t = [h_t, \dot{h}_t]^\top$ initialized from the same fold-median exposure fade rate $r_{\mathrm{med}}$, propagating diagonal lag-estimated process noise without Huber gating or transient recovery.
+\item \textbf{Cell-Grouped OOF Conformal GBDT:} Three quantile gradient-boosted trees ($\hat{h}_{\mathrm{med}}, \hat{h}_{0.025}, \hat{h}_{0.975}$) trained over causal multi-stride anchors, calibrated via inner cell-disjoint out-of-fold 90th-percentile conformity multipliers $q_{\mathrm{conf}} \in [0.85, 3.0]$.
+\item \textbf{Mat\'ern-3/2 GPR:} Sublinear parametric prior $1+\beta_1 D + \beta_2 \sqrt{D}$ with Mat\'ern-3/2 covariance conditioned over a sliding 30-observation window.
+\end{enumerate}
+
+\textit{Remark 1 (Open-Loop Equivalence vs.\ Closed-Loop Divergence):} Under purely passive evaluation where zero diagnostic updates occur after $t=0$, EC-SSM and Kalman Drift both initialize at $\hat{h}_0 = h_{\mathrm{true},0}$ with $\eta_{\mathrm{rec},0}=0$ and slope $-r_{\mathrm{med}}$, guaranteeing identical open-loop point forecasts $\hat{h}_t = \mathrm{clip}(h_{\mathrm{true},0} - r_{\mathrm{med}}(D_t - D_0), 0.20, 1.06)$ at every step $t \ge 1$. Audits across all 417 cells confirm $\max |\mathrm{MAE}_{\mathrm{EC}}-\mathrm{MAE}_{\mathrm{Kal}}| = 3.33\times 10^{-16}$, whereas uncertainty widths already differ ($\mathrm{median}|\Delta W_{95}|=0.0788$, differing in `coverage_95` on 125/417 cells). Once closed-loop quick or reference tests execute, point predictions diverge sharply (up to $0.2576$ SOH at NASA B0056). A duplicate shadowed `fit()` definition in the legacy Kalman class was also removed cleanly.
+
+\subsection{Baseline Policies and Multi-Step Risk Controller (MK-RCS v1)}
+Let $p_{\mathrm{fail}}(\mu,\sigma) = \Phi((h_{\mathrm{crit}}-\mu)/\sigma)$ and $R_{\mathrm{Bayes}}(\mu,\sigma) = \min(c_{\mathrm{FS}} p_{\mathrm{fail}}, c_{\mathrm{FA}}(1-p_{\mathrm{fail}}))$. We evaluate five foundational comparators plus an inner-selected static baseline:
+\begin{itemize}
+\item \textbf{Fixed-Time (`Fixed-T`):} Triggers $\mathrm{full\_rpt}$ periodically every $K$ steps ($K$ tuned or fixed nominal schedule).
+\item \textbf{Uncertainty-Threshold (`UNC`):} Triggers $\mathrm{full\_rpt}$ whenever conformalized uncertainty $\sigma_{\mathrm{eff},t} = s_{\mathrm{ACI},t}\sigma_t > \theta_\sigma$.
+\item \textbf{One-Step VOI (`1-Step VOI`):} Chooses $a_t = \arg\max_{a \in \mathcal{A}_t} \big[R_{\mathrm{Bayes}}(\hat{h}_t, \sigma_{\mathrm{eff},t}) - \mathbb{E}_{y\mid a}[R_{\mathrm{Bayes}}(\mu^+, \sigma^+)] - c(a)\big]$.
+\item \textbf{Training-Calibrated Random (`Rand-Tr`):} Samples admissible actions using categorical frequencies $\hat{p}_a$ estimated exclusively from inner validation replays of MK-RCS (30 independent deterministic SHA-256 seeds per cell; zero outer-test action leakage).
+\item \textbf{Validation-Selected Static (`Val-Static`):} Selects per outer fold whichever single comparator among the five v1 policies achieves minimum inner-validation cost while respecting the 1.5\% empirical false-safe budget.
+\end{itemize}
+
+For MK-RCS v1, preposterior crossing probability over horizon $H$ uses $M=128$ Halton quasi-Monte Carlo (QMC) trajectories (for `defer`) and 9-point Gauss--Hermite quadrature $\times M=64$ conditional trajectories (for active tests), computing correlated joint crossing probability $\rho_H(a) = \mathbb{E}[\frac{1}{M}\sum_{m=1}^M \mathbf{1}\{\min_{0\le k\le H} h_k^{(m)} \le h_{\mathrm{crit}}\}]$ and tail shortfall $\mathrm{CVaR}_{0.05}(a)$ under Markov knee probability $\pi_{\mathrm{cp},t}$. Actions minimize the primal--dual objective $J_{\lambda_t}(a) = \bar{R}_{\mathrm{step}}(a) + c(a) + \lambda_t \rho_H(a) + w_{\mathrm{CVaR}}\mathrm{CVaR}_{0.05}(a)$ subject to a reducible-risk trigger, physical exposure/calendar blind guard, 5\% safety-audit sampling, IPW-ACI conformal scale updates, and Robbins--Monro dual updates $\lambda_{t+1}$. Note that $\rho_H(a)$ is an empirical/QMC transition-model risk functional rather than a distribution-free finite-sample safety theorem.
+
+\subsection{Regime-Aware Modality-Gated MK-RCS v2}
+To prevent costly misapplication of multi-step loops in hostile regimes without hardcoding dataset identifiers, MK-RCS v2 extracts purely causal online regime descriptors at step $t$:
+\begin{enumerate}
+\item \textbf{Modality & Density Detection:} Flags `(can_quick, can_res)` and classifies passive-only dense regimes ($\neg\mathrm{can\_quick} \land \neg\mathrm{can\_res}$) so passive trajectories route cleanly to `passive_fallback_policy` (inner-chosen between `myopic_1step_voi` and `mkr_rcs`).
+\item \textbf{Channel Reliability & Precision Gain:} Evaluates inner OOF quick RMSE $\mathrm{RMSE}_{\mathrm{OOF},q}$ and pre-update Kalman variance reduction ratio $g_t = \sigma_{\mathrm{eff},t}^2 / (\sigma_{\mathrm{eff},t}^2 + \sigma_{\mathrm{quick},t}^2)$. If noisy or uninformative ($g_t < g_{\min}$ or $\mathrm{RMSE}_{\mathrm{OOF},q} > r_{\max}$ when `not can_res`), quick/res updates are gated off in favor of `unreliable_quick_fallback`.
+\item \textbf{Unilateral Innovation Gate:} For non-reference tests $a \in \{\mathrm{res\_check}, \mathrm{quick\_test}\}$, standardized signed innovation is:
+\begin{equation}
+z_{\mathrm{innov},t} = \frac{z_t^{(a)} - \hat{h}_t}{\sqrt{\sigma_{\mathrm{eff},t}^2 + \sigma_{a,t}^2}}.
+\end{equation}
+On quick-only proxy channels (`not can_res`), bilateral outliers ($|z_{\mathrm{innov},t}| > z_{\mathrm{crit}}$) reject untrusted proxy updates; on multi-action 4-action telemetry (`can_res`), genuine negative capacity drops ($z_{\mathrm{innov},t} < 0$) are \emph{always} preserved so physical knee warnings are never censored, while only anomalous optimistic jumps ($z_{\mathrm{innov},t} > z_{\mathrm{crit}}$) are rejected.
+\item \textbf{1\,$^\circ$C Histogram-Cluster Temperature OOD Guard:} During development we observed that quantile-bounds OOD checks (`[q10, q90]`) fail silently across bimodal training gaps (e.g., training at 4\,$^\circ$C and 43\,$^\circ$C interpolates 23.5\,$^\circ$C as nominal when evaluating held-out 24\,$^\circ$C cells). We construct the set of populated 1\,$^\circ$C training temperature bins $\mathcal{B}_{\mathrm{train}}$ and flag OOD whenever $\min_{b\in \mathcal{B}_{\mathrm{train}}} |T_{i,t} - b| > \Delta T_{\mathrm{ood}}$ or normalized exposure jumps exceed training maxima, routing to conservative uncertainty-guarded full RPT fallback.
+\end{enumerate}
+
+\begin{algorithm}[t]
+\caption{MK-RCS v2: Causal Regime-Aware Modality-Gated Diagnostic Scheduler}
+\label{alg:v2}
+\begin{algorithmic}[1]
+\REQUIRE Estimator $\mathcal{E}$, prefix $x_{0:t}$, inner-tuned gate $\Theta_k$, dual $\lambda_0$
+\STATE Update causal exposure $D_t$; predict $(\hat{h}_t, \sigma_t, \hat{r}_t, \sigma_{r,t}, \pi_{\mathrm{cp},t})$, apply ACI $\sigma_{\mathrm{eff},t} \leftarrow s_{\mathrm{ACI},t}\sigma_t$
+\IF{$t = 0$}
+  \RETURN $a_0 \leftarrow \mathrm{full\_rpt}$
+\ENDIF
+\STATE Compute online features: `(can_quick, can_res)`, $g_t$, $\mathrm{RMSE}_{\mathrm{OOF},q}$, cluster distance $d_{\mathrm{temp},t} = \min_{b\in \mathcal{B}_{\mathrm{train}}}|T_t - b|$
+\IF{OOD detected ($d_{\mathrm{temp},t} > \Delta T_{\mathrm{ood}}$ or exposure jump OOD)}
+  \STATE Route to conservative safety fallback (`full_rpt` when $\sigma_{\mathrm{eff},t}$ or proximity high; suppress proxy drift)
+\ELSIF{$\neg \mathrm{can\_quick} \land \neg \mathrm{can\_res}$}
+  \STATE Route to inner-selected `passive_fallback_policy`
+\ELSIF{$(g_t < g_{\min} \lor \mathrm{RMSE}_{\mathrm{OOF},q} > r_{\max}) \land \neg \mathrm{can\_res}$}
+  \STATE Disable unreliable quick channel; route to inner-selected `unreliable_quick_fallback`
+\ELSE
+  \STATE Execute MK-RCS v1 QMC path-risk minimization with adaptive exposure guard $\tau_{\mathrm{mult}}$
+\ENDIF
+\IF{$a_t \in \{\mathrm{quick\_test}, \mathrm{res\_check}\}$}
+  \STATE Compute $z_{\mathrm{innov},t}$; accept observation into $\mathcal{E}$ only if unilateral safety rule passes (always keep $z_{\mathrm{innov},t} < 0$ when `can_res`); update anchor proportionally
+\ELSIF{$a_t = \mathrm{full\_rpt}$}
+  \STATE Update $\mathcal{E}$ cleanly, reset anchors, update IPW-ACI $s_{\mathrm{ACI},t+1}$
+\ENDIF
+\STATE Evaluate field decision $d_{\mathrm{field},t}$, accumulate normalized cost, update $\lambda_{t+1}$
+\end{algorithmic}
+\end{algorithm}
+
+\section{Datasets, Protocol, and EV Operational Model}
+\subsection{Unpooled Cell Cohorts and External Multi-Pack Suites}
+Table~\ref{tab:datasets} lists all evaluated public datasets. Cell cohorts are never pooled because chemistry, voltage windows, diagnostic action definitions, and thresholds differ physically: XJTU is evaluated at $h_{\mathrm{crit}}=0.85$ (only 1 of 55 cells reaches $0.80$), whereas JU325, MIT, NASA, and CALCE are evaluated at $0.80$. All 5 outer folds are cell-disjoint, with nested inner validation selecting every `(H, eps)`, `Val-Static`, `Rand-Tr`, and $\Theta_k$ parameter tuple. All 417-cell MIT trajectories execute deterministically from the audited cleaned derivative (canonical `.mat` files are live at \url{data.matr.io/1}, 10.87\,GB, kept external due to host storage limits).
+
+For pack-level external generalization, we audit 22 independent multi-cell battery packs from Zenodo `20132842` (CC-BY-4.0)~\cite{zenodo20132842pack} under strict LOPO: (i) 6 Lab ESS/PBS packs ($h_{\mathrm{crit}}=0.85$, LFP 102--302\,Ah and NMC 4\,Ah, with voltage/temperature spread proxies `dv_cell_max_v`, `dt_cell_max_c`), and (ii) 15 retained grid-storage Field 416S LFP packs ($h_{\mathrm{crit}}=0.90$, quarantining 22--55 corrupted $\le 0.15$ SOH rows per pack; excluding `FIELD:Pack_13` due to missing initial normalization `NaN` rows). Field pack capacity labels reflect weakest-cell-limited operational records rather than controlled cycler RPTs. Additionally, the 3P12S WLTP pack benchmark (`DATA2395`, 36 cells, 57 post-warmup checks, $h_{\mathrm{crit}}=0.90$)~\cite{delavega2025scientific} is evaluated strictly as an isolated one-pack case study without fabricating 36 independent cell capacities, after isolating broken thermistor `P3S11` and segmenting around the cycle-246 cutoff voltage shift.
+
+\begin{table}[t]
+\centering
+\caption{Evaluated Unpooled Cell Cohorts and External Multi-Pack Suites}
+\label{tab:datasets}
+\scriptsize
+\begin{tabular}{@{}lrrcl@{}}
+\toprule
+Dataset Suite & Units & Epochs & $h_{\mathrm{crit}}$ & Available Action Modalities \\
+\midrule
+JU325 (LFP/NMC Cal.) & 180 cells & 9,306 & 0.80 & Defer, Res, Quick, Full RPT \\
+MIT (Fast-Chg LFP) & 141 cells & 8,052 & 0.80 & Defer, Quick (Chg/IR), Full RPT \\
+NASA (18650 Cycling) & 23 cells & 1,965 & 0.80 & Defer, Quick (Fresh EIS), Full RPT \\
+XJTU (Cycling NCM) & 55 cells & 3,618 & 0.85 & Defer, Full RPT (Passive telemetry) \\
+CALCE (CS2/CX2 LCO) & 18 cells & 1,185 & 0.80 & Defer, Full RPT (Small cohort) \\
+\midrule
+Zenodo Lab ESS/PBS & 6 packs & 264 & 0.85 & Defer, Quick (Cell-spread), Full \\
+Zenodo Field 416S LFP & 15 packs & 660 & 0.90 & Defer, Weakest-Cap Check \\
+CORA WLTP 3P12S & 1 pack & 68 & 0.90 & Branch-imbalance case study \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Operational Dwell Grounding Without Fabricated Tariffs}
+To map normalized bay times ($\tau_{\mathrm{res}}=0.05$\,h, $\tau_{\mathrm{quick}}=0.25$\,h, $\tau_{\mathrm{full}}=3.5$\,h) into EV operations cleanly, we extract 2,510 empirical parking-idle histograms from 7 production EVs (CUP1--5, ID1--2; $>72{,}000$\,km)~\cite{tumftm2024uds}. Brief resistance (3\,min) and quick (15\,min) diagnostics fit inside 63.8\%--85.2\% of real parking stops without spillover, whereas a 3.5\,h RPT fits only 29.3\%--53.4\% (mean 40.6\%). We evaluate three parameterized dwell archetypes---Private Passenger ($W=2.50$\,h, $p_{\mathrm{unplan}}=0.297$, $w_{\mathrm{dt}}=0.10/\mathrm{h}$), Depot Fleet ($W=1.50$\,h, $0.65$, $w_{\mathrm{dt}}=0.30/\mathrm{h}$), and High-Utilization Fleet ($W=0.35$\,h, $0.90$, $w_{\mathrm{dt}}=0.75/\mathrm{h}$):
+\begin{equation}
+\tau_{\mathrm{unavail},i} = n_{\mathrm{res}}\max(\tau_{\mathrm{res}}-W, 0) + n_{\mathrm{q}}\max(\tau_{\mathrm{q}}-W, 0) + n_{\mathrm{full}}p_{\mathrm{unplan}}\max(\tau_{\mathrm{full}}-W, 0),
+\end{equation}
+computing exact linear break-even penalties $w_{\mathrm{dt}}^\star = (C_{\mathrm{comp}} - C_{\mathrm{v2}})/(\bar{\tau}_{\mathrm{unavail,v2}} - \bar{\tau}_{\mathrm{unavail,comp}})$ rather than inventing unverified monetary tariffs. A supplementary check of the 300-EV open repository~\cite{liu2025multimodal} confirmed its capacity baseline substitutes BMS-reported SOC without OEM OCV curves and was therefore excluded from ground-truth capacity benchmarking.
+
+\section{Experimental Results}
+\subsection{Complete Four-Estimator $\times$ Seven-Policy Matrix}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{STAGE_2_V2_MATRIX_AND_PARETO.png}
+\caption{Complete four-estimator $\times$ seven-policy cost comparisons and unpooled EC-SSM Effort-vs-False-Safe Pareto frontiers across all five cohorts ($N=417$ cells; 11,676 cell--policy evaluations).}
+\label{fig:stage2}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Main EC-SSM and Kalman Drift Scheduling Performance Across All Five Unpooled Cohorts (Mean Cost [False-Safe Rate \%], Effort Hours)}
+\label{tab:matrix}
+\scriptsize
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Cohort ($h_{\mathrm{crit}}$) & Estimator & Fixed-T & UNC & 1-Step VOI & Rand-Tr (30s) & Val-Static & MK-RCS v1 & \textbf{MK-RCS v2} \\
+\midrule
+\multirow{2}{*}{JU325 (0.80)} & EC-SSM & 0.2745 (0.24) & 0.2312 (0.55) & 0.5245 (4.02) & 0.289 (0.61) & 0.1775 (0.58) & 0.1528 (0.53) & \textbf{0.1513} (0.49), 22.2\,h \\
+ & Kalman & 0.3620 (0.32) & 0.3412 (1.42) & 0.3435 (2.48) & 0.327 (0.88) & 0.1696 (0.52) & \textbf{0.1154} (0.24) & \textbf{0.1168} (0.23), 20.6\,h \\
+\midrule
+\multirow{2}{*}{MIT (0.80)} & EC-SSM & 0.1559 (0.83) & 0.0821 (0.02) & 0.2198 (1.81) & 0.213 (1.12) & 0.0821 (0.02) & 0.1427 (0.93) & \textbf{0.0519} (0.09), 17.9\,h \\
+ & Kalman & 0.0972 (0.07) & 0.0995 (0.05) & 0.0676 (0.36) & 0.163 (0.71) & 0.0770 (0.22) & 0.0877 (0.26) & \textbf{0.0542} (0.00), 20.4\,h \\
+\midrule
+\multirow{2}{*}{NASA (0.80)} & EC-SSM & 0.1937 (0.61) & 0.2318 (0.80) & 0.1405 (0.29) & 0.228 (0.73) & 0.1203 (0.39) & 0.1095 (0.33) & \textbf{0.1023} (0.29), 52.7\,h \\
+ & Kalman & 0.2145 (1.12) & 0.2272 (1.13) & 0.2081 (0.93) & 0.308 (1.58) & 0.2092 (1.16) & \textbf{0.1569} (0.83) & 0.1790 (1.04), 29.8\,h \\
+\midrule
+\multirow{2}{*}{XJTU (0.85)} & EC-SSM & 0.1779 (0.97) & 0.2006 (1.08) & \textbf{0.0675} (0.00) & 0.225 (1.27) & 0.0731 (0.00) & 0.0811 (0.00) & \textbf{0.0754} (0.00), 43.2\,h \\
+ & Kalman & 0.1891 (1.11) & 0.2497 (1.47) & 0.2674 (2.18) & 0.261 (1.55) & \textbf{0.1302} (0.69) & \textbf{0.1302} (0.69) & 0.1416 (0.81), 27.3\,h \\
+\midrule
+\multirow{2}{*}{CALCE (0.80)} & EC-SSM & 0.4867 (0.36) & 0.4631 (0.53) & 0.2400 (0.60) & 0.429 (0.79) & 0.2175 (0.17) & 0.2190 (0.17) & \textbf{0.2166} (0.17), 99.8\,h \\
+ & Kalman & 0.3667 (1.03) & 0.3506 (1.13) & 0.2544 (1.37) & 0.398 (0.98) & \textbf{0.2493} (1.04) & 0.2623 (0.78) & 0.2622 (1.10), 50.4\,h \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Fig.~\ref{fig:stage2} and Table~\ref{tab:matrix} report primary outcomes (full 11,676-row results across GBDT OOF and Mat\'ern GPR appear in the frozen archive). Preserving exact $<8.9\times 10^{-16}$ parity across all 8,340 baseline policy cells, MK-RCS v2 answers our central question with clear regime differentiation:
+\begin{itemize}
+\item \textbf{Vs.\ `Val-Static` (Strongest Leak-Free Single Policy):} Paired 3,000-resample cell-level bootstrap tests show MK-RCS v2 achieves lower decision cost in \textbf{14 of 20} `(cohort x estimator)` pairs, with \textbf{6 Holm--Bonferroni-significant reductions} (MIT EC-SSM $-0.0301$, $p=1.18\times 10^{-19}$; MIT GBDT $-0.0232$, $p=4.31\times 10^{-4}$; MIT GPR $-0.0568$, $p=3.82\times 10^{-6}$; JU325 EC-SSM $-0.0262$, $p=4.09\times 10^{-3}$; JU325 Kalman $-0.0528$, $p=2.48\times 10^{-9}$; XJTU GPR $-0.0324$, $p=0.0317$) against only \textbf{1 significant loss} (JU325 Mat\'ern GPR, $+0.0315$, $p=7.92\times 10^{-3}$, where sparse non-parametric extrapolation destabilizes uncertainty).
+\item \textbf{Resolving the MIT & XJTU Weaknesses Without Losing JU325:} MK-RCS v2 lowers cost over v1 in \textbf{13 of 20} pairs (4 Holm-significant: MIT Kalman $0.0877\rightarrow 0.0542$ at 0.00\% FS, $p=2.29\times 10^{-4}$; MIT GBDT $0.1213\rightarrow 0.1022$, $p=9.92\times 10^{-4}$; XJTU EC-SSM $0.0811\rightarrow 0.0754$ at 0.00\% FS, $p=6.31\times 10^{-5}$; CALCE GPR $0.3820\rightarrow 0.3568$, $p=5.86\times 10^{-3}$). Simultaneously, JU325 multi-step risk gains hold intact ($0.1513$ at $0.49\%$ FS vs.\ Fixed-T $0.2745$), placing MIT EC-SSM (17.9\,h, 0.09\% FS) and JU325 Kalman (20.6\,h, 0.23\% FS) directly onto cohort Pareto frontiers.
+\end{itemize}
+
+\subsection{Mechanistic Ablations, Shift Holdouts, and Stress Tests}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{STAGE_3_ABLATIONS_AND_ROBUSTNESS.png}
+\caption{Causal mechanism ablations (A--H across 6,672 cell runs), true held-out temperature/batch/protocol shifts, frozen-seed degradation perturbations, and 13-scenario re-tuned cost robustness.}
+\label{fig:stage3}
+\end{figure*}
+
+Fig.~\ref{fig:stage3} summarizes eight mechanism ablations (`A` full v2 vs.\ disabling `B` modality gate, `C` reliability gate, `D` innovation gate, `E` passive fallback, `F` adaptive blind guard, `G` setting $H=1$, and `H` always v1):
+\begin{itemize}
+\item On \textbf{MIT}, disabling modality or reliability gates raises Kalman cost by $+0.0344$ ($p=4.82\times 10^{-5}$) and EC-SSM cost by $+0.1243$, while removing innovation rejection costs $+0.0057$ by exposing late-life knees to optimistic proxy spikes.
+\item On \textbf{XJTU} EC-SSM, disabling passive telemetry fallback costs $+0.0050$ ($p=4.18\times 10^{-4}$), and setting $H=1$ increases cost by $+0.0225$ ($+0.22\%$ FS).
+\item Under \textbf{true held-out NASA 24\,$^\circ$C temperature extrapolation} (trained only on 4\,$^\circ$C and 43\,$^\circ$C), MK-RCS v1 fails badly (`ec_ssm` cost 1.743, 13.7\% FS; `kalman` 0.969, 7.6\% FS); v2 histogram-cluster OOD detection cuts EC-SSM cost by \textbf{84\%} to \textbf{0.278} (0.4\% FS) and Kalman to \textbf{0.232} (0.7\% FS). On MIT leave-one-batch-out (`2018-02-20`), Kalman improves ($0.345 \rightarrow 0.298$), though EC-SSM (`0.511` vs.\ UNC `0.175`) confirms that extreme unseen rapid-knee domain shifts remain challenging without batch-matched calibration.
+\item Across \textbf{frozen-seed signal degradations} (up to 2$\times$ noise, 3-step delay, 40\% random dropout, 3-step contiguous dropout), v2 strictly improves or matches v1 on MIT and JU325 (e.g., MIT 2$\times$ noise: $0.082$ at $0.13\%$ FS vs.\ v1 $0.170$ at $1.16\%$ FS). Importantly, testing zero quick-test runtime availability (`quick_unavailable_0pct`) exposed a boundary defect on sparse JU325 ($0.170 \rightarrow 0.563$, $3.91\%$ FS), where disabling `can_quick` and `can_res` causes step telemetry checks to misclassify multi-month gaps as passive dense monitoring. Across \textbf{13 re-tuned cost scenarios} ($c_{\mathrm{FS}}\in\{4,8,12,20,30\}$, $m_{\mathrm{test}}\in\{0.5,1,2\}$), inner-tuned MK-RCS v2 beats or ties `Val-Static` in 7--9 of 10 `(cohort x {ec_ssm, kalman})` pairs across 11/13 scenarios.
+\end{itemize}
+
+\subsection{EV Operational Dwell Economics & Break-Even Analysis}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{STAGE_4_EV_OPERATIONAL_ECONOMICS.png}
+\caption{Empirical `TUMFTM` dwell fit rates across 2,510 EV stop events, Scenario C operational cost, and closed-form downtime break-even boundaries.}
+\label{fig:stage4}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{High-Utilization Fleet EV Scenario C (EC-SSM, $W=0.35$\,h, $w_{\mathrm{dt}}=0.75/\mathrm{h}$)}
+\label{tab:evops}
+\scriptsize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Cohort & Fixed-T (Unav.) & Val-Stat (Unav.) & \textbf{MK-RCS v2 (Unav.)} & Break-Even $w_{\mathrm{dt}}^\star$ vs Val-Stat \\
+\midrule
+JU325 & 0.583 (22.5\,h) & 0.425 (16.0\,h) & \textbf{0.379} (16.3\,h) & Dominant $\forall w_{\mathrm{dt}}\ge 0$ \\
+MIT & 0.490 (25.3\,h) & 0.534 (32.5\,h) & \textbf{0.253} (13.6\,h) & Dominant $\forall w_{\mathrm{dt}}\ge 0$ \\
+NASA & 0.530 (38.3\,h) & 0.368 (42.5\,h) & \textbf{0.349} (42.6\,h) & Dominant $\forall w_{\mathrm{dt}}\ge 0$ \\
+XJTU & 0.514 (29.4\,h) & \textbf{0.465} (32.7\,h) & 0.490 (35.0\,h) & VOI static dominates passive \\
+CALCE & \textbf{0.828} (29.5\,h) & 1.171 (80.3\,h) & 1.175 (80.8\,h) & Fixed-T wins $w_{\mathrm{dt}}>0.146/\mathrm{h}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:evops} and Fig.~\ref{fig:stage4} demonstrate operational transferability under high-utilization fleet availability pressure ($W=0.35$\,h turnaround). On JU325, MIT, and NASA, MK-RCS v2 strictly dominates `Fixed-T` and `Val-Static` for \emph{all} non-negative downtime penalties $w_{\mathrm{dt}} \ge 0$, cutting MIT high-utilization cost by 52.6\% vs.\ `Val-Static` (`0.534 -> 0.253`) and saving 18.9 unavailable hours/cell by shifting reliance from full RPTs onto dwell-fitting fast checks. Conversely, on CALCE ($N=18$), Fixed-Time outperforms risk-constrained scheduling when $w_{\mathrm{dt}} > 0.328/\mathrm{h}$ due to elevated reference confirmation rates on noisy short trajectories.
+
+\subsection{External 21-Pack LOPO Generalization and Supervisory SIL}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{STAGE_5_MULTIPACK_AND_SIL.png}
+\caption{External leave-one-pack-out (LOPO) generalization across 21 independent packs (Zenodo 20132842) and supervisory SIL execution timing.}
+\label{fig:stage5}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{External Leave-One-Pack-Out (LOPO) Validation on 21 Packs (`Zenodo 20132842`) & CORA WLTP Case Study}
+\label{tab:packs}
+\scriptsize
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Suite ($h_{\mathrm{crit}}$, $N$) & Estimator & Fixed-T & Val-Stat & MK-RCS v1 & \textbf{MK-RCS v2} \\
+\midrule
+\multirow{2}{*}{6 Lab Packs (0.85, 6)} & EC-SSM & 0.2527 (0.00) & 0.2424 (0.38) & 0.3389 (1.89) & \textbf{0.1875} (0.76) \\
+ & Kalman & 0.1314 (0.00) & 0.1469 (0.38) & 0.2923 (1.52) & \textbf{0.0716} (0.00) \\
+\midrule
+\multirow{2}{*}{15 Field Packs (0.90, 15)} & EC-SSM & 0.8769 (0.45) & 0.3077 (0.00) & 0.3120 (0.00) & \textbf{0.3024} (0.00) \\
+ & Kalman & 0.4496 (0.91) & 0.2914 (0.76) & \textbf{0.2655} (0.15) & \textbf{0.2663} (0.76) \\
+\midrule
+CORA WLTP (0.90, 1) & EC-SSM & 0.9993 (4.41) & 0.4638 (1-VOI) & 0.5588 (1.47) & \textbf{0.5235} (1.47) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As detailed in Table~\ref{tab:packs} and Fig.~\ref{fig:stage5}, on the 6-pack ESS/PBS LOPO benchmark---where uncalibrated cell-spread proxies misguide v1---MK-RCS v2 reduces EC-SSM cost by 44.7\% (`0.3389 -> 0.1875`) and achieves \#1 performance overall with Kalman Drift (`0.0716`, 0.00\% FS vs.\ v1 `0.2923` and `Val-Static` `0.1469`). Across the 15 retained 416S LFP field packs, EC-SSM MK-RCS v2 achieves the lowest cost (`0.3024`, 0.00\% FS vs.\ `Fixed-T` `0.8769`) while preserving passive safety. On the separate CORA 3P12S single-pack WLTP case study, v2 eliminates spurious imbalance quick checks ($7.35\% \rightarrow 0.00\%$) and lowers cost vs.\ v1 (`0.5588 -> 0.5235`). Host-CPU supervisory SIL execution across 961 packets (including 307 missing-IR frames and missingness interlocks) records mean latencies of 11.36--12.44\,ms, P99 latencies of 17.12--19.09\,ms ($\le 50$\,ms budget across all 4 estimators), and 2.49--2.54\,KiB serialized state models (411.3\,KiB GBDT), requiring only 392--399\,KiB streaming RAM.
+
+\section{Operating Boundaries and Limitations}
+This empirical record defines clear deployment guidance and scope boundaries:
+\begin{enumerate}
+\item \textbf{When MK-RCS v2 Is Warranted vs.\ Unnecessary:} Deploy MK-RCS v2 when vehicles or stationary packs exhibit sparse, irregular reference intervals alongside intermittent quick checks or temperature distribution shifts (JU325, MIT, NASA, 6-pack ESS/PBS). When continuous passive telemetry is dense and no fast test modality exists (XJTU NCM), myopic one-step VOI (`0.0675`) suffices cleanly without multi-step QMC overhead.
+\item \textbf{Fallback Fragility Under Total Modality Loss:} As shown by `quick_unavailable_0pct` stress testing, disabling all runtime quick channels without hysteresis triggers passive fallback on sparse calendar intervals (`JU325 0.170 -> 0.563`), highlighting the need for cadence-aware minimum exposure hysteresis in next-generation controllers.
+\item \textbf{Offline Dataset & Hardware Scope Constraints:} MIT trajectories are reproduced deterministically from the audited cleaned derivative (rather than locally re-downloading the 10.87\,GB raw archive); CALCE comprises only $N=18$ cells with wide confidence intervals; field LFP pack capacity reflects weakest-cell grid telemetry rather than controlled RPTs; and host-CPU supervisory SIL measurements do not substitute for embedded microcontroller qualification or physical BMS hardware-in-the-loop (HIL) validation.
+\end{enumerate}
+
+\section{Conclusion}
+Regime-aware modality gating turns battery diagnostic scheduling from an over-confident single policy into a safe, causally adaptive supervisory controller. Without dataset identifiers or test-fold calibration leakage, MK-RCS v2 improves upon a validation-selected static policy across 14 of 20 cohort--estimator evaluations, resolves MIT proxy noise and NASA temperature extrapolation failures, preserves sparse-RPT gains, aligns quick diagnostics with real EV dwell histograms, and transfers cleanly across 21 external multi-cell packs within supervisory latency budgets.
+
+\begin{thebibliography}{99}
+
+\bibitem{severson2019data}
+K.~A. Severson \emph{et al.}, ``Data-driven prediction of battery cycle life before capacity degradation,'' \emph{Nature Energy}, vol.~4, no.~5, pp.~383--391, 2019.
+
+\bibitem{attia2020closed}
+P.~M. Attia \emph{et al.}, ``Closed-loop optimization of fast-charging protocols for batteries with machine learning,'' \emph{Nature}, vol.~578, pp.~397--402, 2020.
+
+\bibitem{lam2024calendar}
+V.~Lam \emph{et al.}, ``A decade of insights: Delving into battery calendar aging trends and implications,'' \emph{Joule}, 2024, Dataset DOI: 10.17605/OSF.IO/JU325.
+
+\bibitem{wang2024xjtu}
+F.~Wang \emph{et al.}, ``Physics-informed neural network for lithium-ion battery degradation stable modeling and prognosis,'' \emph{Nature Communications}, vol.~15, art.~4332, 2024, Dataset DOI: 10.5281/zenodo.10963339.
+
+\bibitem{wikner2024rpt}
+E.~Wikner and J.~Lesser, ``Accelerated lithium-ion battery cycle lifetime testing by condition-based reference performance tests,'' \emph{Measurement: Energy}, vol.~4, art.~100019, 2024.
+
+\bibitem{kroger2025experimental}
+T.~Kr\"oger, S.~Maisel, G.~Jank, K.~Abo Gamra, T.~Brehler, and M.~Lienkamp, ``Comparing experimental designs for parameterizing semi-empirical and deep learning-based lithium-ion battery aging models,'' \emph{Journal of Energy Storage}, vol.~106, art.~114702, Jan.~2025.
+
+\bibitem{prakash2027boed}
+N.~Prakash, A.~Chakraborty, M.~Hassanaly, P.~Gasper, P.~Weddle, and K.~Harrison, ``Cost-aware sequential Bayesian optimal experimental design for lithium-ion battery life testing,'' \emph{Journal of Power Sources}, vol.~697, art.~241525, 2027 (available online 2026).
+
+\bibitem{gibbs2021aci}
+I.~Gibbs and E.~J. Cand\`es, ``Adaptive conformal inference under distribution shift,'' in \emph{Proc.\ Advances in Neural Information Processing Systems (NeurIPS)}, 2021.
+
+\bibitem{delavega2025scientific}
+J.~de~la~Vega~Hern\'andez, J.~A. Ortega-Redondo, and J.-R. Riba, ``Lithium-ion battery pack cycling dataset with CC-CV charging and WLTP/constant discharge profiles,'' \emph{Scientific Data}, vol.~12, art.~1942, 2025, DOI: 10.1038/s41597-025-06229-5 (CORA DOI: 10.34810/data2395).
+
+\bibitem{zenodo20132842pack}
+``Resolving inter-cell heterogeneity to mitigate degradation amplification in battery packs,'' Zenodo Data Repository, DOI: 10.5281/zenodo.20132842.
+
+\bibitem{tumftm2024uds}
+Chair of Automotive Technology (FTM), Technical University of Munich, ``TUMFTM Electric Vehicle UDS Field Usage Dataset,'' GitHub Repository: \url{https://github.com/TUMFTM/electric-vehicle-uds-dataset}.
+
+\bibitem{liu2025multimodal}
+H.~Liu \emph{et al.}, ``Multimodal state-of-health estimation framework for real-world electric vehicle fleets,'' \emph{Nature Communications}, 2025, DOI: 10.1038/s41467-025-56485-7.
+
+\end{thebibliography}
+
+\end{document}

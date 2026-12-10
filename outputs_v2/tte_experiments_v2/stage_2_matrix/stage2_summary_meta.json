@@ -1,0 +1,13 @@
+{
+  "elapsed_seconds": 592.8888601999934,
+  "n_cell_policy_rows": 11676,
+  "expected_rows_417x4x7": 11676,
+  "v1_preserved_policy_max_cost_diff": 8.881784197001252e-16,
+  "n_summary_rows": 140,
+  "n_paired_stat_rows": 120,
+  "v2_beats_v1_count_out_of_20": 13,
+  "v2_sig_beats_v1_out_of_20": 4,
+  "v2_beats_val_static_out_of_20": 14,
+  "v2_sig_beats_val_static_out_of_20": 6,
+  "v2_sig_worse_than_val_static_out_of_20": 1
+}

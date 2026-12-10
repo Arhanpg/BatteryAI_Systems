@@ -1,0 +1,8 @@
+{
+  "elapsed_seconds": 2678.9833676000126,
+  "n_ablation_cell_rows": 6672,
+  "n_ablation_paired_rows": 70,
+  "n_degradation_summary_rows": 144,
+  "n_shift_holdout_rows": 156,
+  "n_cost_sensitivity_summary_rows": 780
+}

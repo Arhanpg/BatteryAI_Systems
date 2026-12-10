@@ -908,26 +908,6 @@ class LinearKalmanDriftV2(BaseEstimatorV2):
     def fit(self, train_trajs: Sequence[CausalCellTrajectoryV2]) -> LinearKalmanDriftV2:
         self.exp_params = fit_causal_exposure_v2(train_trajs)
         self.quick_model.fit(train_trajs, self.exp_params)
-        self.knee_prior = KneeHazardPrior.fit(train_trajs, self.exp_params)
-        self.conformal_n_cal_cells_ = len(train_trajs)
-        self.small_cohort_warning_ = len(train_trajs) < 15
-
-        slopes, res = [], []
-        for tr in train_trajs:
-            D = np.cumsum(compute_causal_exposure_v2(tr, self.exp_params))
-            span = max(float(D[-1] - D[0]), 1e-4)
-            sl = (tr.h_true[-1] - tr.h_true[0]) / span
-            slopes.append(sl)
-            res.extend(np.abs(np.diff(tr.h_true) - sl * np.diff(D)) / np.sqrt(np.maximum(np.diff(D), 1e-4)))
-        self.r0_mean_ = float(np.clip(np.median(slopes), -6.0, -0.01))
-        self.r0_std_ = float(np.clip(np.std(slopes) + 0.05, 0.05, 2.0))
-        self.q_h_ = float(np.clip(np.sqrt(np.mean(np.square(res))) if res else 0.02, 0.010, 0.20))
-        self.q_r_ = float(np.clip(max(0.75 * self.r0_std_, 0.10), 0.10, 1.5))
-        return self
-
-    def fit(self, train_trajs: Sequence[CausalCellTrajectoryV2]) -> LinearKalmanDriftV2:
-        self.exp_params = fit_causal_exposure_v2(train_trajs)
-        self.quick_model.fit(train_trajs, self.exp_params)
         self.res_only_model.fit(train_trajs, self.exp_params)
         self.knee_prior = KneeHazardPrior.fit(train_trajs, self.exp_params)
         self.conformal_n_cal_cells_ = len(train_trajs)

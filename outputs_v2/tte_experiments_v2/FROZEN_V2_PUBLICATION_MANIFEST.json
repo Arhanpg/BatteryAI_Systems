@@ -1,0 +1,290 @@
+{
+  "program": "BatteryAI_Systems_IEEE_TTE_V2",
+  "protocol_id": "TTE_OFFLINE_STRENGTHENING_V1_2026_12_08",
+  "config_sha256": "0aae56585c7cb06b2cfeb31839663819c3dcdaeabcbefa00268f3bdd9f5e7e79",
+  "generated_utc": "2026-12-10T08:02:17Z",
+  "n_tracked_files": 56,
+  "total_tracked_bytes": 10618435,
+  "files": [
+    {
+      "path": "configs_v2/tte_experiments/TTE_EXPERIMENT_CONFIG.json",
+      "bytes": 4227,
+      "sha256": "0aae56585c7cb06b2cfeb31839663819c3dcdaeabcbefa00268f3bdd9f5e7e79"
+    },
+    {
+      "path": "src_v2/tte_v2/__init__.py",
+      "bytes": 75,
+      "sha256": "fce2313c594845a5b8a407f0f4fa91f17b3f7ab170470dcf0ab23e7120c794e8"
+    },
+    {
+      "path": "src_v2/tte_v2/generate_architecture_fig1.py",
+      "bytes": 10302,
+      "sha256": "7c455932ea8352feba646e48a82701bdb9607d7624b0c655ee2ed3e632b85278"
+    },
+    {
+      "path": "src_v2/tte_v2/regime_scheduler.py",
+      "bytes": 33792,
+      "sha256": "1b72a14217c9250ed12097d6dbda3e16fceca14eb35192654ab402fb6f99874e"
+    },
+    {
+      "path": "src_v2/tte_v2/run_all_v2_stages.py",
+      "bytes": 5966,
+      "sha256": "22627b4466b0d91252015b832b97561f54ee6b21ebbda339b509e9eab5e6ba57"
+    },
+    {
+      "path": "src_v2/tte_v2/stage2_matrix_v2.py",
+      "bytes": 26325,
+      "sha256": "c3a9ccd2d607c1724a5082ae996818b64075938c34c9d8560773dfa2583849ea"
+    },
+    {
+      "path": "src_v2/tte_v2/stage3_ablations_robustness_v2.py",
+      "bytes": 37592,
+      "sha256": "b28dbf39116762f05055f86121a5a01522a5fa1672f903da8766dfc1385f086e"
+    },
+    {
+      "path": "src_v2/tte_v2/stage4_ev_operational_economics.py",
+      "bytes": 16789,
+      "sha256": "c1e8c0d7f369e6f7984a9bb523971dfc0c159a9290c91dbd08f158d8a0b2270c"
+    },
+    {
+      "path": "src_v2/tte_v2/stage5_multipack_and_supervisory_sil.py",
+      "bytes": 31019,
+      "sha256": "e6e3ffb2aeed50140e3667b627567c39f3c0548ff5b93aef0fae0ecd3fb54f69"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_0_repro/EC_SSM_VS_KALMAN_ACTIVE_VS_PASSIVE_SUMMARY.csv",
+      "bytes": 3171,
+      "sha256": "2f044437d6c8a5401cb71e48f066e4d0ebd85bf31963a60269c83625e7a45fe9"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_0_repro/EC_SSM_VS_KALMAN_STEP_TRACE_ACTIVE.csv",
+      "bytes": 117735,
+      "sha256": "73189e3679d307f58881e7d06a8ef20e9b9c52642b1945aca156bde78ffbe199"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_0_repro/EC_SSM_VS_KALMAN_STEP_TRACE_PASSIVE.csv",
+      "bytes": 183024,
+      "sha256": "78581c8147ccc653d969863efe54cff601ab0d92204e11b94f64a09ce597b11f"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_0_repro/MANIFEST_CRLF_VS_LF_AUDIT.csv",
+      "bytes": 25916,
+      "sha256": "eed3e61790c3684446c971385ed3d416f45e32ef4371d8007b7b376bbe4fb840"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_0_repro/stage0_audit_summary.json",
+      "bytes": 580,
+      "sha256": "0e03de6d261ffe03c207b1a9a9fb682ff6729c3e06c23c166af3c643cc5e037a"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_2_matrix/ESTIMATOR_POLICY_V2_SUMMARY.csv",
+      "bytes": 44613,
+      "sha256": "338b57d57acd50f94f3d3c78975c1926769f144beac906dbdde895cb45b153cb"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_2_matrix/frozen_gates_v2.json",
+      "bytes": 201003,
+      "sha256": "f575b81fc4c793521169d785f323a6afa2aa6248f2c90c66fb78a813f08ac39d"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_2_matrix/FULL_V2_4_ESTIMATOR_7_POLICY_RESULTS.csv",
+      "bytes": 5172002,
+      "sha256": "9be51c9f41f0170e454a579d0098b8339a9c3f87032623fe85edac55faf11978"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_2_matrix/NESTED_GATE_SELECTIONS_V2.csv",
+      "bytes": 16277,
+      "sha256": "23cb5fc59822de9dbef84aad3cdb7beb399b6d1a3122371efbb6668941814498"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_2_matrix/PAIRED_STATISTICAL_TESTS_V2.csv",
+      "bytes": 32217,
+      "sha256": "9b3632d2dd878ad315fc9b7ce00e674f22ba955504910c2b15f29923ffb0669f"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_2_matrix/PARETO_FRONTIER_V2_BY_COHORT.csv",
+      "bytes": 46926,
+      "sha256": "ca830a6772d78649d0352ec4045597628fa638350134cc113eba6592d3e7d9fd"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_2_matrix/stage2_summary_meta.json",
+      "bytes": 423,
+      "sha256": "1feb7255631dac24bc1aba2a8b5ab18416dd51514edbf8e3b3675a66893135d2"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_2_matrix/STAGE_2_V2_MATRIX_AND_PARETO.png",
+      "bytes": 358699,
+      "sha256": "2f38aac82ab67a8b9c783c6fbf70afa930ae95c1ba1b200f05a4c6f5d3fee2ae"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_3_robustness/stage3_summary_meta.json",
+      "bytes": 218,
+      "sha256": "a7925591ce8928833f8114a09d95aebbb62ea45f9491283a8714d2f72d9657e1"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_3_robustness/STAGE_3_ABLATIONS_AND_ROBUSTNESS.png",
+      "bytes": 350424,
+      "sha256": "f489da40f1b0b2d8a6d938307936894286347971f51a5f58d14f3845c7eff16c"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_3_robustness/V2_ABLATION_8CONFIG_CELL_LEVEL.csv",
+      "bytes": 2296253,
+      "sha256": "9f37ecedf9755bec034c8857e5ecf9c6a1604449ebff63dc5e12935ece1a6581"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_3_robustness/V2_ABLATION_8CONFIG_SUMMARY.csv",
+      "bytes": 17175,
+      "sha256": "57739127811be533afac45589629f328a6f6a93b0fbaab1fc8675de63012a170"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_3_robustness/V2_ABLATION_PAIRED_TESTS.csv",
+      "bytes": 9931,
+      "sha256": "30756266c2266d905be8ac557e1fc59f6928d7154e53638a420ba3660fb12210"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_3_robustness/V2_COST_SENSITIVITY_13SCENARIOS.csv",
+      "bytes": 93218,
+      "sha256": "20d9266bfd35402eb98da9ff0925424dc15ef1071cb69d8114b317fde380147b"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_3_robustness/V2_DISTRIBUTION_SHIFT_HOLDOUTS.csv",
+      "bytes": 33776,
+      "sha256": "78e665d1c9b54756e8c95f5e662d7e480c85286f859bf4119ecf4d67b36d0714"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_3_robustness/V2_MEASUREMENT_DEGRADATION_STRESS.csv",
+      "bytes": 20530,
+      "sha256": "2f1dcfb675d619766f31bde42dbf47b82f3c78d8004f8462fd17970d539b460a"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_4_ev_ops/EV_DOWNTIME_BREAKEVEN_BOUNDARIES.csv",
+      "bytes": 4248,
+      "sha256": "658094a95ac00b9e17865e3e62b74537f56c7f1bf5e1d202e509b8e019af95d6"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_4_ev_ops/EV_OPERATIONAL_SCENARIO_RESULTS.csv",
+      "bytes": 54028,
+      "sha256": "a929c8a17e3a38c65aa5b586b98889f8d394c32ade0bd86150e17c96704f9cc9"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_4_ev_ops/stage4_summary_meta.json",
+      "bytes": 194,
+      "sha256": "ff9e0e547e67b3cbd5ca5802c9d6fc9707f37214d06dad40a42f671adb57170b"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_4_ev_ops/STAGE_4_EV_OPERATIONAL_ECONOMICS.png",
+      "bytes": 161162,
+      "sha256": "69300919994ae6a4c9c4a986169677ef7b4f43defaad41ae1cb699492d62881d"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_4_ev_ops/TUMFTM_EMPIRICAL_DWELL_PROFILES.csv",
+      "bytes": 2279,
+      "sha256": "6a100e7f7e4bb722e6b4b76b7700b3bf2417aef5ada36ba28a944d99c9d2aa40"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_5_multipack_sil/CORA_1PACK_WLTP_V2_CASE_STUDY.csv",
+      "bytes": 2639,
+      "sha256": "b3e9b100682d2e0fcab50c30645f67a9a09f35290c322213438519597e64ea96"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_5_multipack_sil/MULTI_PACK_LOPO_RESULTS.csv",
+      "bytes": 101128,
+      "sha256": "7bce4887ccb13f481b8b0fd0c1cac0563f640487258aa5fa90b3654daa9ee820"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_5_multipack_sil/MULTI_PACK_LOPO_SUMMARY.csv",
+      "bytes": 4586,
+      "sha256": "30af3bd3907ab728f15e30f8de7b5111763dd241ede6b39cfc92344c058c57e0"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_5_multipack_sil/stage5_summary_meta.json",
+      "bytes": 304,
+      "sha256": "640cce7c755f1533430ef946b405e20788a10693ffb11fe21d245994a994de41"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_5_multipack_sil/STAGE_5_MULTIPACK_AND_SIL.png",
+      "bytes": 180317,
+      "sha256": "8b4fe468f07ff0e707f5f5d38699ed811c480cd2caa2fff6bd638e516a0374ea"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_5_multipack_sil/SUPERVISORY_SIL_BENCHMARK.csv",
+      "bytes": 1590,
+      "sha256": "5d1adb7aff7d989eee868bf53b9c8d6180e82fee5301b7958349a41075e3d46b"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_5_multipack_sil/supervisory_sil_ec_ssm.json",
+      "bytes": 889,
+      "sha256": "03c78606bea2354fe5a720c9a74e02895eba38e87ec6af4c64adc13114d54606"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_5_multipack_sil/supervisory_sil_gbdt_oof_conformal.json",
+      "bytes": 901,
+      "sha256": "81fa3d479d726008b53f407b18810feaec828dd8f6208e907104aef4e0253396"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_5_multipack_sil/supervisory_sil_kalman_drift.json",
+      "bytes": 894,
+      "sha256": "1c42b3f5f4a62fc44e062df7c8f64067fb949ac78d3d3c995817e701513068dc"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_5_multipack_sil/supervisory_sil_matern_gpr.json",
+      "bytes": 890,
+      "sha256": "b6b52782cb1dbdea73cb6f8bd3c50544279a54620b083602c431da5df6f679de"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_5_multipack_sil/ZENODO_20132842_22PACK_AUDIT.csv",
+      "bytes": 2482,
+      "sha256": "f2b551f54b295c518bd950b564dcad72e463f1092fde37c872d44fc2b4dbfa62"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_5_multipack_sil/ZENODO_20132842_ARCHIVE_PROVENANCE.csv",
+      "bytes": 1629,
+      "sha256": "18f988660eb31ac1fd0d7b811cbbaffc1ee2d03ac3eb1ef6ce7bc14c40364d6f"
+    },
+    {
+      "path": "outputs_v2/tte_experiments_v2/stage_6_manuscript/FIG_1_SYSTEM_ARCHITECTURE_V2.png",
+      "bytes": 814707,
+      "sha256": "c006dc342f92359f874b5aa92728d7625eb266ad9ea15f46846f0a5e7b6b7307"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY_V2/ieee_tte_v2_manuscript.tex",
+      "bytes": 44020,
+      "sha256": "7c087cfd9afb804c0ed820d4d8cf8b4e10db9e47b23b9cdd3e0317f4c319646c"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY_V2/MANUAL_VERIFICATION_REGISTER_V2.md",
+      "bytes": 6683,
+      "sha256": "aeada3394efc82bf4e99552d647bc4cd7a38741c0c4c014cb9b24e5c3aa0418c"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY_V2/STAGE_0_REPRODUCIBILITY_AND_EQUIVALENCE_AUDIT.md",
+      "bytes": 6899,
+      "sha256": "5651ed76bfa6b0f3ed35e4b7b62a13e789530e30bf4dab683d77882ec72c1f92"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY_V2/STAGE_1_AND_STAGE_2_V2_REPORT.md",
+      "bytes": 9658,
+      "sha256": "8482cb675512dc9a3f3ad041342c5f802385fc9107477ced2d37738780f00edc"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY_V2/STAGE_3_ABLATIONS_AND_ROBUSTNESS_REPORT.md",
+      "bytes": 6733,
+      "sha256": "0eb7a253cb01a112576bc3e928c3129beef607a89272e9cd6f925728a74f6e72"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY_V2/STAGE_4_EV_OPERATIONAL_REPORT.md",
+      "bytes": 5628,
+      "sha256": "a7b2a4fb595577f6f2d29bd0f6bc4e37d2a0752fddfc34ee295d4ad31718bbcf"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY_V2/STAGE_5_MULTIPACK_AND_SIL_REPORT.md",
+      "bytes": 6699,
+      "sha256": "67920debb3062015c2025de410bd40c5fb761fc5d0713272b72037aeab681dc7"
+    },
+    {
+      "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY_V2/TTE_V2_MANUSCRIPT_READINESS.md",
+      "bytes": 7050,
+      "sha256": "c71efb2b5701fd33743a3f8fec5801804f61b7f0d460b88611ba7745855cec18"
+    }
+  ]
+}

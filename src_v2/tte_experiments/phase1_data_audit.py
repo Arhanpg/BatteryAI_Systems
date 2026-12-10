@@ -486,7 +486,7 @@ def run_phase1_audit(project_root: Path, data_root: Path, check_mit_remote: bool
     out_dir.mkdir(parents=True, exist_ok=True)
 
     sha_df = build_sha256_manifest(project_root, data_root)
-    sha_df.to_csv(out_dir / "sha256_manifest.csv", index=False)
+    sha_df.to_csv(out_dir / "sha256_manifest.csv", index=False, lineterminator="\n")
 
     mit_audit = audit_mit_three_layers(project_root, data_root)
     if check_mit_remote:

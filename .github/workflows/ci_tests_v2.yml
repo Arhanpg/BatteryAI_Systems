@@ -22,9 +22,13 @@ jobs:
       - name: Install scientific dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install numpy scipy pandas pyarrow scikit-learn matplotlib h5py torch --extra-index-url https://download.pytorch.org/whl/cpu
+          pip install numpy scipy pandas pyarrow scikit-learn matplotlib h5py "requests>=2.31,<3.0" torch --extra-index-url https://download.pytorch.org/whl/cpu
 
-      - name: Run v2 & Confirmatory A2 Test Suite (Prefix-Invariance, OOF Conformal, SIL, Gates)
+      - name: Verify pack-validation requests import
+        run: |
+          python -c "import requests; from src_v2.pack_validation import wltp_pack_loader; print('requests:', requests.__version__, 'pack_loader: OK')"
+
+      - name: Run v2 & Confirmatory TTE Verification Suite
         run: |
           python -m unittest discover -s tests_v2 -p "test_*.py" -v
           python -m unittest tests.test_measurement_semantics_gate12_raw -v

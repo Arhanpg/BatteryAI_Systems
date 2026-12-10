@@ -1,0 +1,13 @@
+{
+  "n_cells_audited_in_v1_passive_metrics": 417,
+  "v1_passive_mae_max_abs_diff_across_all_417_cells": 3.3306690738754696e-16,
+  "v1_passive_width95_median_abs_diff": 0.07881911756662296,
+  "v1_passive_width95_max_abs_diff": 0.5964938443592355,
+  "v1_passive_cov95_cells_differing": 125,
+  "n_representative_cells_step_traced": 10,
+  "passive_trace_max_mean_diff": 1.942890293094024e-16,
+  "passive_trace_max_sigma_diff": 0.21261694914229964,
+  "active_trace_max_mean_diff": 0.25760198599534834,
+  "n_manifest_files_with_windows_crlf": 8,
+  "n_manifest_csv_files_with_crlf": 0
+}

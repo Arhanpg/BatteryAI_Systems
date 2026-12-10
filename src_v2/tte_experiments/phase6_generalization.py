@@ -174,7 +174,7 @@ def run_computational_sil_benchmark(cohorts: dict[str, Any], out_dir: Path, seed
             }
         )
     df = pd.DataFrame(rows)
-    df.to_csv(out_dir / "COMPUTATIONAL_BENCHMARK_RESULTS.csv", index=False)
+    df.to_csv(out_dir / "COMPUTATIONAL_BENCHMARK_RESULTS.csv", index=False, lineterminator="\n")
     return df
 
 
@@ -296,7 +296,7 @@ def run_phase6_generalization(project_root: Path) -> dict[str, Any]:
             )
 
     df_gen = pd.DataFrame(gen_rows)
-    df_gen.to_csv(out_dir / "GENERALIZATION_RESULTS.csv", index=False)
+    df_gen.to_csv(out_dir / "GENERALIZATION_RESULTS.csv", index=False, lineterminator="\n")
 
     print("[Phase 6] Running Step 6.2 Unpooled Cross-Cohort Zero-Shot Transfer...", flush=True)
     mit_trajs = cohorts["MIT_CHARGE_QUICK"]["trajs"]
@@ -313,7 +313,7 @@ def run_phase6_generalization(project_root: Path) -> dict[str, Any]:
     ]:
         xfer_rows.extend(_eval_stress_split("cross_cohort_zero_shot", label, hg, tr_s, te_s, h_use, False, costs, seed_base, n_boot))
     df_xfer = pd.DataFrame(xfer_rows)
-    df_xfer.to_csv(out_dir / "CROSS_COHORT_TRANSFER_RESULTS.csv", index=False)
+    df_xfer.to_csv(out_dir / "CROSS_COHORT_TRANSFER_RESULTS.csv", index=False, lineterminator="\n")
 
     print("[Phase 6] Running Step 6.3 Host CPU SIL Benchmarks...", flush=True)
     df_sil = run_computational_sil_benchmark(cohorts, out_dir, seed_base=seed_base)

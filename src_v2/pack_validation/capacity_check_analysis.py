@@ -76,15 +76,15 @@ def run_phase5_pack_audit(
     df_cyc = pd.DataFrame(cyc_rows).sort_values("cycle_num").reset_index(drop=True)
     df_semi = pd.DataFrame(semi_rows).sort_values(["cycle_num", "block_id"]).reset_index(drop=True)
 
-    df_schema.to_csv(out_dir / "WLTP_PACK_SCHEMA.csv", index=False)
-    df_cyc.to_csv(out_dir / "WLTP_PACK_PROCESSED_SUMMARY.csv", index=False)
-    df_semi.to_csv(out_dir / "WLTP_PACK_SEMICYCLE_EVENTS.csv", index=False)
+    df_schema.to_csv(out_dir / "WLTP_PACK_SCHEMA.csv", index=False, lineterminator="\n")
+    df_cyc.to_csv(out_dir / "WLTP_PACK_PROCESSED_SUMMARY.csv", index=False, lineterminator="\n")
+    df_semi.to_csv(out_dir / "WLTP_PACK_SEMICYCLE_EVENTS.csv", index=False, lineterminator="\n")
 
     df_cap_audit = audit_capacity_check_events(df_semi, df_cyc)
-    df_cap_audit.to_csv(out_dir / "WLTP_PACK_CAPACITY_AUDIT_TABLE.csv", index=False)
+    df_cap_audit.to_csv(out_dir / "WLTP_PACK_CAPACITY_AUDIT_TABLE.csv", index=False, lineterminator="\n")
 
     df_feats = build_pack_decision_epochs(df_cyc, df_cap_audit)
-    df_feats.to_csv(out_dir / "WLTP_PACK_FEATURES.csv", index=False)
+    df_feats.to_csv(out_dir / "WLTP_PACK_FEATURES.csv", index=False, lineterminator="\n")
 
     valid_caps = df_cap_audit[df_cap_audit["is_valid_full_capacity_check"]].copy()
     gate_pass = bool(len(valid_caps) >= 10)
@@ -92,8 +92,8 @@ def run_phase5_pack_audit(
     if gate_pass:
         df_rep_trace, replay_meta = run_causal_pack_replay(df_feats, h_crit_branch=0.85)
         if len(df_rep_trace):
-            df_rep_trace.to_csv(out_dir / "WLTP_PACK_REPLAY_TRACE.csv", index=False)
-            pd.DataFrame(replay_meta["summary"]).to_csv(out_dir / "WLTP_PACK_REPLAY_RESULTS.csv", index=False)
+            df_rep_trace.to_csv(out_dir / "WLTP_PACK_REPLAY_TRACE.csv", index=False, lineterminator="\n")
+            pd.DataFrame(replay_meta["summary"]).to_csv(out_dir / "WLTP_PACK_REPLAY_RESULTS.csv", index=False, lineterminator="\n")
 
     # Render diagnostic pack figure (Imbalance, Resistance, Branch Capacity Evolution)
     fig, axes = plt.subplots(2, 2, figsize=(14.5, 8.8), dpi=220)
