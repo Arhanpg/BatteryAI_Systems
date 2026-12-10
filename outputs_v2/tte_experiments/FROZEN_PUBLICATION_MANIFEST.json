@@ -1,9 +1,9 @@
 {
   "protocol_id": "TTE_OFFLINE_STRENGTHENING_V1_2026_12_08",
   "config_sha256": "0aae56585c7cb06b2cfeb31839663819c3dcdaeabcbefa00268f3bdd9f5e7e79",
-  "generated_utc": "2026-12-09T12:18:57Z",
-  "n_tracked_files": 89,
-  "total_tracked_bytes": 21064711,
+  "generated_utc": "2026-12-10T06:35:07Z",
+  "n_tracked_files": 90,
+  "total_tracked_bytes": 21000953,
   "files": [
     {
       "path": "configs_v2/tte_experiments/TTE_EXPERIMENT_CONFIG.json",
@@ -17,8 +17,8 @@
     },
     {
       "path": "src_v2/scheduling_v2/estimators_v2.py",
-      "bytes": 56227,
-      "sha256": "5167774b3cb562d38ddc86eb93b419f020bd9b54a53753fb46012412d4c090d0"
+      "bytes": 55106,
+      "sha256": "80425608f271aebc121f0467b679b71840848f3ebe5770b9ff691e2b4f5d8ae3"
     },
     {
       "path": "src_v2/scheduling_v2/ju325_corrective_and_gate_d.py",
@@ -62,33 +62,38 @@
     },
     {
       "path": "src_v2/tte_experiments/phase1_data_audit.py",
-      "bytes": 29441,
-      "sha256": "eea8abcc537c3bd78473d136a8a2ecccbb318c250a9d5009061500b76afd746e"
+      "bytes": 29462,
+      "sha256": "d625725568eeacc0f2834dd9f00330dd3ca29f36c12501d920b88d67bb0be436"
     },
     {
       "path": "src_v2/tte_experiments/phase2_estimator_policy.py",
-      "bytes": 22198,
-      "sha256": "1f45a33dcdb8df458b762ffccbd525cd8e7d3d4cd727ee56e757dd80c8222634"
+      "bytes": 22366,
+      "sha256": "de43c8ab89f92bd5303ad876f988ab42d45a3af4cd73d0d986a0f0c0574830b5"
     },
     {
       "path": "src_v2/tte_experiments/phase3_cost_pareto.py",
-      "bytes": 24677,
-      "sha256": "822a29bac3f8654efead5a0c06a79636e0f18a9c8de53329a345ea068d69ae74"
+      "bytes": 24761,
+      "sha256": "cca7eda804c773baab127cc7acb044812f6dcf1cf2dc9e38dd5a354615e6f487"
     },
     {
       "path": "src_v2/tte_experiments/phase4_calibration_ablations.py",
-      "bytes": 33301,
-      "sha256": "c2e751c40633cb06ec99c1cba80bc9ffe36a0c0ea7f7af80b0f0206a94bcbf86"
+      "bytes": 33469,
+      "sha256": "dff096320ca7086279ca0b4709306b16e3fb3e19176e61d65f252755d8624773"
     },
     {
       "path": "src_v2/tte_experiments/phase6_generalization.py",
-      "bytes": 16684,
-      "sha256": "33c8318db34b15c900ace9aee14ef71810c7d37d0ab7e9e2bf5ab981f23c264e"
+      "bytes": 16747,
+      "sha256": "653db4385f7fbde5e0236c50e78a01d8fe3051f34a2f5e45e2fc13336b43104f"
     },
     {
       "path": "src_v2/tte_experiments/run_all_tte_phases.py",
       "bytes": 6129,
       "sha256": "06809ed851ccdab9e6cad0deb94b83c69ca12c305b559da7aa32c805aedcee39"
+    },
+    {
+      "path": "src_v2/tte_experiments/stage0_equivalence_and_repro.py",
+      "bytes": 11449,
+      "sha256": "0dff75ec4d57ef87fc3948a9eb77fe67df9bbd51f5128aec0ea909e23d1bb899"
     },
     {
       "path": "src_v2/pack_validation/__init__.py",
@@ -97,8 +102,8 @@
     },
     {
       "path": "src_v2/pack_validation/capacity_check_analysis.py",
-      "bytes": 9057,
-      "sha256": "cf7a6663eab26d515f4e62a79a7a74f9da443f783f41549aea59179708689053"
+      "bytes": 9204,
+      "sha256": "dc3395dfb0989dcd62be641fe4b0b908a8a4be92806b90f24c5f71b533c5eaa8"
     },
     {
       "path": "src_v2/pack_validation/pack_features.py",
@@ -117,53 +122,53 @@
     },
     {
       "path": "outputs_v2/tte_experiments/phase_1_data_audit/data_manifest.json",
-      "bytes": 110497,
-      "sha256": "78eb4d6d34c41601248b42a987f07ff3db5dc518658a452bb089097682f16ade"
+      "bytes": 107954,
+      "sha256": "985ae7c5e113fb170968bf2a55c40a30b58ab86ccd33becbbf2ec2204cdaa3c3"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_1_data_audit/mit_raw_reconstruction_audit.json",
-      "bytes": 5924,
-      "sha256": "52b156e18915398873ccbc64a66c0a4347f81ab2076e515d225ff71b72eb5111"
+      "bytes": 5781,
+      "sha256": "af66fabd20cf41edd266b4f45c757e3c40a1c0ade922cbe075c7562172f14d80"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_1_data_audit/reproducibility_audit_results.json",
-      "bytes": 2590,
-      "sha256": "c0ecc5675b2b6ce7f3357c65f07686055aecafb08594ae75e1d2300ee2d0a5f7"
+      "bytes": 2505,
+      "sha256": "40fe57e17ab88894b209d34140d74f3087bd1e73cb18e966cc40600ce71bf811"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_1_data_audit/sha256_manifest.csv",
-      "bytes": 5255,
-      "sha256": "b9d5a9d13c8718bf2769de7b33442e0234962f3a644f3f17d47c822370759cad"
+      "bytes": 5234,
+      "sha256": "2b91e14df043989d82fd4a0c25a51759bed4954fc4792ff477b8f98b37fae625"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/ESTIMATOR_POLICY_COMPARISON_SUMMARY.csv",
-      "bytes": 33637,
-      "sha256": "47e06dc4895d11878a0fabc5eb4f5a82e9fa5d542dc0dea63c2b85d20d8566c9"
+      "bytes": 33536,
+      "sha256": "2e0f3e976155b41e24cd65cf31b501a5612a4eff2d073f164a5d09dc4c6d05f5"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/ESTIMATOR_PREDICTION_METRICS.csv",
-      "bytes": 535563,
-      "sha256": "ca71bf99ec44abe14eb674bc6d917164432b6f03a4a3c07c44227980b4b788ab"
+      "bytes": 533894,
+      "sha256": "b1e45bfc5f573702f5701f113ee53d8e3a7fd29293b487a9cbff7f0c89fe3aa2"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/ESTIMATOR_PREDICTION_SUMMARY.csv",
-      "bytes": 5880,
-      "sha256": "72ddc9d9835c1e6fb8679fff9d73058018c72c95c6798f6bff424c91c43a64cf"
+      "bytes": 5859,
+      "sha256": "83870b94ff735fab941faa34c738584858f564f428810af46924c7c3738456e9"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/FULL_4_ESTIMATOR_5_POLICY_RESULTS.csv",
-      "bytes": 3640169,
-      "sha256": "50f8f25daf1660fb3a377c777e83d1e39d6875e0cd5c351a96792bd73a3f2c02"
+      "bytes": 3631828,
+      "sha256": "984e7c4a3b982e71cb72d7c718372a08d19a59fe7abf67b2ef14bf9d9d8c7444"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/NESTED_SELECTION_SUMMARY.csv",
-      "bytes": 6971,
-      "sha256": "88dad912f6a7876046e9d7e3fdd81be26363c12d2fc4b60632fda6189c3c2782"
+      "bytes": 6870,
+      "sha256": "ca5d2e72fcfae18fbfd50819df7d8da2f34b2bd17ad239feea32cb82689f2f0a"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/PAIRED_STATISTICAL_TESTS.csv",
-      "bytes": 22342,
-      "sha256": "cea872d1b2567f17b6d29329ab5aebbc1dd7e50a1cbdc108eea52b28237b06f8"
+      "bytes": 22261,
+      "sha256": "e902b96d295fb43b9f9ba647f687d69cd636d37405cd48c5944400813477af7a"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/PHASE_2_ESTIMATOR_AND_POLICY_MATRIX.png",
@@ -172,18 +177,18 @@
     },
     {
       "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/RANDOM_BASELINE_COMPARISON_VS_PRIOR_LEAKY.csv",
-      "bytes": 4591,
-      "sha256": "59bfaafead3f5d1558890a8e095673ccea5ab63bb98aee2e7a5a5edd5160ed51"
+      "bytes": 4570,
+      "sha256": "9d00565ebb1e830361da3a86dbe488e505e4bd94092c88f729405967de1b93d6"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/RANDOM_TRAIN_CALIBRATED_PER_SEED.csv",
-      "bytes": 7320871,
-      "sha256": "95ae30d496a344db3e985277461c40c9b1518633bdce0d64c9dab747884cb1b0"
+      "bytes": 7270830,
+      "sha256": "fd5cae2e96b03ccfacbc4a4a29a9c0aff5211c09068fef957bf42a5c921f709d"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_2_estimator_policy/RANDOM_TRAIN_CALIBRATED_PROBS.json",
-      "bytes": 68289,
-      "sha256": "c9ca40c8f7f210c97b7c74e8d61df028ba88766dac0e85ed27be6785d848d3f0"
+      "bytes": 66287,
+      "sha256": "98650a1c8caad2cec3266bacc28b14b9b050ab82c0e7ceb935cfdde83ce6cbb2"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_3_pareto_cost/COST_SENSITIVITY_HEATMAPS.png",
@@ -192,23 +197,23 @@
     },
     {
       "path": "outputs_v2/tte_experiments/phase_3_pareto_cost/COST_SENSITIVITY_RESULTS.csv",
-      "bytes": 372061,
-      "sha256": "c61766eeb6540d97cd0a79d598c7f370917dca944274bc512aee1f1029a42c20"
+      "bytes": 371084,
+      "sha256": "a8a8ca7ab96a06f1f76a353bacb0706cd6d96c18a642ba9642b9fde4de2604bb"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_3_pareto_cost/DIAGNOSTIC_COST_SWEEP.csv",
-      "bytes": 136447,
-      "sha256": "c72135b3d80f4aca5886fd150e365ec32116a1777c0d306e335d4fcf243ae37f"
+      "bytes": 136110,
+      "sha256": "a7988657ff2c7524323d069dbd1b642315cb7cc1dbd0cb9f2bc70e445e4d42a1"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_3_pareto_cost/FALSE_SAFE_PENALTY_SWEEP.csv",
-      "bytes": 152155,
-      "sha256": "782b002ffd0eaf2c09e85b59ec2bb842b54347ea07f49105678bb82572c32e74"
+      "bytes": 151754,
+      "sha256": "5471edacd09599b45ad5347dfba8a37dedd6e076b195c384a3add8d0c9b95f1c"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_3_pareto_cost/PARETO_FRONTIER_RESULTS.csv",
-      "bytes": 117575,
-      "sha256": "3121eb1088dc2cb82f32d9f5fbb10073bf098a113c3bcc3d65eb337e7e79e8ec"
+      "bytes": 117094,
+      "sha256": "706f8afb059b48c83ea274b316e17d9cdcefd54a11d721e53f35ae6adde81a40"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_3_pareto_cost/PARETO_FRONTIERS_BY_COHORT.png",
@@ -217,18 +222,18 @@
     },
     {
       "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/ABLATION_CONFIDENCE_INTERVALS.csv",
-      "bytes": 7397,
-      "sha256": "9a4e18082d4a0017ebe45d772794e5c6e688096301ed5525fce866d40c10ddd8"
+      "bytes": 7360,
+      "sha256": "5af38ae5749d94053fab56a7defa4d4a1caaf3debfb141d63593855426030530"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/ALGORITHM_ABLATION_CELL_LEVEL.csv",
-      "bytes": 1561854,
-      "sha256": "c93856fbf64f272bc1de8c443fe7b29c47a0469707122cb2b11a669e3b5af902"
+      "bytes": 1558137,
+      "sha256": "7ffc9f50f2539039bf206fb3122ef70adf73a084658c71a77a56b692bc2ba25e"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/ALGORITHM_ABLATION_RESULTS.csv",
-      "bytes": 9879,
-      "sha256": "c6c511b0e92f36ff2b493202c6dc9fd65de3e65b3ab094d4369a6ebffb337a21"
+      "bytes": 9842,
+      "sha256": "528d7193464a2604d32d5305381ca4c33b846081c2ae1b6c07eb5c1ad73f214a"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/CALIBRATION_DIAGNOSTIC_PLOTS.png",
@@ -237,8 +242,8 @@
     },
     {
       "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/CALIBRATION_SCHEDULING_IMPACT.csv",
-      "bytes": 7569,
-      "sha256": "19c1f08fe0367861120fbd57a9f1e97e656ece79078221acdbe73dde72b2ca70"
+      "bytes": 7528,
+      "sha256": "c0f8cb0b475bcfd20727d20c74d2668245707e04fcf963b3b7033ebdab9f700a"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/CELL_TRAJECTORY_CASE_STUDIES.png",
@@ -247,8 +252,8 @@
     },
     {
       "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/MIT_DISSECTION_RESULTS.csv",
-      "bytes": 13681,
-      "sha256": "5e0f6a4b792868aafeebb326fabf80f85fe095fb358ca202a055c78b7f32543a"
+      "bytes": 13620,
+      "sha256": "27cf96f9e0cbd7f4f983dc28fc05bed69c89b8b832afe36c30f2a10bf90b1444"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/PHASE_4_ABLATIONS.png",
@@ -257,23 +262,23 @@
     },
     {
       "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/RISK_CALIBRATION_RESULTS.csv",
-      "bytes": 3515,
-      "sha256": "f3df095fc117788c448d138961b454c71f3bc27d3af230ff772be77a2f6977bf"
+      "bytes": 3494,
+      "sha256": "5cdca266d3385208b9e7465e5b0ff60ed158fa56a46647e29616d089c56b0031"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/UNCERTAINTY_CALIBRATION_RESULTS.csv",
-      "bytes": 3672,
-      "sha256": "91c09454f0926aabcdcbd8664350808afb4a28739fdc723b64f4fb763db6d691"
+      "bytes": 3651,
+      "sha256": "e4cbde6157b47046271d3bb195395069cf015cc9f37589406b46e35dc246875e"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_4_calibration_ablations/XJTU_DISSECTION_RESULTS.csv",
-      "bytes": 2528,
-      "sha256": "853e673ae91516701e171c9bbcc48d4c8f40a6b338f2bd72bed0029524a25f1a"
+      "bytes": 2509,
+      "sha256": "7354dd25c61085aef3d35d640d6d5d7bd954901c9cd5800887d9e521b18840b2"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_5_wltp_pack/WLTP_PACK_CAPACITY_AUDIT_TABLE.csv",
-      "bytes": 104037,
-      "sha256": "ae3de11b87033f91ed4201cde6cb98f8ef7c9fd0016f61da9989b54bbe71159c"
+      "bytes": 103897,
+      "sha256": "b192c36391ea4034a7b2a09ba019dcde6e5a10751c44c19894d16838385f2d2f"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_5_wltp_pack/WLTP_PACK_CASE_STUDY_FIGURES/PHASE_5_WLTP_PACK_CASE_STUDY.png",
@@ -282,48 +287,48 @@
     },
     {
       "path": "outputs_v2/tte_experiments/phase_5_wltp_pack/WLTP_PACK_FEATURES.csv",
-      "bytes": 94724,
-      "sha256": "95325a2e7e49096f25dcb13cd5037fb748661c7f95799ce397463b96ec1e06e8"
+      "bytes": 94313,
+      "sha256": "08392d8e9a0660393f431cf5e64a82e33123b8eb60aaaaa647a7982b81aa059a"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_5_wltp_pack/WLTP_PACK_PROCESSED_SUMMARY.csv",
-      "bytes": 221295,
-      "sha256": "feb7061f37a1db7296bddad50f4bf8a21feb0e8b522ec8547dd6089565d93392"
+      "bytes": 220884,
+      "sha256": "afd6d86591f20e20ce389b8e4a2334250c116f2a7c49b312bc45bdd45d3dbbbc"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_5_wltp_pack/WLTP_PACK_REPLAY_RESULTS.csv",
-      "bytes": 797,
-      "sha256": "963a92e874a3505a1f0ad097ddd45696ea704e05d0717f28fa0da30a23bf4b1a"
+      "bytes": 793,
+      "sha256": "447bffc18193777504effc0b01247563f5f3f812b80629c582084ca8825ad0c4"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_5_wltp_pack/WLTP_PACK_REPLAY_TRACE.csv",
-      "bytes": 34899,
-      "sha256": "b3e44ffae166550970e1d76e85ffe744751c334fb2cf50a279a1e76bc7ebea4e"
+      "bytes": 34727,
+      "sha256": "1599d5f38990a407335fb95f88074234342948dc717ba93e69f66272195f71a1"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_5_wltp_pack/WLTP_PACK_SCHEMA.csv",
-      "bytes": 5077,
-      "sha256": "60b5e2ac5bce625682826c050f1c20fcdee60ff1414346144d4745f86a3aeb7a"
+      "bytes": 4944,
+      "sha256": "1013238fdbce60dd18b7365e33a8df2876aa57a27dbce4b97f2246c127f482ff"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_5_wltp_pack/WLTP_PACK_SEMICYCLE_EVENTS.csv",
-      "bytes": 994880,
-      "sha256": "47bc7e84bb17a67014f08ddee70f183b61b351f98e0bd9ad018fa6f15aba744c"
+      "bytes": 993055,
+      "sha256": "7c63ee1ad7f0a3b4c72e0977cf31f54084a9342f8427e471f2c8dc3d8e0b29da"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_6_generalization/COMPUTATIONAL_BENCHMARK_RESULTS.csv",
-      "bytes": 917,
-      "sha256": "31164b1f48e8a7a9ed91d2b3f16fbaeba7144a469682cff7415fd53586e94877"
+      "bytes": 912,
+      "sha256": "9fc881a7c76bb77f9909acdae177a0df8ed00e9ffb5bcb1b487a7133a5e4e843"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_6_generalization/CROSS_COHORT_TRANSFER_RESULTS.csv",
-      "bytes": 11678,
-      "sha256": "985d84fc796b141a938f411178d0e0765db1b624f58d3da80d5047a578e205b1"
+      "bytes": 11637,
+      "sha256": "89ba4e5b531f438077e746e2827237a1dc0f3e01a16ca9856d16ef2369cd70bd"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_6_generalization/GENERALIZATION_RESULTS.csv",
-      "bytes": 50492,
-      "sha256": "829069974b567a5bce736e1001e361d56f711e1ac5d5650d1a1fddb2a4ccd611"
+      "bytes": 50301,
+      "sha256": "20edf4a92d38cd06ff012299049a78447f7210dcfcd3c14d345e426d66e34aca"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_6_generalization/PHASE_6_GENERALIZATION_AND_SIL.png",
@@ -332,23 +337,23 @@
     },
     {
       "path": "outputs_v2/tte_experiments/phase_6_generalization/sil_trace_ec_ssm.json",
-      "bytes": 908,
-      "sha256": "ae7afa8b579fbc7c538a6015a688ea2bdde5906bb8baac2a0e584becb89b8084"
+      "bytes": 887,
+      "sha256": "392eaa79658fed0a22031eaa2401f56c2d7bc19165eb2a8591ba5f2d78f61b29"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_6_generalization/sil_trace_gbdt_oof_conformal.json",
-      "bytes": 919,
-      "sha256": "b9f1a4a7f71554b3ff41c73cdf8a1436537ecdbc8ec2f0fd8a824abadc749353"
+      "bytes": 898,
+      "sha256": "c56cd2296f76664d3199458deafc81f3794d93e007c277abdc3e5cfdbb8e38d5"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_6_generalization/sil_trace_kalman_drift.json",
-      "bytes": 915,
-      "sha256": "05d3d89f9e7baf8161b4a1c59d62b5c4eddcbe4b34c0b279758c49fdcab211b5"
+      "bytes": 894,
+      "sha256": "33969cdc6820e3b61f6520a5e04942f27e278ed71abfc0b6b5709210ca5931e1"
     },
     {
       "path": "outputs_v2/tte_experiments/phase_6_generalization/sil_trace_matern_gpr.json",
-      "bytes": 912,
-      "sha256": "60da4d539c43adcbb98c0fc0ae03ad923a210ad647959c063bb1e5f2c7abff1a"
+      "bytes": 891,
+      "sha256": "7b572ee8674345b8c20d2805ebd706c54a620c78c30a828dead1a719b5e58c0b"
     },
     {
       "path": "RESEARCH_DEVELOPMENT/TTE_OFFLINE_STUDY/DATA_PIPELINE_REPRODUCIBILITY_REPORT.md",

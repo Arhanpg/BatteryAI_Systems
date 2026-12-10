@@ -273,11 +273,11 @@ def run_phase2_matrix(project_root: Path) -> dict[str, Any]:
     df_passive = pd.DataFrame(passive_rows)
     df_rand_seeds = pd.DataFrame(random_per_seed_rows)
 
-    df_cells.to_csv(out_dir / "FULL_4_ESTIMATOR_5_POLICY_RESULTS.csv", index=False)
-    df_passive.to_csv(out_dir / "ESTIMATOR_PREDICTION_METRICS.csv", index=False)
-    df_rand_seeds.to_csv(out_dir / "RANDOM_TRAIN_CALIBRATED_PER_SEED.csv", index=False)
+    df_cells.to_csv(out_dir / "FULL_4_ESTIMATOR_5_POLICY_RESULTS.csv", index=False, lineterminator="\n")
+    df_passive.to_csv(out_dir / "ESTIMATOR_PREDICTION_METRICS.csv", index=False, lineterminator="\n")
+    df_rand_seeds.to_csv(out_dir / "RANDOM_TRAIN_CALIBRATED_PER_SEED.csv", index=False, lineterminator="\n")
     (out_dir / "RANDOM_TRAIN_CALIBRATED_PROBS.json").write_text(json.dumps(random_audit_records, indent=2) + "\n", encoding="utf-8")
-    pd.DataFrame(nested_records).to_csv(out_dir / "NESTED_SELECTION_SUMMARY.csv", index=False)
+    pd.DataFrame(nested_records).to_csv(out_dir / "NESTED_SELECTION_SUMMARY.csv", index=False, lineterminator="\n")
 
     # Aggregated Estimator Prediction Summary (3000 cell bootstraps)
     est_sum_rows = []
@@ -316,7 +316,7 @@ def run_phase2_matrix(project_root: Path) -> dict[str, Any]:
             }
         )
     df_est_sum = pd.DataFrame(est_sum_rows)
-    df_est_sum.to_csv(out_dir / "ESTIMATOR_PREDICTION_SUMMARY.csv", index=False)
+    df_est_sum.to_csv(out_dir / "ESTIMATOR_PREDICTION_SUMMARY.csv", index=False, lineterminator="\n")
 
     # Aggregated Policy Matrix Summary (3000 cell bootstraps)
     pol_sum_rows = []
@@ -351,7 +351,7 @@ def run_phase2_matrix(project_root: Path) -> dict[str, Any]:
             }
         )
     df_pol_sum = pd.DataFrame(pol_sum_rows)
-    df_pol_sum.to_csv(out_dir / "ESTIMATOR_POLICY_COMPARISON_SUMMARY.csv", index=False)
+    df_pol_sum.to_csv(out_dir / "ESTIMATOR_POLICY_COMPARISON_SUMMARY.csv", index=False, lineterminator="\n")
 
     # Paired cell-level Wilcoxon + 3000 bootstrap CIs + Holm-Bonferroni per (cohort, estimator) family
     stat_rows = []
@@ -395,7 +395,7 @@ def run_phase2_matrix(project_root: Path) -> dict[str, Any]:
             stat_rows.append(r)
 
     df_stats = pd.DataFrame(stat_rows)
-    df_stats.to_csv(out_dir / "PAIRED_STATISTICAL_TESTS.csv", index=False)
+    df_stats.to_csv(out_dir / "PAIRED_STATISTICAL_TESTS.csv", index=False, lineterminator="\n")
 
     # Compare against prior leaky confirmatory random baseline where present
     prior_path = project_root / "outputs_v2" / "a2_confirmatory_metrics" / "confirmatory_stage2_per_cell.csv"
@@ -420,7 +420,7 @@ def run_phase2_matrix(project_root: Path) -> dict[str, Any]:
             ["cohort", "estimator", "decision_cost_mean", "false_safe_rate_mean", "full_rpt_rate_mean", "quick_test_rate_mean", "res_check_rate_mean", "diagnostic_effort_hours_mean"]
         ]
         cmp_rand = pd.merge(new_rand, p2, on=["cohort", "estimator"], how="left")
-        cmp_rand.to_csv(out_dir / "RANDOM_BASELINE_COMPARISON_VS_PRIOR_LEAKY.csv", index=False)
+        cmp_rand.to_csv(out_dir / "RANDOM_BASELINE_COMPARISON_VS_PRIOR_LEAKY.csv", index=False, lineterminator="\n")
 
     _plot_phase2_matrix(df_est_sum, df_pol_sum, out_dir / "PHASE_2_ESTIMATOR_AND_POLICY_MATRIX.png")
 

@@ -502,7 +502,7 @@ def run_phase4_calibration_and_ablations(project_root: Path, max_workers: int | 
     unc_sum = df_unc.groupby(["cohort", "estimator"], as_index=False)[
         ["s_cal_multiplier", "err_sigma_pearson_r", "cov90_raw", "cov95_raw", "width95_raw", "cov90_train_cal", "cov95_train_cal", "width95_train_cal"]
     ].mean()
-    unc_sum.to_csv(out_dir / "UNCERTAINTY_CALIBRATION_RESULTS.csv", index=False)
+    unc_sum.to_csv(out_dir / "UNCERTAINTY_CALIBRATION_RESULTS.csv", index=False, lineterminator="\n")
 
     risk_sum_rows = []
     for (cname, ename), g in df_risk_pts.groupby(["cohort", "estimator"], sort=False):
@@ -522,26 +522,26 @@ def run_phase4_calibration_and_ablations(project_root: Path, max_workers: int | 
                 "ece_train_cal": ece_cal,
             }
         )
-    pd.DataFrame(risk_sum_rows).to_csv(out_dir / "RISK_CALIBRATION_RESULTS.csv", index=False)
+    pd.DataFrame(risk_sum_rows).to_csv(out_dir / "RISK_CALIBRATION_RESULTS.csv", index=False, lineterminator="\n")
 
     cal_sched_sum = df_cal_sched.groupby(["cohort", "estimator", "policy", "cal_mode"], as_index=False)[
         ["decision_cost", "false_safe_rate", "false_alarm_rate", "full_rpt_rate", "diagnostic_effort_hours", "coverage_95", "s_cal"]
     ].mean()
-    cal_sched_sum.to_csv(out_dir / "CALIBRATION_SCHEDULING_IMPACT.csv", index=False)
+    cal_sched_sum.to_csv(out_dir / "CALIBRATION_SCHEDULING_IMPACT.csv", index=False, lineterminator="\n")
 
     # Save MIT & XJTU dissections
     mit_stage_sum = df_mit.groupby(["batch", "ever_eol80", "estimator", "policy", "life_stage"], as_index=False)[
         ["combined_cost", "test_cost", "fs_loss", "fa_loss", "fs_rate", "fa_rate", "full_rpt_rate", "quick_test_rate", "sigma_mean", "n_steps"]
     ].mean()
-    mit_stage_sum.to_csv(out_dir / "MIT_DISSECTION_RESULTS.csv", index=False)
+    mit_stage_sum.to_csv(out_dir / "MIT_DISSECTION_RESULTS.csv", index=False, lineterminator="\n")
 
     xjtu_sum = df_xjtu.groupby(["batch", "policy"], as_index=False)[
         ["decision_cost", "test_cost", "dec_loss", "false_safe_rate", "false_alarm_rate", "full_rpt_rate", "diagnostic_effort_hours"]
     ].mean()
-    xjtu_sum.to_csv(out_dir / "XJTU_DISSECTION_RESULTS.csv", index=False)
+    xjtu_sum.to_csv(out_dir / "XJTU_DISSECTION_RESULTS.csv", index=False, lineterminator="\n")
 
     # Step 4.4 Ablations + Paired Cell Bootstrap Confidence Intervals vs 0_Full_MKR_RCS
-    df_abl.to_csv(out_dir / "ALGORITHM_ABLATION_CELL_LEVEL.csv", index=False)
+    df_abl.to_csv(out_dir / "ALGORITHM_ABLATION_CELL_LEVEL.csv", index=False, lineterminator="\n")
     abl_sum_rows, abl_ci_rows = [], []
     for (cname, ab), g in df_abl.groupby(["cohort", "ablation"], sort=False):
         dc_m, dc_lo, dc_hi = bootstrap_mean_ci(g["decision_cost"].to_numpy(), n_boot=n_boot, seed=seed_base)
@@ -597,9 +597,9 @@ def run_phase4_calibration_and_ablations(project_root: Path, max_workers: int | 
                 }
             )
 
-    pd.DataFrame(abl_sum_rows).to_csv(out_dir / "ALGORITHM_ABLATION_RESULTS.csv", index=False)
+    pd.DataFrame(abl_sum_rows).to_csv(out_dir / "ALGORITHM_ABLATION_RESULTS.csv", index=False, lineterminator="\n")
     df_abl_ci = pd.DataFrame(abl_ci_rows)
-    df_abl_ci.to_csv(out_dir / "ABLATION_CONFIDENCE_INTERVALS.csv", index=False)
+    df_abl_ci.to_csv(out_dir / "ABLATION_CONFIDENCE_INTERVALS.csv", index=False, lineterminator="\n")
 
     # Plots
     _plot_calibration_diagnostics(df_risk_pts, out_dir / "CALIBRATION_DIAGNOSTIC_PLOTS.png")

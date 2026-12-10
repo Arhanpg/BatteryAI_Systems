@@ -6,3 +6,11 @@ outputs/lodo_partial_telemetry/MIT/seed22/predictions.csv filter=lfs diff=lfs me
 outputs/lodo_partial_telemetry/MIT/seed33/predictions.csv filter=lfs diff=lfs merge=lfs -text
 outputs/lodo_partial_telemetry/MIT/seed44/predictions.csv filter=lfs diff=lfs merge=lfs -text
 outputs/lodo_partial_telemetry/MIT/seed55/predictions.csv filter=lfs diff=lfs merge=lfs -text
+src_v2/** text eol=lf
+tests_v2/** text eol=lf
+configs_v2/** text eol=lf
+outputs_v2/tte_experiments/**.csv text eol=lf
+outputs_v2/tte_experiments/**.json text eol=lf
+RESEARCH_DEVELOPMENT/**.md text eol=lf
+.github/workflows/*.yml text eol=lf
+requirements*.txt text eol=lf

@@ -394,16 +394,16 @@ def run_phase3_cost_and_pareto(project_root: Path, max_workers: int | None = Non
             }
         )
     df_sens_sum = pd.DataFrame(sens_sum_rows)
-    df_sens_sum.to_csv(out_dir / "COST_SENSITIVITY_RESULTS.csv", index=False)
+    df_sens_sum.to_csv(out_dir / "COST_SENSITIVITY_RESULTS.csv", index=False, lineterminator="\n")
 
     # Step 3.1 slice: False-Safe Penalty Sweep (m_test=1.0, quick_mult=1.0)
     df_fs_sweep = df_sens_sum[(df_sens_sum["m_test"] == 1.0) & (df_sens_sum["quick_mult"] == 1.0)].copy()
-    df_fs_sweep.to_csv(out_dir / "FALSE_SAFE_PENALTY_SWEEP.csv", index=False)
+    df_fs_sweep.to_csv(out_dir / "FALSE_SAFE_PENALTY_SWEEP.csv", index=False, lineterminator="\n")
 
     # Step 3.2 slice: Diagnostic Cost Sweeps (c_fs=12.0)
     df_diag_sweep = df_sens_sum[df_sens_sum["c_fs"] == 12.0].copy()
     df_diag_sweep["sweep_type"] = np.where(df_diag_sweep["quick_mult"] == 1.0, "uniform_multiplier", "full_vs_quick_ratio")
-    df_diag_sweep.to_csv(out_dir / "DIAGNOSTIC_COST_SWEEP.csv", index=False)
+    df_diag_sweep.to_csv(out_dir / "DIAGNOSTIC_COST_SWEEP.csv", index=False, lineterminator="\n")
 
     # Step 3.3 Pareto Frontiers (combining c_fs sweep VOI/MKR points + explicit period/quantile/epsilon curves)
     extra_pareto = []
@@ -472,7 +472,7 @@ def run_phase3_cost_and_pareto(project_root: Path, max_workers: int | None = Non
             flags_ek = compute_pareto_nondominated(sub_ek["diagnostic_effort_hours_mean"].to_numpy(), sub_ek["false_safe_rate_mean"].to_numpy())
             df_pareto.loc[sub_ek.index, "is_cohort_global_pareto"] = flags_ek
 
-    df_pareto.to_csv(out_dir / "PARETO_FRONTIER_RESULTS.csv", index=False)
+    df_pareto.to_csv(out_dir / "PARETO_FRONTIER_RESULTS.csv", index=False, lineterminator="\n")
 
     # Render plots
     _plot_pareto_frontiers(df_pareto, out_dir / "PARETO_FRONTIERS_BY_COHORT.png")
